@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "backend": "none",
+  "root": "/workspace/dirindex-work/marshmallow/renamed",
+  "items": [
+    {
+      "path": "docs/_static/custom.css",
+      "kind": "file",
+      "language": "text",
+      "current_name": "custom.css",
+      "proposed_name": "furo_span_caption_content.css",
+      "proposed_path": "docs/_static/furo_span_caption_content.css",
+      "reason": "Keywords from the file text: furo, span, caption, content.",
+      "confidence": 0.58,
+      "signals": {
+        "language": "text",
+        "docstring": "furo-main-content span.caption-text {",
+        "symbols": [],
+        "imports": [],
+        "comments": [
+          "furo-main-content span.caption-text {"
+        ],
+        "excerpt": "/* Headings */\n\nh2, h3, h4, h5, h6 {\n  font-weight: 400;\n}\n\n/* UI elements: left and right sidebars, \"Back to top\" button, admonitions, Copy button */\n.sidebar-drawer, .toc-drawer, .back-to-top, .admonition, .copybtn {\n  /* Sans-serif system font stack */\n  font-family: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;\n}\n\n/* Hide ToC caption text within the main body (but leave them in the side-bar). */\n/* https://github.com/hynek/structlog/blob/b488a8bf589a01aabc41e3bf8df81a9848cd426c/docs/_static/custom.css#L17-L20 */\n#furo-main-content span.caption-text {\n  display: none;\n}"
+      },
+      "extra_tokens": [
+        "text"
+      ]
+    },
+    {
+      "path": "src/marshmallow/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "timedelta_to_microseconds.py",
+      "proposed_path": "src/marshmallow/timedelta_to_microseconds.py",
+      "reason": "Most distinctive public symbol timedelta_to_microseconds among 15.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "Utility methods for marshmallow.",
+        "symbols": [
+          {
+            "name": "is_generator",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "is_iterable_but_not_string",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "is_sequence_but_not_string",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "is_collection",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "is_aware",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "from_timestamp",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "from_timestamp_ms",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "timestamp",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "timestamp_ms",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "ensure_text_type",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "pluck",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "get_value",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "_get_value_for_key",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "set_value",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "callable_or_raise",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "timedelta_to_microseconds",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "__future__",
+          "datetime",
+          "inspect",
+          "typing",
+          "collections.abc",
+          "marshmallow.constants"
+        ],
+        "comments": [
+          "https://stackoverflow.com/a/27596917",
+          "Load a timestamp with utc as timezone to prevent using system timezone.",
+          "Then set timezone to None, to let the Field handle adding timezone info.",
+          "When a date is naive, use UTC as zone info to prevent using system timezone.",
+          "Various utilities for pulling keyed values from objects"
+        ],
+        "excerpt": "\"\"\"Utility methods for marshmallow.\"\"\"\n\nfrom __future__ import annotations\n\nimport datetime as dt\nimport inspect\nimport typing\nfrom collections.abc import Mapping, Sequence\n\nfrom marshmallow.constants import missing\n\n\ndef is_generator(obj) -> typing.TypeGuard[typing.Generator]:\n    \"\"\"Return True if ``obj`` is a generator.\"\"\"\n    return inspect.isgeneratorfunction(obj) or inspect.isgenerator(obj)\n\n\ndef is_iterable_but_not_string(obj) -> typing.TypeGuard[typing.Iterable]:\n    \"\"\"Return True if ``obj`` is an iterable object that isn't a string.\"\"\"\n    return (hasattr(obj, \"__iter__\") and not hasattr(obj, \"strip\")) or is_generator(obj)\n\n\ndef is_sequence_but_not_string(obj) -> typing.TypeGuard[Sequence]:\n    \"\"\"Return True if ``obj`` is a sequence that isn't a string.\"\"\"\n    return isinstance("
+      },
+      "extra_tokens": [
+        "timezone",
+        "timestamp",
+        "raise",
+        "utc"
+      ]
+    },
+    {
+      "path": "tests/base.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "base.py",
+      "proposed_name": "hair_color_enum.py",
+      "proposed_path": "tests/hair_color_enum.py",
+      "reason": "Most distinctive public symbol HairColorEnum among 22.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "Test utilities and fixtures.",
+        "symbols": [
+          {
+            "name": "GenderEnum",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "HairColorEnum",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "UltimatumEnum",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "DateEnum",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "ALL_FIELDS",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "assert_date_equal",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "assert_time_equal",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "predicate",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "User",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "Blog",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "Uppercased",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "get_lowername",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "UserSchema",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "UserExcludeSchema",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "UserIntSchema",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "UserFloatStringSchema",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "datetime",
+          "functools",
+          "typing",
+          "uuid",
+          "enum",
+          "zoneinfo",
+          "simplejson",
+          "marshmallow",
+          "marshmallow.exceptions"
+        ],
+        "comments": [
+          "Custom asserts #####",
+          "Validation #####",
+          "Models #####",
+          "A naive datetime",
+          "A TZ-aware datetime",
+          "List/tuple of users",
+          "Schemas #####",
+          "noqa: N801"
+        ],
+        "excerpt": "\"\"\"Test utilities and fixtures.\"\"\"\n\nimport datetime as dt\nimport functools\nimport typing\nimport uuid\nfrom enum import Enum, IntEnum\nfrom zoneinfo import ZoneInfo\n\nimport simplejson\n\nfrom marshmallow import Schema, fields, missing, post_load, validate\nfrom marshmallow.exceptions import ValidationError\n\ncentral = ZoneInfo(\"America/Chicago\")\n\n\nclass GenderEnum(IntEnum):\n    male = 1\n    female = 2\n    non_binary = 3\n\n\nclass HairColorEnum(Enum):\n    black = \"black hair\"\n    brown = \"brown hair\"\n    blond = \"blond hair\"\n    red = \"red hair\"\n\n\nclass UltimatumEnum(Enum):\n    all = float(\"inf\")\n    nothing = None\n\n\nclass DateEnum(Enum):\n    date_1 = dt.date(2004, 2, 29)\n    date_2 = dt.date(2008, 2, 29)\n    date_3 = dt.date(2012, 2, 29)\n\n\nALL_FIELDS = [\n    fields.String,\n    fields.Integer,\n    f"
+      },
+      "extra_tokens": [
+        "schema",
+        "blog",
+        "user",
+        "exclude"
+      ]
+    }
+  ],
+  "path_map": [
+    {
+      "from": "docs/_static/custom.css",
+      "to": "docs/_static/furo_span_caption_content.css"
+    },
+    {
+      "from": "src/marshmallow/utils.py",
+      "to": "src/marshmallow/timedelta_to_microseconds.py"
+    },
+    {
+      "from": "tests/base.py",
+      "to": "tests/hair_color_enum.py"
+    }
+  ],
+  "warnings": [],
+  "skipped": [
+    {
+      "path": "docs/examples/index.rst",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "docs/extending/index.rst",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "docs/index.rst",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "src/marshmallow/py.typed",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/test_utils.py",
+      "reason": "test discovery name"
+    }
+  ]
+}

@@ -1,0 +1,1169 @@
+{
+  "version": 1,
+  "backend": "none",
+  "root": "/workspace/dirindex-work/werkzeug/renamed",
+  "items": [
+    {
+      "path": "src/werkzeug/wrappers",
+      "kind": "directory",
+      "language": "python",
+      "current_name": "wrappers",
+      "proposed_name": "mixins",
+      "proposed_path": "src/werkzeug/mixins",
+      "reason": "Shared token mixins appears in 2 of 3 files.",
+      "confidence": 0.77,
+      "signals": null,
+      "extra_tokens": [
+        "mixin",
+        "functionality",
+        "combine"
+      ]
+    },
+    {
+      "path": "docs/test.rst",
+      "kind": "file",
+      "language": "rst",
+      "current_name": "test.rst",
+      "proposed_name": "build_environ_wrapped_request.rst",
+      "proposed_path": "docs/build_environ_wrapped_request.rst",
+      "reason": "Keywords from the file text: build, environ, wrapped, request.",
+      "confidence": 0.58,
+      "signals": {
+        "language": "rst",
+        "docstring": "build an environ dict",
+        "symbols": [],
+        "imports": [],
+        "comments": [
+          "build an environ dict",
+          "build an environ dict wrapped in a request"
+        ],
+        "excerpt": ".. module:: werkzeug.test\n\nTesting WSGI Applications\n=========================\n\n\nTest Client\n-----------\n\nWerkzeug provides a :class:`Client` to simulate requests to a WSGI\napplication without starting a server. The client has methods for making\ndifferent types of requests, as well as managing cookies across\nrequests.\n\n.. code-block:: python\n\n    from werkzeug import Request, Response, Client\n\n    @Request.application\n    def app(request: Request) -> Response:\n        return Response(\"Hello, World!\")\n\n    c = Client(app)\n    r = c.get(\"/\")\n    assert r.status_code == 200\n    assert r.headers[\"Content-Type\"] == \"text/plain\"\n    assert r.text == \"Hello, World!\"\n\nThe client's request methods return instances of :class:`TestResponse`.\nThis provides extra attributes and methods on top of\n:class"
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "examples/coolmagic/helpers.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "helpers.py",
+      "proposed_name": "thread_local_proxy_request.py",
+      "proposed_path": "examples/coolmagic/thread_local_proxy_request.py",
+      "reason": "Keywords from the file text: thread, local, proxy, request.",
+      "confidence": 0.58,
+      "signals": {
+        "language": "python",
+        "docstring": ": a thread local proxy request object",
+        "symbols": [],
+        "imports": [
+          ".utils"
+        ],
+        "comments": [
+          ": a thread local proxy request object"
+        ],
+        "excerpt": "from .utils import ThreadedRequest\n\n#: a thread local proxy request object\nrequest = ThreadedRequest()\ndel ThreadedRequest"
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "examples/coolmagic/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "threaded_request.py",
+      "proposed_path": "examples/coolmagic/threaded_request.py",
+      "reason": "Most distinctive public symbol ThreadedRequest among 6.",
+      "confidence": 0.78,
+      "signals": {
+        "language": "python",
+        "docstring": "Subclasses of the base request and response objects provided by\nwerkzeug. The subclasses know about their charset and implement some\nadditional functionality like the ability to link to view functions.",
+        "symbols": [
+          {
+            "name": "export",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "url_for",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "Request",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "ThreadedRequest",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "Response",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "TemplateResponse",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "os.path",
+          "os.path",
+          "jinja2",
+          "jinja2",
+          "werkzeug.local",
+          "werkzeug.local",
+          "werkzeug.routing",
+          "werkzeug.wrappers",
+          "werkzeug.wrappers",
+          "coolmagic"
+        ],
+        "comments": [],
+        "excerpt": "\"\"\"Subclasses of the base request and response objects provided by\nwerkzeug. The subclasses know about their charset and implement some\nadditional functionality like the ability to link to view functions.\n\"\"\"\nfrom os.path import dirname\nfrom os.path import join\n\nfrom jinja2 import Environment\nfrom jinja2 import FileSystemLoader\nfrom werkzeug.local import Local\nfrom werkzeug.local import LocalManager\nfrom werkzeug.routing import MapAdapter\nfrom werkzeug.wrappers import Request as BaseRequest\nfrom werkzeug.wrappers import Response as BaseResponse\n\n\nlocal = Local()\nlocal_manager = LocalManager([local])\ntemplate_env = Environment(\n    loader=FileSystemLoader(join(dirname(__file__), \"templates\"))\n)\nexported_views = {}\n\n\ndef export(string, template=None, **extra):\n    \"\"\"\n    Decorator for regis"
+      },
+      "extra_tokens": [
+        "response",
+        "concrete",
+        "subclasses",
+        "view"
+      ]
+    },
+    {
+      "path": "examples/couchy/templates/new.html",
+      "kind": "file",
+      "language": "text",
+      "current_name": "new.html",
+      "proposed_name": "submit.html",
+      "proposed_path": "examples/couchy/templates/submit.html",
+      "reason": "Keywords from the file text: submit.",
+      "confidence": 0.52,
+      "signals": {
+        "language": "text",
+        "docstring": "}<input type=\"submit\" id=\"submit\" value=\"Do!\"></p>",
+        "symbols": [],
+        "imports": [],
+        "comments": [
+          "}<input type=\"submit\" id=\"submit\" value=\"Do!\"></p>"
+        ],
+        "excerpt": "{% extends 'layout.html' %}\n{% block body %}\n  <h2>Create a Shorty-URL!</h2>\n  {% if error %}<div class=\"error\">{{ error }}</div>{% endif -%}\n  <form action=\"\" method=\"post\">\n    <p>Enter the URL you want to shorten</p>\n    <p><input type=\"text\" name=\"url\" id=\"url\" value=\"{{ url|e(true) }}\"></p>\n    <p>Optionally you can give the URL a memorable name</p>\n    <p><input type=\"text\" id=\"alias\" name=\"alias\">{#\n     #}<input type=\"submit\" id=\"submit\" value=\"Do!\"></p>\n    <p><input type=\"checkbox\" name=\"private\" id=\"private\">\n       <label for=\"private\">make this URL private, so don't list it</label></p>\n  </form>\n{% endblock %}"
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "examples/couchy/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "get_random_uid.py",
+      "proposed_path": "examples/couchy/get_random_uid.py",
+      "reason": "Most distinctive public symbol get_random_uid among 6.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "",
+        "symbols": [
+          {
+            "name": "TEMPLATE_PATH",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "STATIC_PATH",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "ALLOWED_SCHEMES",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "URL_CHARS",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "expose",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "url_for",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "render_template",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "validate_url",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "get_random_uid",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "Pagination",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "os",
+          "random",
+          "random",
+          "urllib.parse",
+          "jinja2",
+          "jinja2",
+          "werkzeug.local",
+          "werkzeug.local",
+          "werkzeug.routing",
+          "werkzeug.routing",
+          "werkzeug.utils",
+          "werkzeug.wrappers"
+        ],
+        "comments": [],
+        "excerpt": "from os import path\nfrom random import randrange\nfrom random import sample\nfrom urllib.parse import urlsplit\n\nfrom jinja2 import Environment\nfrom jinja2 import FileSystemLoader\nfrom werkzeug.local import Local\nfrom werkzeug.local import LocalManager\nfrom werkzeug.routing import Map\nfrom werkzeug.routing import Rule\nfrom werkzeug.utils import cached_property\nfrom werkzeug.wrappers import Response\n\nTEMPLATE_PATH = path.join(path.dirname(__file__), \"templates\")\nSTATIC_PATH = path.join(path.dirname(__file__), \"static\")\nALLOWED_SCHEMES = frozenset([\"http\", \"https\", \"ftp\", \"ftps\"])\nURL_CHARS = \"abcdefghijkmpqrstuvwxyzABCDEFGHIJKLMNPQRST23456789\"\n\nlocal = Local()\nlocal_manager = LocalManager([local])\napplication = local(\"application\")\n\nurl_map = Map([Rule(\"/static/<file>\", endpoint=\"static\", buil"
+      },
+      "extra_tokens": [
+        "template",
+        "url",
+        "path",
+        "schemes"
+      ]
+    },
+    {
+      "path": "examples/cupoftee/db.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "db.py",
+      "proposed_name": "database.py",
+      "proposed_path": "examples/cupoftee/database.py",
+      "reason": "Single public symbol Database.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "python",
+        "docstring": "A simple object database. As long as the server is not running in\nmultiprocess mode that's good enough.",
+        "symbols": [
+          {
+            "name": "Database",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "dbm",
+          "pickle",
+          "pickle",
+          "threading"
+        ],
+        "comments": [],
+        "excerpt": "\"\"\"A simple object database. As long as the server is not running in\nmultiprocess mode that's good enough.\n\"\"\"\nimport dbm\nfrom pickle import dumps\nfrom pickle import loads\nfrom threading import Lock\n\n\nclass Database:\n    def __init__(self, filename):\n        self.filename = filename\n        self._fs = dbm.open(filename, \"cf\")\n        self._local = {}\n        self._lock = Lock()\n\n    def __getitem__(self, key):\n        with self._lock:\n            return self._load_key(key)\n\n    def _load_key(self, key):\n        if key in self._local:\n            return self._local[key]\n        rv = loads(self._fs[key])\n        self._local[key] = rv\n        return rv\n\n    def __setitem__(self, key, value):\n        self._local[key] = value\n\n    def __delitem__(self, key):\n        with self._lock:\n           "
+      },
+      "extra_tokens": [
+        "multiprocess",
+        "enough",
+        "good",
+        "running"
+      ]
+    },
+    {
+      "path": "examples/cupoftee/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "unicodecmp.py",
+      "proposed_path": "examples/cupoftee/unicodecmp.py",
+      "reason": "Single public symbol unicodecmp.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "python",
+        "docstring": "",
+        "symbols": [
+          {
+            "name": "unicodecmp",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "re"
+        ],
+        "comments": [],
+        "excerpt": "import re\n\n\n_sort_re = re.compile(r\"\\w+\")\n\n\ndef unicodecmp(a, b):\n    x, y = map(_sort_re.search, [a, b])\n    x = (x.group() if x else a).lower()\n    y = (y.group() if y else b).lower()\n    return (x > y) - (x < y)"
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "examples/plnt/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "strip_tags.py",
+      "proposed_path": "examples/plnt/strip_tags.py",
+      "reason": "Most distinctive public symbol strip_tags among 6.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "context locals.  these two objects are use by the application to",
+        "symbols": [
+          {
+            "name": "expose",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "render_template",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "nl2p",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "url_for",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "strip_tags",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "Pagination",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "re",
+          "os",
+          "jinja2",
+          "jinja2",
+          "werkzeug.local",
+          "werkzeug.local",
+          "werkzeug.routing",
+          "werkzeug.routing",
+          "werkzeug.utils",
+          "werkzeug.wrappers",
+          "html.entities"
+        ],
+        "comments": [
+          "context locals.  these two objects are use by the application to",
+          "bind objects to the current context.  A context is defined as the",
+          "current thread and the current greenlet if there is greenlet support.",
+          "the `get_request` and `get_application` functions look up the request",
+          "and application objects from this local manager.",
+          "proxy objects",
+          "let's use jinja for templates this time",
+          "the collected url patterns"
+        ],
+        "excerpt": "import re\nfrom os import path\n\nfrom jinja2 import Environment\nfrom jinja2 import FileSystemLoader\nfrom werkzeug.local import Local\nfrom werkzeug.local import LocalManager\nfrom werkzeug.routing import Map\nfrom werkzeug.routing import Rule\nfrom werkzeug.utils import cached_property\nfrom werkzeug.wrappers import Response\n\n\n# context locals.  these two objects are use by the application to\n# bind objects to the current context.  A context is defined as the\n# current thread and the current greenlet if there is greenlet support.\n# the `get_request` and `get_application` functions look up the request\n# and application objects from this local manager.\nlocal = Local()\nlocal_manager = LocalManager([local])\n\n\n# proxy objects\nrequest = local(\"request\")\napplication = local(\"application\")\nurl_adapter = "
+      },
+      "extra_tokens": [
+        "objects",
+        "context",
+        "application",
+        "greenlet"
+      ]
+    },
+    {
+      "path": "examples/shorty/templates/new.html",
+      "kind": "file",
+      "language": "text",
+      "current_name": "new.html",
+      "proposed_name": "submit.html",
+      "proposed_path": "examples/shorty/templates/submit.html",
+      "reason": "Keywords from the file text: submit.",
+      "confidence": 0.52,
+      "signals": {
+        "language": "text",
+        "docstring": "}<input type=\"submit\" id=\"submit\" value=\"Do!\"></p>",
+        "symbols": [],
+        "imports": [],
+        "comments": [
+          "}<input type=\"submit\" id=\"submit\" value=\"Do!\"></p>"
+        ],
+        "excerpt": "{% extends 'layout.html' %}\n{% block body %}\n  <h2>Create a Shorty-URL!</h2>\n  {% if error %}<div class=\"error\">{{ error }}</div>{% endif %}\n  <form action=\"\" method=\"post\">\n    <p>Enter the URL you want to shorten</p>\n    <p><input type=\"text\" name=\"url\" id=\"url\" value=\"{{ url|e }}\"></p>\n    <p>Optionally you can give the URL a memorable name</p>\n    <p><input type=\"text\" id=\"alias\" name=\"alias\">{#\n     #}<input type=\"submit\" id=\"submit\" value=\"Do!\"></p>\n    <p><input type=\"checkbox\" name=\"private\" id=\"private\">\n       <label for=\"private\">make this URL private, so don't list it</label></p>\n  </form>\n{% endblock %}"
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "examples/shorty/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "get_random_uid.py",
+      "proposed_path": "examples/shorty/get_random_uid.py",
+      "reason": "Most distinctive public symbol get_random_uid among 6.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "",
+        "symbols": [
+          {
+            "name": "TEMPLATE_PATH",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "STATIC_PATH",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "ALLOWED_SCHEMES",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "URL_CHARS",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "expose",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "url_for",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "render_template",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "validate_url",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "get_random_uid",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "Pagination",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "os",
+          "random",
+          "random",
+          "urllib.parse",
+          "jinja2",
+          "jinja2",
+          "sqlalchemy",
+          "sqlalchemy.orm",
+          "sqlalchemy.orm",
+          "werkzeug.local",
+          "werkzeug.local",
+          "werkzeug.routing",
+          "werkzeug.routing",
+          "werkzeug.utils",
+          "werkzeug.wrappers"
+        ],
+        "comments": [],
+        "excerpt": "from os import path\nfrom random import randrange\nfrom random import sample\nfrom urllib.parse import urlsplit\n\nfrom jinja2 import Environment\nfrom jinja2 import FileSystemLoader\nfrom sqlalchemy import MetaData\nfrom sqlalchemy.orm import create_session\nfrom sqlalchemy.orm import scoped_session\nfrom werkzeug.local import Local\nfrom werkzeug.local import LocalManager\nfrom werkzeug.routing import Map\nfrom werkzeug.routing import Rule\nfrom werkzeug.utils import cached_property\nfrom werkzeug.wrappers import Response\n\n\nTEMPLATE_PATH = path.join(path.dirname(__file__), \"templates\")\nSTATIC_PATH = path.join(path.dirname(__file__), \"static\")\nALLOWED_SCHEMES = frozenset([\"http\", \"https\", \"ftp\", \"ftps\"])\nURL_CHARS = \"abcdefghijkmpqrstuvwxyzABCDEFGHIJKLMNPQRST23456789\"\n\nlocal = Local()\nlocal_manager = Lo"
+      },
+      "extra_tokens": [
+        "template",
+        "url",
+        "path",
+        "schemes"
+      ]
+    },
+    {
+      "path": "examples/simplewiki/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "generate_template.py",
+      "proposed_path": "examples/simplewiki/generate_template.py",
+      "reason": "Most distinctive public symbol generate_template among 6.",
+      "confidence": 0.78,
+      "signals": {
+        "language": "python",
+        "docstring": "calculate the path to the templates an create the template loader",
+        "symbols": [
+          {
+            "name": "TEMPLATE_PATH",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "generate_template",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "parse_creole",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "href",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "format_datetime",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "Response",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "Pagination",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "os",
+          "urllib.parse",
+          "urllib.parse",
+          "creoleparser",
+          "genshi",
+          "genshi.template",
+          "werkzeug.local",
+          "werkzeug.local",
+          "werkzeug.utils",
+          "werkzeug.wrappers",
+          "werkzeug.wrappers"
+        ],
+        "comments": [
+          "calculate the path to the templates an create the template loader",
+          "context locals.  these two objects are use by the application to",
+          "bind objects to the current context.  A context is defined as the",
+          "current thread and the current greenlet if there is greenlet support.",
+          "create a new creole parser"
+        ],
+        "excerpt": "from os import path\nfrom urllib.parse import quote\nfrom urllib.parse import urlencode\n\nimport creoleparser\nfrom genshi import Stream\nfrom genshi.template import TemplateLoader\nfrom werkzeug.local import Local\nfrom werkzeug.local import LocalManager\nfrom werkzeug.utils import cached_property\nfrom werkzeug.wrappers import Request\nfrom werkzeug.wrappers import Response as BaseResponse\n\n\n# calculate the path to the templates an create the template loader\nTEMPLATE_PATH = path.join(path.dirname(__file__), \"templates\")\ntemplate_loader = TemplateLoader(\n    TEMPLATE_PATH, auto_reload=True, variable_lookup=\"lenient\"\n)\n\n\n# context locals.  these two objects are use by the application to\n# bind objects to the current context.  A context is defined as the\n# current thread and the current greenlet if t"
+      },
+      "extra_tokens": [
+        "creole",
+        "create",
+        "context",
+        "path"
+      ]
+    },
+    {
+      "path": "examples/webpylike/example.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "example.py",
+      "proposed_name": "about.py",
+      "proposed_path": "examples/webpylike/about.py",
+      "reason": "Single public symbol about.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "python",
+        "docstring": "",
+        "symbols": [
+          {
+            "name": "index",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "about",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          ".webpylike",
+          ".webpylike",
+          ".webpylike"
+        ],
+        "comments": [],
+        "excerpt": "from .webpylike import Response\nfrom .webpylike import View\nfrom .webpylike import WebPyApp\n\n\nurls = (\"/\", \"index\", \"/about\", \"about\")\n\n\nclass index(View):\n    def GET(self):\n        return Response(\"Hello World\")\n\n\nclass about(View):\n    def GET(self):\n        return Response(\"This is the about page\")\n\n\napp = WebPyApp(urls, globals())"
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "src/werkzeug/_internal.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "_internal.py",
+      "proposed_name": "t.py",
+      "proposed_path": "src/werkzeug/t.py",
+      "reason": "Single public symbol T.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "python",
+        "docstring": "",
+        "symbols": [
+          {
+            "name": "T",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_Missing",
+            "kind": "class",
+            "exported": false
+          },
+          {
+            "name": "_wsgi_decoding_dance",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_wsgi_encoding_dance",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_has_level_handler",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_log",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_dt_as_utc",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_dt_as_utc",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_dt_as_utc",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_plain_int",
+            "kind": "function",
+            "exported": false
+          }
+        ],
+        "imports": [
+          "__future__",
+          "datetime",
+          "logging",
+          "re",
+          "typing"
+        ],
+        "comments": [],
+        "excerpt": "from __future__ import annotations\n\nimport datetime as dt\nimport logging\nimport re\nimport typing as t\n\nT = t.TypeVar(\"T\")\n_logger: logging.Logger | None = None\n\n\nclass _Missing:\n    def __repr__(self) -> str:\n        return \"no value\"\n\n    def __reduce__(self) -> str:\n        return \"_missing\"\n\n\n_missing = _Missing()\n\n\ndef _wsgi_decoding_dance(s: str) -> str:\n    return s.encode(\"latin1\").decode(errors=\"replace\")\n\n\ndef _wsgi_encoding_dance(s: str) -> str:\n    return s.encode().decode(\"latin1\")\n\n\ndef _has_level_handler(logger: logging.Logger) -> bool:\n    \"\"\"Check if there is a handler in the logging chain that will handle\n    the given logger's effective level.\n    \"\"\"\n    level = logger.getEffectiveLevel()\n    current: logging.Logger | None = logger\n\n    while current:\n        if any(hand"
+      },
+      "extra_tokens": [
+        "logger",
+        "level",
+        "logging",
+        "utc"
+      ]
+    },
+    {
+      "path": "src/werkzeug/middleware/shared_data.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "shared_data.py",
+      "proposed_name": "shared_data_middleware.py",
+      "proposed_path": "src/werkzeug/middleware/shared_data_middleware.py",
+      "reason": "Single public symbol SharedDataMiddleware.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "python",
+        "docstring": "Serve Shared Static Files\n=========================\n\n.. autoclass:: SharedDataMiddleware\n    :members: is_allowed",
+        "symbols": [
+          {
+            "name": "SharedDataMiddleware",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "__future__",
+          "collections.abc",
+          "datetime",
+          "importlib.util",
+          "os",
+          "posixpath",
+          "typing",
+          "wsgiref.types",
+          "fnmatch",
+          "io",
+          "..security",
+          "..utils",
+          "..wrappers",
+          "warnings",
+          "warnings"
+        ],
+        "comments": [
+          "type: ignore[method-assign,assignment]",
+          "type: ignore[union-attr]"
+        ],
+        "excerpt": "\"\"\"\nServe Shared Static Files\n=========================\n\n.. autoclass:: SharedDataMiddleware\n    :members: is_allowed\n\"\"\"\n\nfrom __future__ import annotations\n\nimport collections.abc as cabc\nimport datetime as dt\nimport importlib.util\nimport os\nimport posixpath\nimport typing as t\nimport wsgiref.types as wt\nfrom fnmatch import fnmatch\nfrom io import BytesIO\n\nfrom ..security import safe_join\nfrom ..utils import send_file\nfrom ..wrappers import Request\n\n_TOpener = t.Callable[[], tuple[t.IO[bytes], dt.datetime, int]]\n_TLoader = t.Callable[[str | None], tuple[str | None, _TOpener | None]]\n\n\nclass SharedDataMiddleware:\n    \"\"\"Serve static files during development. Use the HTTP server in front of\n    the application to serve static files in production.\n\n    Given a map of base URL paths to directo"
+      },
+      "extra_tokens": [
+        "paths",
+        "directory",
+        "cache",
+        "path"
+      ]
+    },
+    {
+      "path": "src/werkzeug/sansio/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "host_is_trusted.py",
+      "proposed_path": "src/werkzeug/sansio/host_is_trusted.py",
+      "reason": "Most distinctive public symbol host_is_trusted among 3.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "The port server[1] will be None for a Unix socket. Ignore in that case.",
+        "symbols": [
+          {
+            "name": "host_is_trusted",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "get_host",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "get_current_url",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "_get_content_length",
+            "kind": "function",
+            "exported": false
+          }
+        ],
+        "imports": [
+          "__future__",
+          "re",
+          "typing",
+          "urllib.parse",
+          ".._internal",
+          "..datastructures.set",
+          "..exceptions",
+          "..urls",
+          "warnings"
+        ],
+        "comments": [
+          "The port server[1] will be None for a Unix socket. Ignore in that case.",
+          "If SERVER_NAME is IPv6, wrap it in [] to match Host header.",
+          "Check for : because domain or IPv4 can't have that.",
+          "Pass through empty host from HTTP/0.9 and 1.0.",
+          "Invalid characters, treat as empty.",
+          "safe = https://url.spec.whatwg.org/#url-path-segment-string",
+          "as well as percent for things that are already quoted"
+        ],
+        "excerpt": "from __future__ import annotations\n\nimport re\nimport typing as t\nfrom urllib.parse import quote\n\nfrom .._internal import _plain_int\nfrom ..datastructures.set import HeaderSet\nfrom ..exceptions import SecurityError\nfrom ..urls import uri_to_iri\n\n_host_re = re.compile(\n    r\"\"\"\n    (?P<hostname>\n        [a-z0-9.-]+  # domain or ipv4\n    |\n        \\[[a-f0-9]*:[a-f0-9.:]+]  # ipv6\n    )\n    (?::(?P<port>[1-9][0-9]{,4}))?  # optional port\n    \"\"\",\n    flags=re.ASCII | re.IGNORECASE | re.VERBOSE,\n)\n\n\ndef host_is_trusted(\n    hostname: str | None, trusted_list: t.Collection[str] | None = None\n) -> bool:\n    \"\"\"Perform some checks on a ``Host`` header ``host:port``. The host must be\n    made up of valid characters, but this does not check validity beyond that.\n    If a list of trusted domains is g"
+      },
+      "extra_tokens": [
+        "header",
+        "characters",
+        "port",
+        "domains"
+      ]
+    },
+    {
+      "path": "src/werkzeug/test.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "test.py",
+      "proposed_name": "stream_encode_multipart.py",
+      "proposed_path": "src/werkzeug/stream_encode_multipart.py",
+      "reason": "Most distinctive public symbol stream_encode_multipart among 7.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": ": the server protocol to use.  defaults to HTTP/1.1",
+        "symbols": [
+          {
+            "name": "stream_encode_multipart",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "_iter_data",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "EnvironBuilder",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "ClientRedirectError",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "Client",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "create_environ",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "run_wsgi_app",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "TestResponse",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "Cookie",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "__future__",
+          "dataclasses",
+          "datetime",
+          "json",
+          "mimetypes",
+          "sys",
+          "typing",
+          "wsgiref.types",
+          "collections",
+          "io",
+          "itertools",
+          "random",
+          "time",
+          "types",
+          "urllib.parse",
+          "urllib.parse"
+        ],
+        "comments": [
+          ": the server protocol to use.  defaults to HTTP/1.1",
+          ": the wsgi version to use.  defaults to (1, 0)",
+          ": The default request class used by :meth:`get_request`.",
+          ": The serialization function used when ``json`` is passed.",
+          "Non-standard, added by mod_wsgi, uWSGI",
+          "Non-standard, added by gunicorn",
+          "Don't send these as headers, they're part of the environ.",
+          "The new location has a host, use it for the base URL."
+        ],
+        "excerpt": "from __future__ import annotations\n\nimport dataclasses\nimport datetime as dt\nimport json\nimport mimetypes\nimport sys\nimport typing as t\nimport wsgiref.types as wt\nfrom collections import defaultdict\nfrom io import BytesIO\nfrom itertools import chain\nfrom random import random\nfrom time import time\nfrom types import TracebackType\nfrom urllib.parse import unquote\nfrom urllib.parse import urlsplit\nfrom urllib.parse import urlunsplit\n\nfrom ._internal import _wsgi_decoding_dance\nfrom ._internal import _wsgi_encoding_dance\nfrom .datastructures.auth import Authorization\nfrom .datastructures.file_storage import FileMultiDict\nfrom .datastructures.headers import EnvironHeaders\nfrom .datastructures.headers import Headers\nfrom .datastructures.structures import CallbackDict\nfrom .datastructures.structur"
+      },
+      "extra_tokens": [
+        "wsgi",
+        "response",
+        "request",
+        "environ"
+      ]
+    },
+    {
+      "path": "src/werkzeug/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "cached_property.py",
+      "proposed_path": "src/werkzeug/cached_property.py",
+      "reason": "Most distinctive public symbol cached_property among 8.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "type: ignore[arg-type]",
+        "symbols": [
+          {
+            "name": "T",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "cached_property",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "_get_content_type",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "secure_filename",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "redirect",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "_append_slash_redirect",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "send_file",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "send_from_directory",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "import_string",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "find_modules",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "ImportStringError",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "__future__",
+          "datetime",
+          "io",
+          "mimetypes",
+          "os",
+          "pkgutil",
+          "re",
+          "sys",
+          "typing",
+          "unicodedata",
+          "wsgiref.types",
+          "functools",
+          "time",
+          "urllib.parse",
+          "markupsafe",
+          "._internal"
+        ],
+        "comments": [
+          "type: ignore[arg-type]",
+          "type: ignore[arg-type]",
+          "type: ignore[misc]",
+          "https://cgit.freedesktop.org/xdg/shared-mime-info/tree/freedesktop.org.xml.in",
+          "https://www.iana.org/assignments/media-types/media-types.xhtml",
+          "Types listed in the XDG mime info that have a charset in the IANA registration.",
+          "TODO remove charset param after deprecation",
+          "decompose combined chars, replace compat chars"
+        ],
+        "excerpt": "from __future__ import annotations\n\nimport datetime as dt\nimport io\nimport mimetypes\nimport os\nimport pkgutil\nimport re\nimport sys\nimport typing as t\nimport unicodedata\nimport wsgiref.types as wt\nfrom functools import update_wrapper\nfrom time import time\nfrom urllib.parse import quote\n\nfrom markupsafe import escape\n\nfrom ._internal import _missing\nfrom .datastructures.cache_control import ResponseCacheControl\nfrom .datastructures.etag import ETag\nfrom .datastructures.headers import Headers\nfrom .exceptions import HTTPException\nfrom .exceptions import NotFound\nfrom .security import _windows_device_files\nfrom .security import safe_join\n\nif t.TYPE_CHECKING:\n    from .wrappers.response import Response\n\nT = t.TypeVar(\"T\")\n\n_entity_re = re.compile(r\"&([^;]+);\")\n_filename_ascii_strip_re = re.comp"
+      },
+      "extra_tokens": [
+        "send",
+        "path",
+        "redirect",
+        "directory"
+      ]
+    }
+  ],
+  "path_map": [
+    {
+      "from": "docs/test.rst",
+      "to": "docs/build_environ_wrapped_request.rst"
+    },
+    {
+      "from": "examples/coolmagic/helpers.py",
+      "to": "examples/coolmagic/thread_local_proxy_request.py"
+    },
+    {
+      "from": "examples/coolmagic/utils.py",
+      "to": "examples/coolmagic/threaded_request.py"
+    },
+    {
+      "from": "examples/couchy/templates/new.html",
+      "to": "examples/couchy/templates/submit.html"
+    },
+    {
+      "from": "examples/couchy/utils.py",
+      "to": "examples/couchy/get_random_uid.py"
+    },
+    {
+      "from": "examples/cupoftee/db.py",
+      "to": "examples/cupoftee/database.py"
+    },
+    {
+      "from": "examples/cupoftee/utils.py",
+      "to": "examples/cupoftee/unicodecmp.py"
+    },
+    {
+      "from": "examples/plnt/utils.py",
+      "to": "examples/plnt/strip_tags.py"
+    },
+    {
+      "from": "examples/shorty/templates/new.html",
+      "to": "examples/shorty/templates/submit.html"
+    },
+    {
+      "from": "examples/shorty/utils.py",
+      "to": "examples/shorty/get_random_uid.py"
+    },
+    {
+      "from": "examples/simplewiki/utils.py",
+      "to": "examples/simplewiki/generate_template.py"
+    },
+    {
+      "from": "examples/webpylike/example.py",
+      "to": "examples/webpylike/about.py"
+    },
+    {
+      "from": "src/werkzeug/_internal.py",
+      "to": "src/werkzeug/t.py"
+    },
+    {
+      "from": "src/werkzeug/middleware/shared_data.py",
+      "to": "src/werkzeug/middleware/shared_data_middleware.py"
+    },
+    {
+      "from": "src/werkzeug/sansio/utils.py",
+      "to": "src/werkzeug/sansio/host_is_trusted.py"
+    },
+    {
+      "from": "src/werkzeug/test.py",
+      "to": "src/werkzeug/stream_encode_multipart.py"
+    },
+    {
+      "from": "src/werkzeug/utils.py",
+      "to": "src/werkzeug/cached_property.py"
+    },
+    {
+      "from": "src/werkzeug/wrappers/__init__.py",
+      "to": "src/werkzeug/mixins/__init__.py"
+    },
+    {
+      "from": "src/werkzeug/wrappers/request.py",
+      "to": "src/werkzeug/mixins/request.py"
+    },
+    {
+      "from": "src/werkzeug/wrappers/response.py",
+      "to": "src/werkzeug/mixins/response.py"
+    },
+    {
+      "from": "src/werkzeug/wrappers",
+      "to": "src/werkzeug/mixins"
+    }
+  ],
+  "warnings": [],
+  "skipped": [
+    {
+      "path": "docs/deployment/index.rst",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "docs/index.rst",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "docs/middleware/index.rst",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "docs/middleware/shared_data.rst",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "docs/utils.rst",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "docs/wrappers.rst",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/coolmagic/templates/static/index.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/i18nurls/templates/index.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/plnt/templates/index.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/shortly/templates/404.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "src/werkzeug/py.typed",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/live_apps/data_app.py",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/middleware/test_shared_data.py",
+      "reason": "test discovery name"
+    },
+    {
+      "path": "tests/res/index.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/res/test.txt",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/sansio/test_utils.py",
+      "reason": "test discovery name"
+    },
+    {
+      "path": "tests/test_internal.py",
+      "reason": "test discovery name"
+    },
+    {
+      "path": "tests/test_test.py",
+      "reason": "test discovery name"
+    },
+    {
+      "path": "tests/test_utils.py",
+      "reason": "test discovery name"
+    },
+    {
+      "path": "tests/test_wrappers.py",
+      "reason": "test discovery name"
+    }
+  ]
+}

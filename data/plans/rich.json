@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "backend": "none",
+  "root": "/workspace/dirindex-work/rich/renamed",
+  "items": [
+    {
+      "path": "rich/bar.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "bar.py",
+      "proposed_name": "begin_block_elements.py",
+      "proposed_path": "rich/begin_block_elements.py",
+      "reason": "Most distinctive public symbol BEGIN_BLOCK_ELEMENTS among 3.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "There are left-aligned characters for 1/8 to 7/8, but",
+        "symbols": [
+          {
+            "name": "BEGIN_BLOCK_ELEMENTS",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "END_BLOCK_ELEMENTS",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "FULL_BLOCK",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "Bar",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          ".color",
+          ".console",
+          ".jupyter",
+          ".measure",
+          ".segment",
+          ".style"
+        ],
+        "comments": [
+          "There are left-aligned characters for 1/8 to 7/8, but",
+          "the right-aligned characters exist only for 1/8 and 4/8.",
+          "When start and end fall into the same cell, we ideally should render",
+          "a symbol that's \"center-aligned\", but there is no good symbol in Unicode.",
+          "In this case, we fall back to right-aligned block symbol for simplicity."
+        ],
+        "excerpt": "from .color import Color\nfrom .console import Console, ConsoleOptions, RenderResult\nfrom .jupyter import JupyterMixin\nfrom .measure import Measurement\nfrom .segment import Segment\nfrom .style import Style\n\n# There are left-aligned characters for 1/8 to 7/8, but\n# the right-aligned characters exist only for 1/8 and 4/8.\nBEGIN_BLOCK_ELEMENTS = [\"\u2588\", \"\u2588\", \"\u2588\", \"\u2590\", \"\u2590\", \"\u2590\", \"\u2595\", \"\u2595\"]\nEND_BLOCK_ELEMENTS = [\" \", \"\u258f\", \"\u258e\", \"\u258d\", \"\u258c\", \"\u258b\", \"\u258a\", \"\u2589\"]\nFULL_BLOCK = \"\u2588\"\n\n\nclass Bar(JupyterMixin):\n    \"\"\"Renders a solid block bar.\n\n    Args:\n        size (float): Value for the end of the bar.\n        begin (float): Begin point (between 0 and size, inclusive).\n        end (float): End point (between 0 and size, inclusive).\n        width (int, optional): Width of the bar, or ``None`` for maximum width. "
+      },
+      "extra_tokens": [
+        "aligned",
+        "end",
+        "color",
+        "symbol"
+      ]
+    }
+  ],
+  "path_map": [
+    {
+      "from": "rich/bar.py",
+      "to": "rich/begin_block_elements.py"
+    }
+  ],
+  "warnings": [],
+  "skipped": [
+    {
+      "path": "docs/source/index.rst",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "docs/source/reference/bar.rst",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "rich/__main__.py",
+      "reason": "protected file name"
+    },
+    {
+      "path": "rich/py.typed",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/test_bar.py",
+      "reason": "test discovery name"
+    }
+  ]
+}

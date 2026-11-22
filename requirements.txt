@@ -1,0 +1,5 @@
+# Python 3.11+ . Install repo-atlas at the pinned commit used in the paper.
+repo-atlas @ git+https://github.com/Agentic-Memory-Foundation/repo-atlas@16be16f
+numpy
+scipy
+matplotlib

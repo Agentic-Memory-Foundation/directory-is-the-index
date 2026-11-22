@@ -1,0 +1,3835 @@
+{
+ "procedure": "Derive file-localization tasks from real bug-fix commits.\n\nFor each repository pinned at a commit, walk non-merge history and keep a\ncommit when:\n  * its subject matches a fix keyword (fix, fixes, fixed, bug, correct, resolve,\n    regression, crash, handle),\n  * it modifies (status M) between 1 and 3 source files, where a source file has\n    a .py/.js/.mjs/.cjs/.ts extension and is not a test, doc, example,\n    benchmark, script, type declaration (.d.ts) or build file,\n  * every such file still exists at the same path in the pinned snapshot.\nSubjects that look like maintenance (revert, merge, bump, release,\npre-commit, typo, lint, type-checker names, changelog, docstring, CI, tests,\nflaky) are dropped. The query is the commit subject with conventional-commit type and scope,\nissue/PR references and fix verbs removed. Queries with fewer than three\ncontent tokens, or that name a target file with its extension, are dropped.\nUp to MAX_PER_REPO most recent tasks per repository are kept.\n",
+ "repos": {
+  "requests": {
+   "slug": "psf/requests",
+   "lang": "python",
+   "head": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+   "head_date": "2026-10-26",
+   "n_tasks": 10,
+   "n_source_files": 19
+  },
+  "click": {
+   "slug": "pallets/click",
+   "lang": "python",
+   "head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "head_date": "2026-11-16",
+   "n_tasks": 40,
+   "n_source_files": 17
+  },
+  "httpx": {
+   "slug": "encode/httpx",
+   "lang": "python",
+   "head": "7cff5f79bc78649bbcd3fd9aa7a74c86e0f63016",
+   "head_date": "2026-11-16",
+   "n_tasks": 38,
+   "n_source_files": 23
+  },
+  "marshmallow": {
+   "slug": "marshmallow-code/marshmallow",
+   "lang": "python",
+   "head": "f268f0c4d12c4edb43743ca5703eed7954320245",
+   "head_date": "2026-11-18",
+   "n_tasks": 40,
+   "n_source_files": 15
+  },
+  "arrow": {
+   "slug": "arrow-py/arrow",
+   "lang": "python",
+   "head": "2224255c4acc594d734cef0bbc83360452a67983",
+   "head_date": "2026-04-30",
+   "n_tasks": 40,
+   "n_source_files": 10
+  },
+  "rich": {
+   "slug": "Textualize/rich",
+   "lang": "python",
+   "head": "3a109ccdffe5b2d0e30684a304fbd388e99ce57b",
+   "head_date": "2026-11-07",
+   "n_tasks": 40,
+   "n_source_files": 100
+  },
+  "axios": {
+   "slug": "axios/axios",
+   "lang": "js",
+   "head": "9f0f4ddfe72b4c06afafe1a658e6ee53d35b5760",
+   "head_date": "2026-11-18",
+   "n_tasks": 40,
+   "n_source_files": 74
+  },
+  "express": {
+   "slug": "expressjs/express",
+   "lang": "js",
+   "head": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+   "head_date": "2026-11-02",
+   "n_tasks": 40,
+   "n_source_files": 7
+  },
+  "werkzeug": {
+   "slug": "pallets/werkzeug",
+   "lang": "python",
+   "head": "0f43c6ebd426039e4b99ec22535c2c8a2ec2f69f",
+   "head_date": "2026-11-09",
+   "n_tasks": 40,
+   "n_source_files": 55
+  },
+  "got": {
+   "slug": "sindresorhus/got",
+   "lang": "ts",
+   "head": "c196ad006b5c5c21717bafb93a384e68d2f33998",
+   "head_date": "2026-11-20",
+   "n_tasks": 40,
+   "n_source_files": 28
+  }
+ },
+ "tasks": [
+  {
+   "repo": "requests",
+   "id": "requests-6f205ff4",
+   "commit": "6f205ff422bccd5e4c4fc0b64c5f3e7df5181db6",
+   "subject": "Fix `_encode_files` detection for `__getattr__`-based file wrappers (#7502)",
+   "query": "`_encode_files` detection for `__getattr__`-based file wrappers",
+   "targets": [
+    "src/requests/models.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-e511bc72",
+   "commit": "e511bc72777a94c45d004e010c597925092e1efe",
+   "subject": "Fix mutability issues with headers input types (#7431)",
+   "query": "mutability issues with headers input types",
+   "targets": [
+    "src/requests/_types.py",
+    "src/requests/models.py",
+    "src/requests/sessions.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-6404f345",
+   "commit": "6404f345e562d962abe6700a1c357ec1e7e18232",
+   "subject": "Fix `prepare_body` stream detection for `__getattr__`-based file wrappers (#7433)",
+   "query": "`prepare_body` stream detection for `__getattr__`-based file wrappers",
+   "targets": [
+    "src/requests/models.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-3816cfa1",
+   "commit": "3816cfa1abd42dca21b9e837f26c59b246016aaf",
+   "subject": "Parameterize SupportsItems to handle Mapping key invariance (#7426)",
+   "query": "Parameterize SupportsItems to handle Mapping key invariance",
+   "targets": [
+    "src/requests/_types.py",
+    "src/requests/utils.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-f0198e6d",
+   "commit": "f0198e6dfc431a2293dc16e1b1e8fcddc910a7f3",
+   "subject": "Fix malformed value parsing for Content-Type (#7309)",
+   "query": "malformed value parsing for Content-Type",
+   "targets": [
+    "src/requests/utils.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-bc7dd0fc",
+   "commit": "bc7dd0fc4d56e808bcdd85ac2d797b3107c89259",
+   "subject": "Fix cosmetic header validity parsing regex (#7308)",
+   "query": "cosmetic header validity parsing regex",
+   "targets": [
+    "src/requests/_internal_utils.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-47914226",
+   "commit": "47914226c2968802f2cdee3f6f0f6e06e4472f64",
+   "subject": "Fix empty netrc entry usage (#7205)",
+   "query": "empty netrc entry usage",
+   "targets": [
+    "src/requests/utils.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-1604e20f",
+   "commit": "1604e20fc87ce212cf3a02474a6d7509b640cbbb",
+   "subject": "Fix the proxy_bypass_registry function all returning true in some cases.",
+   "query": "the proxy_bypass_registry function all returning true in some cases",
+   "targets": [
+    "src/requests/utils.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-3ff3ff21",
+   "commit": "3ff3ff21dd45957c9e143cd500291959bb15f690",
+   "subject": "Fix #6628 - JSONDecodeError are not deserializable",
+   "query": "JSONDecodeError are not deserializable",
+   "targets": [
+    "src/requests/exceptions.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-c32b0462",
+   "commit": "c32b046243dcbf0dceb952da1317261109ac45c4",
+   "subject": "Fix missing space in error message",
+   "query": "missing space in error message",
+   "targets": [
+    "src/requests/utils.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-c53d3732",
+   "commit": "c53d3732b98c764932e146c007146ad402acb229",
+   "subject": "Fix `show_envvar` output for a sequence or an empty `envvar`",
+   "query": "`show_envvar` output for a sequence or an empty `envvar`",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-f67c2bb6",
+   "commit": "f67c2bb6c2f055c1c7a57cd46c3697fc26a7742e",
+   "subject": "Fix short help abbreviation",
+   "query": "short help abbreviation",
+   "targets": [
+    "src/click/utils.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-fc518e41",
+   "commit": "fc518e41218b447e875fe27244ae692c269bcb77",
+   "subject": "Fix race condition on `KeyboardInterrupt` arriving in `Command.main()`",
+   "query": "race condition on `KeyboardInterrupt` arriving in `Command.main`",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-f58ca3e8",
+   "commit": "f58ca3e81424a35626c8a475eb59ab95589008ce",
+   "subject": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members",
+   "query": "`copy`, `deepcopy` and `pickle` of `Sentinel` members",
+   "targets": [
+    "src/click/_utils.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-9835b0f7",
+   "commit": "9835b0f7612d1b1ea180a975fd6d24cf16791ba8",
+   "subject": "Resolve the pager command once, in `_pager_contextmanager`",
+   "query": "Resolve the pager command once, in `_pager_contextmanager`",
+   "targets": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-07c909f2",
+   "commit": "07c909f23f0f83b5ca137c167b9a134d66201f67",
+   "subject": "Validate style() color arguments, fix explicit black color argument",
+   "query": "Validate style color arguments, explicit black color argument",
+   "targets": [
+    "src/click/termui.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-bec59289",
+   "commit": "bec59289d8cf9b9b4010642b2fee483e5f8eeefc",
+   "subject": "Fix `package_name` resolution when top-level module differs from distribution name",
+   "query": "`package_name` resolution when top-level module differs from distribution name",
+   "targets": [
+    "src/click/decorators.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-762c97ee",
+   "commit": "762c97eef7c1b3779678992f26a553a2a8c80793",
+   "subject": "Fix double-bracketing of choices in synopsis",
+   "query": "double-bracketing of choices in synopsis",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-bff780ff",
+   "commit": "bff780ff9df7a8d0a271db2f80c17c7be32dc2a1",
+   "subject": "Fix layout, align full version",
+   "query": "layout, align full version",
+   "targets": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-9a2d169f",
+   "commit": "9a2d169fcf5c3cce7b0cd5971ca2786e1f72c210",
+   "subject": "fix generic typed dict `TypeError` on Python 3.10",
+   "query": "generic typed dict `TypeError` on Python 3.10",
+   "targets": [
+    "src/click/types.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-77bd81f3",
+   "commit": "77bd81f3f0c9d7fc8e1ca83f641c41489c508991",
+   "subject": "`types`: fix variance issues and improve type coverage",
+   "query": "`types`: variance issues and improve type coverage",
+   "targets": [
+    "src/click/types.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-82f377c5",
+   "commit": "82f377c547e1867d073f02bb8f476214d07e245b",
+   "subject": "Fix deprecated label formatting",
+   "query": "deprecated label formatting",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-b7e5fd4c",
+   "commit": "b7e5fd4cc7de70280eccd39f2bb956df617e5519",
+   "subject": "Fix broken fish completion and multiline help string",
+   "query": "broken fish completion and multiline help string",
+   "targets": [
+    "src/click/shell_completion.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-4d3db84b",
+   "commit": "4d3db84b251518e97299a38a5ca4bab3d01873a2",
+   "subject": "handle empty bytes in echo",
+   "query": "handle empty bytes in echo",
+   "targets": [
+    "src/click/utils.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-7d05a59b",
+   "commit": "7d05a59b9d46a415d85937630d1d812cf477f60a",
+   "subject": "Fix get_parameter_source() during type conversion and eager callbacks",
+   "query": "get_parameter_source during type conversion and eager callbacks",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-c6bf75fa",
+   "commit": "c6bf75fa74bff6523375cf91f97af0a7aae85fce",
+   "subject": "Fixes windows specific error regarding spaces in filepaths for open_url.",
+   "query": "windows specific error regarding spaces in filepaths for open_url",
+   "targets": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-0551bf53",
+   "commit": "0551bf53588ae87f462d336f24f853a156fefe3a",
+   "subject": "Fix `HelpFormatter.write_usage` producing spurious characters",
+   "query": "`HelpFormatter.write_usage` producing spurious characters",
+   "targets": [
+    "src/click/formatting.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-0f71fe77",
+   "commit": "0f71fe771ceefd5715b3b375c9b2e3a701c0648e",
+   "subject": "Fix dual-option arbitration to respect explicit defaults",
+   "query": "dual-option arbitration to respect explicit defaults",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-a09c1c65",
+   "commit": "a09c1c655eef3d43181eb46036b66cf058d72df4",
+   "subject": "fix: show custom error message in prompt with hide_input=True",
+   "query": "show custom error message in prompt with hide_input=True",
+   "targets": [
+    "src/click/termui.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-73e15500",
+   "commit": "73e155006526575548d143ef519995f540547e52",
+   "subject": "Fix sentinel typing and its uses in parser (#3396)",
+   "query": "sentinel typing and its uses in parser",
+   "targets": [
+    "src/click/_utils.py",
+    "src/click/core.py",
+    "src/click/parser.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-19fd4d6e",
+   "commit": "19fd4d6e18bc9fce451f92f422696b11169faa57",
+   "subject": "Fix: Ensure fish completion handles multiline help strings correctly (#3126)",
+   "query": "Ensure fish completion handles multiline help strings correctly",
+   "targets": [
+    "src/click/shell_completion.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-c5cced7b",
+   "commit": "c5cced7b3096804567688df645194e3ed3dfa88b",
+   "subject": "fix: `_termui_impl.open_url()` \u2014 'start' on Windows is a cmd built-in, not an executable (#3186)",
+   "query": "`_termui_impl.open_url` \u2014 'start' on Windows is a cmd built-in, not an executable",
+   "targets": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-2468b709",
+   "commit": "2468b70997a6ec27ced4b4867954c90da3f92075",
+   "subject": "Fix readline backspace/line-wrapping on linux (#2969)",
+   "query": "readline backspace/line-wrapping on linux",
+   "targets": [
+    "src/click/termui.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-b96c2601",
+   "commit": "b96c2601af4e01341b4d2c0db494ebee4aef8f42",
+   "subject": "Document and fix command string sanitizing with `shlex.split`",
+   "query": "Document and command string sanitizing with `shlex.split`",
+   "targets": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-d340b0c1",
+   "commit": "d340b0c1202284a1b9d0ca892549208527d586ce",
+   "subject": "Fix speculative speculative empty string check",
+   "query": "speculative speculative empty string check",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-546f2851",
+   "commit": "546f2851f414b07413777ebcae89b2c21a685252",
+   "subject": "Fix callable ``flag_value`` being instantiated when used as a default",
+   "query": "callable ``flag_value`` being instantiated when used as a default",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-955ca492",
+   "commit": "955ca492a6b9e8de0660dae1c415568ca6f9c4b3",
+   "subject": "Cleanup changes to fix flag_value bug",
+   "query": "Cleanup changes to flag_value",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-34723d12",
+   "commit": "34723d12b1e5abe1459813ce0596535da53b55d8",
+   "subject": "Fix _pipepager()/_tempfilepage() to work with multi-call binaries",
+   "query": "_pipepager/_tempfilepage to work with multi-call binaries",
+   "targets": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-1c20dc6e",
+   "commit": "1c20dc6e724cd5625faaa17b715ba928d44c08bf",
+   "subject": "Fix default handling to defer UNSET normalization",
+   "query": "default handling to defer UNSET normalization",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-701b3131",
+   "commit": "701b313160be12752e49b3f7cea32402c0969a69",
+   "subject": "Fix completions for quoted/escaped parameters in Fish (#3013)",
+   "query": "completions for quoted/escaped parameters in Fish",
+   "targets": [
+    "src/click/shell_completion.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-812b8000",
+   "commit": "812b8000f79c1fbb747a2de5114fc74515558857",
+   "subject": "Fix rendering when `prompt_suffix` is empty",
+   "query": "rendering when `prompt_suffix` is empty",
+   "targets": [
+    "src/click/termui.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-a1235aac",
+   "commit": "a1235aacb1be55dc66ddcfefbf64dec44b6ab54d",
+   "subject": "Fix Zsh completions with colons (#2846)",
+   "query": "Zsh completions with colons",
+   "targets": [
+    "src/click/shell_completion.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-e37cad2a",
+   "commit": "e37cad2a8b6c32ee0d1597e4d43e778910ccd43a",
+   "subject": "BUG/TST: fix a race in `click.testing.StreamMixer`'s finalization, seen in a multi-threaded context",
+   "query": "/TST: a race in `click.testing.StreamMixer`'s finalization, seen in a multi-threaded context",
+   "targets": [
+    "src/click/testing.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-3155dcac",
+   "commit": "3155dcac03fec1bbbcca5afcec10d1c097ad8092",
+   "subject": "fix(typing): Using correct typing for `param_hint`",
+   "query": "Using correct typing for `param_hint`",
+   "targets": [
+    "src/click/exceptions.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-9caedb92",
+   "commit": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+   "subject": "Fix reconciliation of envvar with default, flag_value and type parameters for flag options",
+   "query": "reconciliation of envvar with default, flag_value and type parameters for flag options",
+   "targets": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-93c6966e",
+   "commit": "93c6966eb3a575c2b600434d1cc9f4b3aee505ac",
+   "subject": "testing/CliRunner: Fix regression related to EOF introduced in 262bdf0",
+   "query": "testing/CliRunner: regression related to EOF introduced in 262bdf0",
+   "targets": [
+    "src/click/testing.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-ac6a2acf",
+   "commit": "ac6a2acfdb4550c35ce69ce54db502ba96c96324",
+   "subject": "Fix shell completion for nested groups",
+   "query": "shell completion for nested groups",
+   "targets": [
+    "src/click/shell_completion.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-4fd2fea0",
+   "commit": "4fd2fea0db423d242aedcae0a5f664efe0a93484",
+   "subject": "Fix condition for setting flag value when type is provided",
+   "query": "condition for setting flag value when type is provided",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-4ffa1ef3",
+   "commit": "4ffa1ef3b6d23208f65ac54f688f02856aa0d660",
+   "subject": "Correct click.edit typing (#2804)",
+   "query": "Correct click.edit typing",
+   "targets": [
+    "src/click/_termui_impl.py",
+    "src/click/termui.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-ffd43e9d",
+   "commit": "ffd43e9dc3b90bd698088fc7ebac9dbc6a4444b2",
+   "subject": "Fixed missing reset on _compat.should_strip_ansi.",
+   "query": "missing reset on _compat.should_strip_ansi",
+   "targets": [
+    "src/click/testing.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-89599a95",
+   "commit": "89599a9541af14bcf906fc4ed58ccbdf403802ba",
+   "subject": "Fix `verify=False`, `cert=...` case. (#3442)",
+   "query": "`verify=False`, `cert=...` case",
+   "targets": [
+    "httpx/_config.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-a33c8785",
+   "commit": "a33c87852b8a0dddc65e5f739af1e0a6fca4b91f",
+   "subject": "Fix `extensions` type annotation. (#3380)",
+   "query": "`extensions` type annotation",
+   "targets": [
+    "httpx/_models.py",
+    "httpx/_types.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-47f4a96f",
+   "commit": "47f4a96ffaaaa07dca1614409549b5d7a6e7af49",
+   "subject": "Handle empty zstd responses (#3412)",
+   "query": "Handle empty zstd responses",
+   "targets": [
+    "httpx/__version__.py",
+    "httpx/_decoders.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-88a81c5d",
+   "commit": "88a81c5d31a4a8b4bd0a860dedd3bb12dc09ff86",
+   "subject": "[fix] Use proxy ssl context consistently (#3175)",
+   "query": "[] Use proxy ssl context consistently",
+   "targets": [
+    "httpx/_transports/default.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-a7092af2",
+   "commit": "a7092af2fda78d92daaad7627e4cf0cf5e94b019",
+   "subject": "Resolve queryparam quoting (#3187)",
+   "query": "Resolve queryparam quoting",
+   "targets": [
+    "httpx/_urlparse.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-6d852d31",
+   "commit": "6d852d319acd5d97caf14037dff15ede04b37542",
+   "subject": "Fix client.send() timeout new Request instance (#3116)",
+   "query": "client.send timeout new Request instance",
+   "targets": [
+    "httpx/_client.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-99cba6ac",
+   "commit": "99cba6ac642b12f0331d069ae324402c54c4c600",
+   "subject": "Fix RFC 2069 mode digest authentication (#3045)",
+   "query": "RFC 2069 mode digest authentication",
+   "targets": [
+    "httpx/_auth.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-1e110964",
+   "commit": "1e110964736a95d822144390b99d7ecf17fca527",
+   "subject": "Fixed `iter_text` adding an empty string (#2998)",
+   "query": "`iter_text` adding an empty string",
+   "targets": [
+    "httpx/_decoders.py",
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-a682f6f1",
+   "commit": "a682f6f1c7f1c5e10c66ae5bef139aea37ef0c4e",
+   "subject": "Fix exception suppression in asgi transport (#2669)",
+   "query": "exception suppression in asgi transport",
+   "targets": [
+    "httpx/_transports/asgi.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-ee432c0d",
+   "commit": "ee432c0d3098375df258b6d5844e7569080b2369",
+   "subject": "Fix for gen-delims escaping behaviour in path/query/fragment (#2701)",
+   "query": "for gen-delims escaping behaviour in path/query/fragment",
+   "targets": [
+    "httpx/_urlparse.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-9ae170a9",
+   "commit": "9ae170a936df39f42a6ddf8eb2c27026e20bea7e",
+   "subject": "Fix optional percent encoding behaviour. (#2671)",
+   "query": "optional percent encoding behaviour",
+   "targets": [
+    "httpx/_urlparse.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-15d09a3b",
+   "commit": "15d09a3bbc20372cd87e48f17f7c9381c8220a0f",
+   "subject": "fix: NO_PROXY should support IPv4, IPv6 and localhost (#2659)",
+   "query": "NO_PROXY should support IPv4, IPv6 and localhost",
+   "targets": [
+    "httpx/_utils.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-c1cc6b24",
+   "commit": "c1cc6b2462e95b84315c67bd5aefb33df73d06c4",
+   "subject": "Fixes #2666: None is the default value of file for httpx.NetRCAuth (#2667)",
+   "query": "None is the default value of file for httpx.NetRCAuth",
+   "targets": [
+    "httpx/_auth.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-f0fd9192",
+   "commit": "f0fd91925bc8663b4ec3635c302aa07fe5f8e72e",
+   "subject": "fix type annotation for MockTransport (#2581)",
+   "query": "type annotation for MockTransport",
+   "targets": [
+    "httpx/_transports/mock.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-1ff67ea4",
+   "commit": "1ff67ea47cd436fd2a835d00bcc830310ff9a0cd",
+   "subject": "Typing: use wsgiref.types to validate types and fix issues uncovered (#2467)",
+   "query": "use wsgiref.types to validate types and issues uncovered",
+   "targets": [
+    "httpx/_transports/wsgi.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-d5900cd4",
+   "commit": "d5900cd40ec85e47800e21e77bc684b9f65325ed",
+   "subject": "Fix empty query params (#2354)",
+   "query": "empty query params",
+   "targets": [
+    "httpx/_urls.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-c82885ac",
+   "commit": "c82885ac04f7c3439dfdd4d26614913bf09389c9",
+   "subject": "Fix cli docs --proxies #2124 (#2125)",
+   "query": "cli docs --proxies",
+   "targets": [
+    "httpx/_main.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-2814fd37",
+   "commit": "2814fd379c4738d402e57f9560194b42adee8ebf",
+   "subject": "Fix console markup escaping issue (#1866)",
+   "query": "console markup escaping issue",
+   "targets": [
+    "httpx/_main.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-321d4aa5",
+   "commit": "321d4aa5097fe7f24cdfed7191c44de589294780",
+   "subject": "Fix Headers.update to correctly handle repeated headers (#2038)",
+   "query": "Headers.update to correctly handle repeated headers",
+   "targets": [
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-b7dc0c3d",
+   "commit": "b7dc0c3df68279ce89f016a69a41b27a2346d54d",
+   "subject": "Fix for stream uploads that subclass SyncByteStream/AsyncByteStream (#2016)",
+   "query": "for stream uploads that subclass SyncByteStream/AsyncByteStream",
+   "targets": [
+    "httpx/_content.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-4882e980",
+   "commit": "4882e980494aa72032bef773eb15462af25dcd9a",
+   "subject": "Fix response.url annotation (#1940)",
+   "query": "response.url annotation",
+   "targets": [
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-0b4a8325",
+   "commit": "0b4a83257bef85559d91b466e4ac94a216a25485",
+   "subject": "BUG: wsgi.error should be TextIO, not BytesIO in WSGI transport (#1828)",
+   "query": "wsgi.error should be TextIO, not BytesIO in WSGI transport",
+   "targets": [
+    "httpx/_transports/wsgi.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-10b60d47",
+   "commit": "10b60d47c71e352f06c418f31095f381ea36c6b8",
+   "subject": "Fix iter_bytes with empty content (#1827)",
+   "query": "iter_bytes with empty content",
+   "targets": [
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-c75ddc26",
+   "commit": "c75ddc26c7e32e7c5fe99263899a187ff537aecc",
+   "subject": "Fix Content-Length for unicode file contents with multipart (#1537)",
+   "query": "Content-Length for unicode file contents with multipart",
+   "targets": [
+    "httpx/_multipart.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-6cb16724",
+   "commit": "6cb1672459b0c1386cb36b89a92b87419fdc478c",
+   "subject": "Fix some cases of merging with base_url (#1532)",
+   "query": "some cases of merging with base_url",
+   "targets": [
+    "httpx/_client.py",
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-02a692ab",
+   "commit": "02a692aba574a8e1ea7abd6fdfbfa77258ad8e6e",
+   "subject": "Handle default ports in WSGITransport (#1469)",
+   "query": "Handle default ports in WSGITransport",
+   "targets": [
+    "httpx/_transports/wsgi.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-7fda99fc",
+   "commit": "7fda99fcefcd0301fab3e5268919ad463352d4c6",
+   "subject": "Correctly handle ipv6 addresses as a part of URL (#1349)",
+   "query": "Correctly handle ipv6 addresses as a part of URL",
+   "targets": [
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-666cbbdf",
+   "commit": "666cbbdfe8259e7b6363a2eec5df8ab60e7b6003",
+   "subject": "Fix automatic .read() when Response instances are created with content=<str> (#1324)",
+   "query": "automatic .read when Response instances are created with content=<str>",
+   "targets": [
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-d25f2bfe",
+   "commit": "d25f2bfeff35bc1d35959a06e84e33484f3a257a",
+   "subject": "Fix stream unsetting auth (#1312)",
+   "query": "stream unsetting auth",
+   "targets": [
+    "httpx/_client.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-e53f9959",
+   "commit": "e53f995994d835735f757f63cc763ef641ff8cbc",
+   "subject": "Fix ASGITransport path escaping (#1307)",
+   "query": "ASGITransport path escaping",
+   "targets": [
+    "httpx/_transports/asgi.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-33d339a2",
+   "commit": "33d339a2622cbb6c8670ba07389a842c8c85c616",
+   "subject": "Handle multiple auth headers correctly (#1240)",
+   "query": "Handle multiple auth headers correctly",
+   "targets": [
+    "httpx/_auth.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-19515e8a",
+   "commit": "19515e8a8b7df6e5064047f02df307798c184ef5",
+   "subject": "Fix request auto headers (#1205)",
+   "query": "request auto headers",
+   "targets": [
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-a226c608",
+   "commit": "a226c60861f651b9874e31e66b3bb7f0db46c96d",
+   "subject": "Fix #1146 Set default allow_redirects to true (#1183)",
+   "query": "Set default allow_redirects to true",
+   "targets": [
+    "httpx/_api.py",
+    "httpx/_client.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-655773e1",
+   "commit": "655773e1c1b75895eda927d5a9d22a3b5b8f572d",
+   "subject": "Handle URL quoting username and password components. (#1159)",
+   "query": "Handle URL quoting username and password components",
+   "targets": [
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-4cf74bc4",
+   "commit": "4cf74bc40508f1d22e1159bc93607e9c777e41b2",
+   "subject": "Fix behaviour with multiple Set-Cookie headers (#1156)",
+   "query": "behaviour with multiple Set-Cookie headers",
+   "targets": [
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-d76b2c2f",
+   "commit": "d76b2c2fb7241e5a21f6df86d6142790d4548b8c",
+   "subject": "Handle bare env proxy hostname gracefully (#1120)",
+   "query": "Handle bare env proxy hostname gracefully",
+   "targets": [
+    "httpx/_utils.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-ad5e6eb8",
+   "commit": "ad5e6eb8b0bd4a23218f835cf70025f2f7897cc0",
+   "subject": "Fixes #1033 - Ensure that text that spans 3 invocations before newline is handled - don't clobber the buffer between invocations that haven't seen any lines. (#1034)",
+   "query": "Ensure that text that spans 3 invocations before newline is handled - don't clobber the buffer between invocations that haven't seen any lines",
+   "targets": [
+    "httpx/_decoders.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-e724abdc",
+   "commit": "e724abdcd190eca5ac17e7da23fd79db5f10df7c",
+   "subject": "Fix pool option warnings for default connection pool (#980)",
+   "query": "pool option warnings for default connection pool",
+   "targets": [
+    "httpx/_config.py",
+    "httpx/_utils.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-5761beab",
+   "commit": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+   "subject": "Fix Pluck handling of empty data_key",
+   "query": "Pluck handling of empty data_key",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-902f99c4",
+   "commit": "902f99c4151d1f0c4c3b8e8dfbafc7b6a76aeaa6",
+   "subject": "Fix URL validator rejecting a fragment after an empty path (#3016)",
+   "query": "URL validator rejecting a fragment after an empty path",
+   "targets": [
+    "src/marshmallow/validate.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-f07eadc8",
+   "commit": "f07eadc87dfac25ed505d5cd9d186920f2682733",
+   "subject": "Fix validate.Email to accept IDNs (#2937)",
+   "query": "validate.Email to accept IDNs",
+   "targets": [
+    "src/marshmallow/validate.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-3bc191ab",
+   "commit": "3bc191ab3c8cac8356839bcde0918cb6aed4d3a1",
+   "subject": "Fix Field.error_messages type to allow dict and list values (#2907)",
+   "query": "Field.error_messages type to allow dict and list values",
+   "targets": [
+    "src/marshmallow/fields.py",
+    "src/marshmallow/types.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-024b5d09",
+   "commit": "024b5d09e9f026f0f96d220e243be69346687ce0",
+   "subject": "Fix Enum field by-name lookup to only return actual members (#2902)",
+   "query": "Enum field by-name lookup to only return actual members",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-252090c7",
+   "commit": "252090c7c707166cf4fcfcdc73eb4376b7bbc4b7",
+   "subject": "Fix nested partial to use attr_name instead of data_key for prefix (#2903)",
+   "query": "nested partial to use attr_name instead of data_key for prefix",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-65374df0",
+   "commit": "65374df0c31cdc45acc4435741779298201306a2",
+   "subject": "Fix OneOf.options() emitting phantom entries when labels outnumber choices (#2909)",
+   "query": "OneOf.options emitting phantom entries when labels outnumber choices",
+   "targets": [
+    "src/marshmallow/validate.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-070dde08",
+   "commit": "070dde08bad456e743a0d2e1842c142a799a9568",
+   "subject": "Fix Constant field with required=True raising ValueError (#2901)",
+   "query": "Constant field with required=True raising ValueError",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-19ca8dce",
+   "commit": "19ca8dce2d5bde94509a4a89e495f35c695442d5",
+   "subject": "Fix Constant field rejecting None values during load (#2894)",
+   "query": "Constant field rejecting None values during load",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-a45329df",
+   "commit": "a45329dfde2f46bcea67b384912b21ca39fcfbd6",
+   "subject": "Fix case sensitivity in validator",
+   "query": "case sensitivity in validator",
+   "targets": [
+    "src/marshmallow/validate.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-2b84b56e",
+   "commit": "2b84b56e9a80d07b65d74811673e8e5cf46cd0f1",
+   "subject": "(fix) missing constant with len validation (#2861)",
+   "query": "() missing constant with len validation",
+   "targets": [
+    "src/marshmallow/constants.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-2feeda7b",
+   "commit": "2feeda7b2204b970cb829046114504845bf4dddd",
+   "subject": "docs: fix tuple spelling mistake (#2838)",
+   "query": "tuple spelling mistake",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-5429f0d4",
+   "commit": "5429f0d4c6e346dc751599073cab67d66eefbcb2",
+   "subject": "Fix incorrect export by removing 'pprint' from __all__. (#2823)",
+   "query": "incorrect export by removing 'pprint' from __all__",
+   "targets": [
+    "src/marshmallow/__init__.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-c8367950",
+   "commit": "c83679506045fe7aea4fb7270235f20a2f8641b2",
+   "subject": "Fix types for class Meta options (#2806)",
+   "query": "types for class Meta options",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-76bc28ae",
+   "commit": "76bc28ae74e723760d54f097290ba85e717d5fe4",
+   "subject": "fix: add `file` handling to URL fields (#2800)",
+   "query": "add `file` handling to URL fields",
+   "targets": [
+    "src/marshmallow/validate.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-94234acd",
+   "commit": "94234acd1a98e5fd8b21ba3e8f78ac87a4996949",
+   "subject": "Handle post_load methods that append to data (#2797)",
+   "query": "Handle post_load methods that append to data",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-eabaa833",
+   "commit": "eabaa83360392a8690dc2326dc9886e956567f4b",
+   "subject": "Fix typing of validates_schema (#2793)",
+   "query": "typing of validates_schema",
+   "targets": [
+    "src/marshmallow/decorators.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-9f751e1c",
+   "commit": "9f751e1cef943e2ca1a77f93d3483b4a171d4303",
+   "subject": "Fix handling data_key in ValidationErrors raised in schema validators (#2792)",
+   "query": "handling data_key in ValidationErrors raised in schema validators",
+   "targets": [
+    "src/marshmallow/decorators.py",
+    "src/marshmallow/schema.py",
+    "src/marshmallow/types.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-01fab376",
+   "commit": "01fab376b36b094484752f9825c2fffc2ba9252c",
+   "subject": "Follow pep8 for TypeVar naming; fix typing for Context.get (#2785)",
+   "query": "Follow pep8 for TypeVar naming; typing for Context.get",
+   "targets": [
+    "src/marshmallow/experimental/context.py",
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-c2a44d03",
+   "commit": "c2a44d03666fc57d1b95375d4e7740e125105f25",
+   "subject": "Fix typing of loads (#2769)",
+   "query": "typing of loads",
+   "targets": [
+    "src/marshmallow/schema.py",
+    "src/marshmallow/types.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-10332c59",
+   "commit": "10332c59831c763d1ff7c7f92db9bb8ca0c5a386",
+   "subject": "Fix a few type annotations in fields and class_registry (#2756)",
+   "query": "a few type annotations in fields and class_registry",
+   "targets": [
+    "src/marshmallow/class_registry.py",
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-09029410",
+   "commit": "0902941044a9810e2187141ab9174c270c2c7378",
+   "subject": "Fix typing for class_registry.get_class (#2735)",
+   "query": "typing for class_registry.get_class",
+   "targets": [
+    "src/marshmallow/class_registry.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-560eed7a",
+   "commit": "560eed7a3c957931402b301e9a430aecb7bac75c",
+   "subject": "Fix typing for schema param of _bind_to_schema (#2724)",
+   "query": "typing for schema param of _bind_to_schema",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-fd79660a",
+   "commit": "fd79660afac346e128693227576bb847e20a5b96",
+   "subject": "Fix typing for Schema.from_dict (#2712)",
+   "query": "typing for Schema.from_dict",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-2b835ece",
+   "commit": "2b835ecea5edacf81ac2320a6f065eec91c46214",
+   "subject": "Fix format specifiers in get_fixed_timezone",
+   "query": "format specifiers in get_fixed_timezone",
+   "targets": [
+    "src/marshmallow/utils.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-19bc97b5",
+   "commit": "19bc97b534251332483f388bbed87b350c2a5915",
+   "subject": "Improve type hint formatting for Field, Nested and Function fields to resolve PyCharm warnings (#2657)",
+   "query": "Improve type hint formatting for Field, Nested and Function fields to resolve PyCharm warnings",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-4976d834",
+   "commit": "4976d834ceb72402dafa41137d2d037b2a1ed123",
+   "subject": "Fix _deserialize type hints",
+   "query": "_deserialize type hints",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-eeba8358",
+   "commit": "eeba835871721317f4340eed04e87818dee8bf15",
+   "subject": "Fix _serialize type hints",
+   "query": "_serialize type hints",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-c914b2a9",
+   "commit": "c914b2a9f5848a29cc1b71d2b16928f0dd73c9e1",
+   "subject": "Fix generic schema type hints",
+   "query": "generic schema type hints",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-f2e555c3",
+   "commit": "f2e555c30bd453d41a30c9aafc5e92e92dd7e100",
+   "subject": "Fix NestedField Type hint for Lambda Schema types",
+   "query": "NestedField Type hint for Lambda Schema types",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-bdcd9500",
+   "commit": "bdcd9500a8e6b0bcf4faf91cadbf2f575e5c646d",
+   "subject": "Fix call to get_declared_fields: pass dict_cls",
+   "query": "call to get_declared_fields: pass dict_cls",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-10afde11",
+   "commit": "10afde119b3b08621bdbea33d70e66b327c7da9e",
+   "subject": "Fix the default inheritance of nested partial schemas",
+   "query": "the default inheritance of nested partial schemas",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-2e0a4fcc",
+   "commit": "2e0a4fcc832e6dfe10a96b539bb6a79378dbcc60",
+   "subject": "fix: unhandled OSError and OverflowErrors from utils.from_timestamp #2102",
+   "query": "unhandled OSError and OverflowErrors from utils.from_timestamp",
+   "targets": [
+    "src/marshmallow/utils.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-2de97bc9",
+   "commit": "2de97bc97891f88a56653fd583fe3635830afa2a",
+   "subject": "Fix Field._serialize typing",
+   "query": "Field._serialize typing",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-9c9ccdfe",
+   "commit": "9c9ccdfee6dc35fe896cccec322e43ca3757a2cc",
+   "subject": "Fix small issues with TimeDelta documentation",
+   "query": "small issues with TimeDelta documentation",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-af5d3cc2",
+   "commit": "af5d3cc270242abc8422e493db965ba0087c70a8",
+   "subject": "Fix small issues with TimeDelta serialization type",
+   "query": "small issues with TimeDelta serialization type",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-dab1b03d",
+   "commit": "dab1b03d30413869449f60fec1d92b564d837473",
+   "subject": "Fix type information for `__version_info__` to handle prereleases (#1925)",
+   "query": "type information for `__version_info__` to handle prereleases",
+   "targets": [
+    "src/marshmallow/__init__.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-0c0caf5d",
+   "commit": "0c0caf5d7a87c2c2fe449ecf77a10da66ba0ca7d",
+   "subject": "Fix documentation (missing -> load_default)",
+   "query": "documentation (missing -> load_default)",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-a63c28ed",
+   "commit": "a63c28edde1e3f1f522aab8a7de231230786ebc1",
+   "subject": "fix: distutils deprecation warning in Python 3.10 (#1903)",
+   "query": "distutils deprecation warning in Python 3.10",
+   "targets": [
+    "src/marshmallow/__init__.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-d2a0cdb7",
+   "commit": "d2a0cdb73807b2b28217850ee54edc29171e49cb",
+   "subject": "Fix: TimeDelta Precision Errors (#1867)",
+   "query": "TimeDelta Precision Errors",
+   "targets": [
+    "src/marshmallow/fields.py",
+    "src/marshmallow/utils.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-b423717d",
+   "commit": "b423717da81aaf8117313b4b377efaa6413a9639",
+   "subject": "Fix humanize reporting \"a month\" for 16-day differences (#1240) (#1242)",
+   "query": "humanize reporting \"a month\" for 16-day differences",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-05cd9b47",
+   "commit": "05cd9b47d0db1c22b44cb739832f1b9701855313",
+   "subject": "fix humanize month limits (#1224)",
+   "query": "humanize month limits",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-016fb9eb",
+   "commit": "016fb9eb9b3835bcd4efc69dc048a0436bd7bfec",
+   "subject": "fix: adding persian names of months and month-abbreviations and day-abbreviations in Gregorian calendar (#1172)",
+   "query": "adding persian names of months and month-abbreviations and day-abbreviations in Gregorian calendar",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-d5bd7db7",
+   "commit": "d5bd7db75d2337c6af59cde44e5e7b8d5065da9b",
+   "subject": "Fix type hint of Arrow.__getattr__ (#1171)",
+   "query": "type hint of Arrow.__getattr__",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-de1c5bdc",
+   "commit": "de1c5bdca7279311fd2a9d57c38b5f7ec450ddce",
+   "subject": "Fix syntax in locales",
+   "query": "syntax in locales",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-4c4689c6",
+   "commit": "4c4689c6d97ed2b1f37a67b96c561266c66ee088",
+   "subject": "Fix outdated Python 2 print in docs (#1086)",
+   "query": "outdated Python 2 print in docs",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-e4352408",
+   "commit": "e43524088f78efacb425524445a886600660d854",
+   "subject": "Fix ordinals for norwegian languages (#1074)",
+   "query": "ordinals for norwegian languages",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-9b457195",
+   "commit": "9b457195918a3b69960a88ff3be321b8d5a7c262",
+   "subject": "Fixing Plural of Years and Days in Hebrew (#1042)",
+   "query": "Plural of Years and Days in Hebrew",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-b8a9df75",
+   "commit": "b8a9df754e81a2a5f2c8d5efd42d3567cca5e21c",
+   "subject": "Fix floats appearing in Humanize output for locales that override _format_timeframe (#986)",
+   "query": "floats appearing in Humanize output for locales that override _format_timeframe",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-06fe693c",
+   "commit": "06fe693c193add28c541781e28edee132cb33d77",
+   "subject": "Fix multiple bugs in arrow.get() tzinfo kwarg handling (#968)",
+   "query": "multiple bugs in arrow.get tzinfo kwarg handling",
+   "targets": [
+    "arrow/factory.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-86116aea",
+   "commit": "86116aea967b67471a9dfe8da5d0be8acaa147a3",
+   "subject": "Fix overflow on 32-bit Linux systems (#931)",
+   "query": "overflow on 32-bit Linux systems",
+   "targets": [
+    "arrow/constants.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-f15a7ae7",
+   "commit": "f15a7ae787b979e651d433073b7db8d672dbbcd4",
+   "subject": "Fix German time frames (#922)",
+   "query": "German time frames",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-f2e08490",
+   "commit": "f2e08490fb86719c83000056353861f4b5a0a562",
+   "subject": "Correct Norwegian grammar (#915)",
+   "query": "Correct Norwegian grammar",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-f885241e",
+   "commit": "f885241eb7e954a79d95a59b085fbe310c537c1c",
+   "subject": "Fix MAX_TIMESTAMP on Windows (#882)",
+   "query": "MAX_TIMESTAMP on Windows",
+   "targets": [
+    "arrow/constants.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-fe9602e2",
+   "commit": "fe9602e2171d49d0d95d775e71f9735c3aaf92e4",
+   "subject": "Correct mistakes in Japanese locale (#873)",
+   "query": "Correct mistakes in Japanese locale",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-da6ed8c0",
+   "commit": "da6ed8c028136ae2b4421e156d3cd65ecbf5efae",
+   "subject": "Fix range behaviour at end of month/quarter/year frames (#842) (#844)",
+   "query": "range behaviour at end of month/quarter/year frames",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-185a1a02",
+   "commit": "185a1a027bb90a04383c904add51afa62c2bd3d3",
+   "subject": "Implement PEP 495 to handle ambiguous datetimes (#802)",
+   "query": "Implement PEP 495 to handle ambiguous datetimes",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-3b548854",
+   "commit": "3b548854094ecab4576a4d88f842a21fe86a3123",
+   "subject": "Fix arrow.get functionality when weekday is parsed alone (#823)",
+   "query": "arrow.get functionality when weekday is parsed alone",
+   "targets": [
+    "arrow/parser.py",
+    "arrow/util.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-1a60d8bb",
+   "commit": "1a60d8bb80c6ff4b29ca594eaf3626e77375fe0e",
+   "subject": "Fixed bug with long and int on Python 2.7",
+   "query": "with long and int on Python 2.7",
+   "targets": [
+    "arrow/util.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-b8a60113",
+   "commit": "b8a601139c6eef2c452666b84dcfd9130c300352",
+   "subject": "Fix Portuguese locale capitalization and consolidate Brazilian locale (#793)",
+   "query": "Portuguese locale capitalization and consolidate Brazilian locale",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-61362579",
+   "commit": "61362579f66ddffc7b03daa2e381588e84e88b72",
+   "subject": "Fix x formatting token on Python 2.7 (#781)",
+   "query": "x formatting token on Python 2.7",
+   "targets": [
+    "arrow/formatter.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-6adb8dbc",
+   "commit": "6adb8dbccc39e38813136970950700276c680618",
+   "subject": "Correct error in humanize() granularities for single seconds (#748)",
+   "query": "Correct error in humanize granularities for single seconds",
+   "targets": [
+    "arrow/arrow.py",
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-b1b37cee",
+   "commit": "b1b37cee7a9a870c666728edfb8bafa689a11b54",
+   "subject": "Fixed arrow.get with a timestamp and a timezone string (#746)",
+   "query": "arrow.get with a timestamp and a timezone string",
+   "targets": [
+    "arrow/arrow.py",
+    "arrow/util.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-a8f34fc9",
+   "commit": "a8f34fc9bd803de6e96a964749d80c13dd571ed9",
+   "subject": "Fixed a small comment formatting issue",
+   "query": "a small comment formatting issue",
+   "targets": [
+    "arrow/parser.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-f3c30157",
+   "commit": "f3c301573c5f27655864566ee35966137aba127c",
+   "subject": "Fixed a small redundancy in the regex",
+   "query": "a small redundancy in the regex",
+   "targets": [
+    "arrow/parser.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-67e3ec80",
+   "commit": "67e3ec80a75f655229958e8bda592ec8448a2205",
+   "subject": "Attempt fix for Windows and py35",
+   "query": "Attempt for Windows and py35",
+   "targets": [
+    "arrow/constants.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-bce8f60e",
+   "commit": "bce8f60e43b97b07a2d9cac82dc98b5ead30cbb4",
+   "subject": "Fixed a few bugs an added token to docs",
+   "query": "a few bugs an added token to docs",
+   "targets": [
+    "arrow/parser.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-dafdb69f",
+   "commit": "dafdb69f1dc0c6c6b1fb8bf2aa07383fbb2bed78",
+   "subject": "Fix bug with tzinfo.zone",
+   "query": "with tzinfo.zone",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-fce69267",
+   "commit": "fce69267f6d25f2bf726d97a5ab0a8ec64762b10",
+   "subject": "Handle date with over 999999 microseconds (#643)",
+   "query": "Handle date with over 999999 microseconds",
+   "targets": [
+    "arrow/parser.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-56f665d9",
+   "commit": "56f665d986802886bddaaa4ac4cfc2b6746f6f03",
+   "subject": "Fix pytz and tzinfo string bugs in Arrow factory (#640)",
+   "query": "pytz and tzinfo string bugs in Arrow factory",
+   "targets": [
+    "arrow/arrow.py",
+    "arrow/factory.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-d7e083be",
+   "commit": "d7e083bef18713925992cea760613749c364893d",
+   "subject": "Fixed float timestamp on py27, removed warnings, changed parser error to inherit from value error",
+   "query": "float timestamp on py27, removed warnings, changed parser error to inherit from value error",
+   "targets": [
+    "arrow/factory.py",
+    "arrow/parser.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-4e36c9ad",
+   "commit": "4e36c9ad8ed9022268ec3e3d7a9a313b48ae3fd3",
+   "subject": "Fixed a critical bug with X token and float timestamps; revamped basic format to use regex",
+   "query": "a critical with X token and float timestamps; revamped basic format to use regex",
+   "targets": [
+    "arrow/arrow.py",
+    "arrow/parser.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-f872d7a5",
+   "commit": "f872d7a56c4399bb31c7f9a6bfcad6491d1d9de5",
+   "subject": "Fix locale argument for factory.get() (#631)",
+   "query": "locale argument for factory.get",
+   "targets": [
+    "arrow/factory.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-1011d9bd",
+   "commit": "1011d9bdddbe430ec5751df0a20ee1154dbaac58",
+   "subject": "Fix regression when tzinfo kwarg is a string",
+   "query": "regression when tzinfo kwarg is a string",
+   "targets": [
+    "arrow/factory.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-188693d8",
+   "commit": "188693d8084d88e726867721bb825415a5be9db4",
+   "subject": "Fixed an issue with the timestamp not strictly matching",
+   "query": "an issue with the timestamp not strictly matching",
+   "targets": [
+    "arrow/parser.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-7622b8bc",
+   "commit": "7622b8bc6ed08a6844249a55b64fe877c1f79a33",
+   "subject": "Fixed bugs with basic format and multiple subsecond tokens",
+   "query": "bugs with basic format and multiple subsecond tokens",
+   "targets": [
+    "arrow/parser.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-e3126c77",
+   "commit": "e3126c77b24e6d6132be3faa169c3815bd011144",
+   "subject": "Fixed a number of parsing issues with a couple of regex tweaks and additions",
+   "query": "a number of parsing issues with a couple of regex tweaks and additions",
+   "targets": [
+    "arrow/parser.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-dc2e6d25",
+   "commit": "dc2e6d251f33838afa5e5fb826ab0b9cefe22cb8",
+   "subject": "Fixed bug with YY mapping to 20",
+   "query": "with YY mapping to 20",
+   "targets": [
+    "arrow/parser.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-a50137f1",
+   "commit": "a50137f1ac37d486ef90ac188827965dc2ace04c",
+   "subject": "More progress toward GET fixes",
+   "query": "More progress toward GET",
+   "targets": [
+    "arrow/parser.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-df49462a",
+   "commit": "df49462a04706d9cbce0b974fb6d8a5a5ff45783",
+   "subject": "Current progress of fixing get",
+   "query": "Current progress of get",
+   "targets": [
+    "arrow/factory.py",
+    "arrow/parser.py",
+    "arrow/util.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-7ef2d05c",
+   "commit": "7ef2d05ca8aa3cb405dab2fdf3282e69cf8089e3",
+   "subject": "fix inline code in table cells",
+   "query": "inline code in table cells",
+   "targets": [
+    "rich/markdown.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-60b064a7",
+   "commit": "60b064a70a9db813e96955b7b344f61f62817f4c",
+   "subject": "fix for infinite loop in split_graphemes",
+   "query": "for infinite loop in split_graphemes",
+   "targets": [
+    "rich/cells.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-13f87a40",
+   "commit": "13f87a4007f629c00b491286034751d53ae9d63c",
+   "subject": "Fix ZWJ and edge cases",
+   "query": "ZWJ and edge cases",
+   "targets": [
+    "rich/cells.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-31ce129a",
+   "commit": "31ce129a915bab47fa7ddc8e15af77480666fefe",
+   "subject": "Fix typing for save_html, save_text, save_svg to accept PathLike",
+   "query": "typing for save_html, save_text, save_svg to accept PathLike",
+   "targets": [
+    "rich/console.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-39ee57df",
+   "commit": "39ee57dfe70614381c3ebce34cb35cab557af2f5",
+   "subject": "fix background style with soft wrap",
+   "query": "background style with soft wrap",
+   "targets": [
+    "rich/console.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-1c5e03eb",
+   "commit": "1c5e03eb32020011f5b13174e186c588d09d749c",
+   "subject": "fix for padding width",
+   "query": "for padding width",
+   "targets": [
+    "rich/table.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-0c271d5b",
+   "commit": "0c271d5bb67292806b8fea1c2e08f9c5a7e7f928",
+   "subject": "Handle unusual __qualname__ in inspect",
+   "query": "Handle unusual __qualname__ in inspect",
+   "targets": [
+    "rich/_inspect.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-95fe8ff5",
+   "commit": "95fe8ff59249d9ac0534a82af7c746826a5999f4",
+   "subject": "Fix raw markup printed on prompt errors sometimes",
+   "query": "raw markup printed on prompt errors sometimes",
+   "targets": [
+    "rich/prompt.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-f0626d32",
+   "commit": "f0626d32f243faf680696717f8a6451544358a87",
+   "subject": "fix(logging): fix tracebacks_code_width type hint",
+   "query": "tracebacks_code_width type hint",
+   "targets": [
+    "rich/logging.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-30e5ed61",
+   "commit": "30e5ed61a6064220fe2ff40f4713463488ee6d07",
+   "subject": "fix(panel): fix title missing panel background",
+   "query": "title missing panel background",
+   "targets": [
+    "rich/panel.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-a34914be",
+   "commit": "a34914be5d1cc9dc298ca92e5c9af757157a0bb7",
+   "subject": "fix for null tb_offset",
+   "query": "for null tb_offset",
+   "targets": [
+    "rich/traceback.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-4f40703e",
+   "commit": "4f40703e4fa01a749b306b2161a425a314b85606",
+   "subject": "fix for split cells",
+   "query": "for split cells",
+   "targets": [
+    "rich/segment.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-16b38304",
+   "commit": "16b3830408df98db41967774e59175a1f919ce25",
+   "subject": "fix(table): highlight columns added by add_row",
+   "query": "highlight columns added by add_row",
+   "targets": [
+    "rich/table.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-f2ee2953",
+   "commit": "f2ee29531bd01354a5acf26f7c98dfadf70e6ab1",
+   "subject": "fix infinite loop in append",
+   "query": "infinite loop in append",
+   "targets": [
+    "rich/text.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-6055e2d8",
+   "commit": "6055e2d8ef98e5487949b9c6e5d0dfce6a5b9e28",
+   "subject": "fix for missing field in dataclass",
+   "query": "for missing field in dataclass",
+   "targets": [
+    "rich/pretty.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-a3b27a3a",
+   "commit": "a3b27a3aba6dddc480467d479c12d7dc5756b5ca",
+   "subject": "Fix record and capture",
+   "query": "record and capture",
+   "targets": [
+    "rich/console.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-2d7a94d7",
+   "commit": "2d7a94d7481d799627d02e3916ab8e28e6c1a7a9",
+   "subject": "handle broken pipe",
+   "query": "handle broken pipe",
+   "targets": [
+    "rich/console.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-ef8f2318",
+   "commit": "ef8f23186eacbcc51777a948897ebb646978dd8c",
+   "subject": "Handle dataclasses with Python 3.13 default repr",
+   "query": "Handle dataclasses with Python 3.13 default repr",
+   "targets": [
+    "rich/pretty.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-f591471c",
+   "commit": "f591471cf005062c9068f5ac348c01aec4ca13ef",
+   "subject": "Fix [BUG] @ breaks highlighting in hyperlink #3327",
+   "query": "[] @ breaks highlighting in hyperlink",
+   "targets": [
+    "rich/highlighter.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-ee438790",
+   "commit": "ee43879005609fa782703b42bd3889f7522a80df",
+   "subject": "fix(console): fix selective enabling of highlighting",
+   "query": "selective enabling of highlighting",
+   "targets": [
+    "rich/console.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-b41cb481",
+   "commit": "b41cb4813b5c8fadbcf7835d975d56e9c4c827ae",
+   "subject": "fix auto detection of terminal size on Windows",
+   "query": "auto detection of terminal size on Windows",
+   "targets": [
+    "rich/console.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-7a38204c",
+   "commit": "7a38204cb51dee761792a6b086784602899f06df",
+   "subject": "fix for panel title",
+   "query": "for panel title",
+   "targets": [
+    "rich/panel.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-e08d717a",
+   "commit": "e08d717a51cf03bea1d4e936005c3e034c7070b5",
+   "subject": "fix(syntax): include padding with background color override",
+   "query": "include padding with background color override",
+   "targets": [
+    "rich/syntax.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-59b1aca6",
+   "commit": "59b1aca63bf9ec69ada93af960d8b2a7bd920477",
+   "subject": "Fix double-width characters disappearing when wrapping (#3180)",
+   "query": "double-width characters disappearing when wrapping",
+   "targets": [
+    "rich/_wrap.py",
+    "rich/cells.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-b32e42bd",
+   "commit": "b32e42bda00c6275d4e18dcbe298268094359549",
+   "subject": "Fix issue with trailing whitespace (#3195)",
+   "query": "issue with trailing whitespace",
+   "targets": [
+    "rich/box.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-50d2a457",
+   "commit": "50d2a457c8ea273c14a0053b00493473b86dbe21",
+   "subject": "Fix typing for FloatPrompt (#3151)",
+   "query": "typing for FloatPrompt",
+   "targets": [
+    "rich/prompt.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-e30b822e",
+   "commit": "e30b822ecc264c5c4f984a023124d31d8052de49",
+   "subject": "Fix markdown table rendering issue.",
+   "query": "markdown table rendering issue",
+   "targets": [
+    "rich/markdown.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-ae4a70cd",
+   "commit": "ae4a70cd78b145c042ecd4f456df6a82a409f910",
+   "subject": "Fix the return type of `Progress.__enter__`",
+   "query": "the return type of `Progress.__enter__`",
+   "targets": [
+    "rich/progress.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-720800e6",
+   "commit": "720800e6930d85ad027b1e9bd0cbb96b5e994ce3",
+   "subject": "fix tab size issue",
+   "query": "tab size issue",
+   "targets": [
+    "rich/text.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-956bfa5f",
+   "commit": "956bfa5fe558557cd5939bd44f522a6ccc5f8d18",
+   "subject": "Allow tilde in URL (fixes #3057)",
+   "query": "Allow tilde in URL ( )",
+   "targets": [
+    "rich/highlighter.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-dbf66e8b",
+   "commit": "dbf66e8bb9d9391a268e4db8b0d3408a58a27da9",
+   "subject": "fix for markdown table",
+   "query": "for markdown table",
+   "targets": [
+    "rich/markdown.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-d9eff2aa",
+   "commit": "d9eff2aa44501ee1c6c9808543c493e4b2efe3c9",
+   "subject": "Fixed issue with custom classes (fixes #2875)",
+   "query": "issue with custom classes ( )",
+   "targets": [
+    "rich/repr.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-1176f81a",
+   "commit": "1176f81a82ddbc01d33d5f4995c01ed113baa1b5",
+   "subject": "fix for typing extension issue",
+   "query": "for typing extension issue",
+   "targets": [
+    "rich/markdown.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-4345f513",
+   "commit": "4345f5131c63d5f366595c9e5de8d9d20e4c80a5",
+   "subject": "Fix typing around Markdown tables",
+   "query": "typing around Markdown tables",
+   "targets": [
+    "rich/markdown.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-00181151",
+   "commit": "00181151a4a6ad845de6683df65eb366df91a5d8",
+   "subject": "fix for is_terminal",
+   "query": "for is_terminal",
+   "targets": [
+    "rich/console.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-680d9d87",
+   "commit": "680d9d876e561f1e1ad511fcfe5f5f793a40bc2f",
+   "subject": "fix empty line print on jupyter",
+   "query": "empty line print on jupyter",
+   "targets": [
+    "rich/progress.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-fd77a473",
+   "commit": "fd77a473f622fbbf479b363db62b4d2a540d79dc",
+   "subject": "fix: fix get braces for `deque`",
+   "query": "get braces for `deque`",
+   "targets": [
+    "rich/pretty.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-6796675b",
+   "commit": "6796675b0ec4d8305700b76c19ce4f92270522ee",
+   "subject": "fix markup in console live",
+   "query": "markup in console live",
+   "targets": [
+    "rich/live.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-3469674b",
+   "commit": "3469674b528d75cc541331888623ce73f65bc1cd",
+   "subject": "fix traceback for missing frame file",
+   "query": "traceback for missing frame file",
+   "targets": [
+    "rich/traceback.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-73093c23",
+   "commit": "73093c23636ffedf5e679bee94316ee2e688179f",
+   "subject": "fix empty filename frames",
+   "query": "empty filename frames",
+   "targets": [
+    "rich/syntax.py",
+    "rich/text.py",
+    "rich/traceback.py"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-c0d4c900",
+   "commit": "c0d4c900515a55bd1e258eee16adb25c404d56ed",
+   "subject": "fix(http): reject negative timeouts instead of crashing the process (#11246)",
+   "query": "reject negative timeouts instead of crashing the process",
+   "targets": [
+    "lib/adapters/http.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-85ffbafa",
+   "commit": "85ffbafab1a3f4385b6a4118692a6995ce71d9d8",
+   "subject": "fix(fetch): cancel ReadableStream body after response stream capability probe (#11241)",
+   "query": "cancel ReadableStream body after response stream capability probe",
+   "targets": [
+    "lib/adapters/fetch.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-4ee8d46f",
+   "commit": "4ee8d46fc463770b8f5da718d5449a5b027b2c08",
+   "subject": "fix(fetch): close source streams after size-limit errors (#11239)",
+   "query": "close source streams after size-limit errors",
+   "targets": [
+    "lib/helpers/trackStream.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-bd3401f1",
+   "commit": "bd3401f1c5f9a9922c68f1d42f7ebdc03a4b9533",
+   "subject": "fix(core): reject nullish url for dispatched requests (#11237)",
+   "query": "reject nullish url for dispatched requests",
+   "targets": [
+    "lib/adapters/adapters.js",
+    "lib/adapters/fetch.js",
+    "lib/core/dispatchRequest.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-b628e2fc",
+   "commit": "b628e2fcc3d26408bf9148f04dfd57391c1ffd52",
+   "subject": "fix(headers): register the Content-Encoding shortcuts and declare the Accept-Encoding ones (#11436)",
+   "query": "register the Content-Encoding shortcuts and declare the Accept-Encoding ones",
+   "targets": [
+    "lib/core/AxiosHeaders.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-4417c7e2",
+   "commit": "4417c7e2e485375905f028ed642b8cad86a39d38",
+   "subject": "fix(core): measure response duration with performance.now() (#11411)",
+   "query": "measure response duration with performance.now",
+   "targets": [
+    "lib/core/dispatchRequest.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-8d415e6a",
+   "commit": "8d415e6af9cd50a8ae27331a53b4aaf9f7e24612",
+   "subject": "fix(headers): bind matcher callbacks to the headers instance (#11216)",
+   "query": "bind matcher callbacks to the headers instance",
+   "targets": [
+    "lib/core/AxiosHeaders.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-b16dd778",
+   "commit": "b16dd7787807f7f15e5fb1a3e39b7d190c312b2e",
+   "subject": "fix(xhr): remove progress event listeners on request completion (#11225)",
+   "query": "remove progress event listeners on request completion",
+   "targets": [
+    "lib/adapters/xhr.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-43968f29",
+   "commit": "43968f294eaf79dabf0fcc2c05fd9add6a4faf12",
+   "subject": "fix(http2): stop reusing sessions after GOAWAY (#11210)",
+   "query": "stop reusing sessions after GOAWAY",
+   "targets": [
+    "lib/helpers/Http2Sessions.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-b0842e8d",
+   "commit": "b0842e8d40362b1d31decb6c1728b15fff6d3a5f",
+   "subject": "fix(xhr): avoid main-thread jank from cookie reads (#11166)",
+   "query": "avoid main-thread jank from cookie reads",
+   "targets": [
+    "lib/adapters/xhr.js",
+    "lib/helpers/cookies.js",
+    "lib/helpers/resolveConfig.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-ac90a5f2",
+   "commit": "ac90a5f24ddb30faa67399c0f408550b1bf6b2e2",
+   "subject": "fix(http): apply https.globalAgent TLS options to proxy tunnels (#11178)",
+   "query": "apply https.globalAgent TLS options to proxy tunnels",
+   "targets": [
+    "lib/adapters/http.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-cf744d22",
+   "commit": "cf744d227a103067d09d5d07aed5a1f2f243791d",
+   "subject": "fix(core)!: keep literal request headers named after a method (#11156)",
+   "query": "keep literal request headers named after a method",
+   "targets": [
+    "lib/core/Axios.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-fe2fbf8c",
+   "commit": "fe2fbf8c9322ad6d83ca820771e85e2cad0f23c6",
+   "subject": "fix(AxiosError): inline the wrapped error stack for cause-unaware tooling (#11142)",
+   "query": "inline the wrapped error stack for cause-unaware tooling",
+   "targets": [
+    "lib/core/Axios.js",
+    "lib/core/AxiosError.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-a07c81a5",
+   "commit": "a07c81a53c18684f72c5a47a5fc970c11797314f",
+   "subject": "fix(interceptors): restore numeric-string interceptor IDs (#11139)",
+   "query": "restore numeric-string interceptor IDs",
+   "targets": [
+    "lib/core/InterceptorManager.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-2b169bbb",
+   "commit": "2b169bbb0cf67e6539e4cec222ced5ac8a923e00",
+   "subject": "fix(http): decode percent-encoded Base64 data URLs (#11294)",
+   "query": "decode percent-encoded Base64 data URLs",
+   "targets": [
+    "lib/helpers/estimateDataURLDecodedBytes.js",
+    "lib/helpers/fromDataURI.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-28e9b84a",
+   "commit": "28e9b84ac59c034260c1927f4a0b7c022b6b0071",
+   "subject": "fix: normalize parsed protocols to lowercase (#11163)",
+   "query": "normalize parsed protocols to lowercase",
+   "targets": [
+    "lib/helpers/estimateDataURLDecodedBytes.js",
+    "lib/helpers/parseProtocol.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-6576f575",
+   "commit": "6576f5753e26444d8d04b0a7c0b4d9d0a83bdaa0",
+   "subject": "fix(fromDataURI): accept case-insensitive base64 tokens (#11138)",
+   "query": "accept case-insensitive base64 tokens",
+   "targets": [
+    "lib/helpers/estimateDataURLDecodedBytes.js",
+    "lib/helpers/fromDataURI.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-e1a8a575",
+   "commit": "e1a8a57519d1b896c2a795d0ec0138fe24a77a33",
+   "subject": "fix(AxiosHeaders): store a header named __proto__ instead of writing through Object.prototype (#11134)",
+   "query": "store a header named __proto__ instead of writing through Object.prototype",
+   "targets": [
+    "lib/core/AxiosHeaders.js",
+    "lib/helpers/parseHeaders.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-c4303eeb",
+   "commit": "c4303eeb601d3d5914a0f425cc7539616fdc7ea7",
+   "subject": "fix(core): preserve short reconstructed request stacks (#11132)",
+   "query": "preserve short reconstructed request stacks",
+   "targets": [
+    "lib/core/Axios.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-56a5f1ac",
+   "commit": "56a5f1acdc41965f464eb59bec6cc828113ba546",
+   "subject": "fix(fetch): preserve response size errors across runtime wrappers (#11179)",
+   "query": "preserve response size errors across runtime wrappers",
+   "targets": [
+    "lib/adapters/fetch.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-f8df2e24",
+   "commit": "f8df2e2429a2e6bf6e34161e57d04feb62ed1573",
+   "subject": "fix(fetch): apply the default cache mode only where the runtime accepts it (#11194)",
+   "query": "apply the default cache mode only where the runtime accepts it",
+   "targets": [
+    "lib/adapters/fetch.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-d8a919fd",
+   "commit": "d8a919fd81403d59058c0e9dbefc540407dee83f",
+   "subject": "fix(xhr): flush final progress during the live loadend dispatch (#11121)",
+   "query": "flush final progress during the live loadend dispatch",
+   "targets": [
+    "lib/adapters/xhr.js",
+    "lib/helpers/progressEventReducer.js",
+    "lib/helpers/throttle.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-2d2a21af",
+   "commit": "2d2a21af8a433089474a2149781799c93acbcf3c",
+   "subject": "fix(interceptors): tolerate nullish handlers in syncHandlerEntries (#11118)",
+   "query": "tolerate nullish handlers in syncHandlerEntries",
+   "targets": [
+    "lib/core/InterceptorManager.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-e8147e6a",
+   "commit": "e8147e6ae25a74793e48b4e00e2f98bc303f5b29",
+   "subject": "fix(http): stop per-socket error listener from retaining the installing request's context (memory leak) (#11091)",
+   "query": "stop per-socket error listener from retaining the installing request's context (memory leak)",
+   "targets": [
+    "lib/adapters/http.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-a75bf446",
+   "commit": "a75bf44647e5132e39b778730394b0a2b983265c",
+   "subject": "fix(core): tolerate non-string stack when decorating request errors (#11109)",
+   "query": "tolerate non-string stack when decorating request errors",
+   "targets": [
+    "lib/core/Axios.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-712e0237",
+   "commit": "712e02373f1c5ac72fdf5da16f04838338ba817e",
+   "subject": "fix(interceptors): trim trailing ejected handlers (#11087)",
+   "query": "trim trailing ejected handlers",
+   "targets": [
+    "lib/core/InterceptorManager.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-a092bae5",
+   "commit": "a092bae50d1884782151b2fcea12974d6da6e376",
+   "subject": "fix(core): synchronous interceptors swallow errors and proceed with request (#11071)",
+   "query": "synchronous interceptors swallow errors and proceed with request",
+   "targets": [
+    "lib/core/Axios.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-05acca21",
+   "commit": "05acca21c888e44e2125d4813be3311d32f72483",
+   "subject": "fix(helpers): correct data: URL base64 size estimate for maxContentLength guard (#11061)",
+   "query": "correct data: URL base64 size estimate for maxContentLength guard",
+   "targets": [
+    "lib/adapters/http.js",
+    "lib/helpers/estimateDataURLDecodedBytes.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-a93b1c90",
+   "commit": "a93b1c90d919542987cc38591d10eed949a345d0",
+   "subject": "fix(core): synthesize AxiosError message from AggregateError.errors (#11059)",
+   "query": "synthesize AxiosError message from AggregateError.errors",
+   "targets": [
+    "lib/core/AxiosError.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-ff60b432",
+   "commit": "ff60b43277c32a5b2f7589c917db16d8e043c0d4",
+   "subject": "fix: honor wildcard entries in NO_PROXY lists (#11053)",
+   "query": "honor wildcard entries in NO_PROXY lists",
+   "targets": [
+    "lib/helpers/shouldBypassProxy.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-e435384f",
+   "commit": "e435384f36bdd310ae784d652e97a0383d1c52a7",
+   "subject": "fix(utils): serialize Set values in toJSONObject (#11044)",
+   "query": "serialize Set values in toJSONObject",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-97131238",
+   "commit": "97131238cab2e56f58f26b5bfd95e40bb5b9df14",
+   "subject": "fix(http): flush download progress before stream close (#11040)",
+   "query": "flush download progress before stream close",
+   "targets": [
+    "lib/adapters/http.js",
+    "lib/helpers/progressEventReducer.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-3d253b4f",
+   "commit": "3d253b4f17a5107e6f274ee5b2e96e03508dceb2",
+   "subject": "fix: clamp negative progress values (#11039)",
+   "query": "clamp negative progress values",
+   "targets": [
+    "lib/helpers/progressEventReducer.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-02c2c4f8",
+   "commit": "02c2c4f891d76b15712a9edd149a2d9f7978774f",
+   "subject": "fix: normalize repeated base URL slashes (#11038)",
+   "query": "normalize repeated base URL slashes",
+   "targets": [
+    "lib/helpers/combineURLs.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-e566ea39",
+   "commit": "e566ea39a22e55a05073b035c51852b4863de012",
+   "subject": "fix: return set-cookie values consistently (#11037)",
+   "query": "return set-cookie values consistently",
+   "targets": [
+    "lib/core/AxiosHeaders.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-78b5187e",
+   "commit": "78b5187ee7b6b97e416caf4e116fe7c8d3c2c2ca",
+   "subject": "fix: preserve empty duplicate header values (#11036)",
+   "query": "preserve empty duplicate header values",
+   "targets": [
+    "lib/helpers/parseHeaders.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-4106dda9",
+   "commit": "4106dda9abe43bd3a1471b24dd5d0627470570fc",
+   "subject": "fix: abort composed signals immediately (#11035)",
+   "query": "abort composed signals immediately",
+   "targets": [
+    "lib/helpers/composeSignals.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-9e5c894e",
+   "commit": "9e5c894ef7a07666b38973cd3031bc51e9924c6a",
+   "subject": "fix(no_proxy): canonicalise IPv4 shorthand/octal/hex in shouldBypassProxy (#11029)",
+   "query": "canonicalise IPv4 shorthand/octal/hex in shouldBypassProxy",
+   "targets": [
+    "lib/helpers/shouldBypassProxy.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-d45e7377",
+   "commit": "d45e737718876f3c7a1ad9384693622eb68a739a",
+   "subject": "fix(core): include offending URL in malformed protocol error (#11024)",
+   "query": "include offending URL in malformed protocol error",
+   "targets": [
+    "lib/core/AxiosError.js",
+    "lib/core/buildFullPath.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-44de1e48",
+   "commit": "44de1e484dcd65809d13c54d3220fe3de9113d4f",
+   "subject": "fix(formDataToJSON): only split keys on bracket and dot notation (#11006)",
+   "query": "only split keys on bracket and dot notation",
+   "targets": [
+    "lib/helpers/formDataToJSON.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-9a34acf0",
+   "commit": "9a34acf03cb818ff3f8bc40e44176e277a25cbb9",
+   "subject": "fix(res.send): preserve ETag generation with Transfer-Encoding (#7459)",
+   "query": "preserve ETag generation with Transfer-Encoding",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-18e5985b",
+   "commit": "18e5985b8a9d5e8423db0a9121f22bdaecd5b120",
+   "subject": "fix(res.send): add Content-Length header only if Transfer-Encoding is not present (#4893)",
+   "query": "add Content-Length header only if Transfer-Encoding is not present",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-9d8223d9",
+   "commit": "9d8223d92ee81137a50a28eb6ad55a096791091d",
+   "subject": "fix: replace deprecated trimRight() with trimEnd() (#7265)",
+   "query": "replace deprecated trimRight with trimEnd",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-ae265a90",
+   "commit": "ae265a90c7f6534231b621a846be6c60c54658f5",
+   "subject": "docs: fix JSDoc for req.accepts() return value and parameter format (#6936)",
+   "query": "JSDoc for req.accepts return value and parameter format",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-6cd404eb",
+   "commit": "6cd404eb28ff861180f435b3015f8d0c8c0b44d4",
+   "subject": "fix: enhance req.acceptsCharsets method (#6088)",
+   "query": "enhance req.acceptsCharsets method",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-246f6f5a",
+   "commit": "246f6f5aeebad1b9d6a0ea08cd96d3fe19f8f23c",
+   "subject": "fix: Remove `utils-merge` dependency - use spread syntax instead (#6091)",
+   "query": "Remove `utils-merge` dependency - use spread syntax instead",
+   "targets": [
+    "lib/application.js",
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-c70197ad",
+   "commit": "c70197ad33057e88565bd7bde6454f9225ead6cc",
+   "subject": "fix(buffer): use node:buffer instead of safe-buffer (#6071)",
+   "query": "use node:buffer instead of safe-buffer",
+   "targets": [
+    "lib/response.js",
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-54271f69",
+   "commit": "54271f69b511fea198471e6ff3400ab805d6b553",
+   "subject": "fix: don't render redirect values in anchor href",
+   "query": "don't render redirect values in anchor href",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-0b746953",
+   "commit": "0b746953c4bd8e377123527db11f9cd866e39f94",
+   "subject": "Improved fix for open redirect allow list bypass",
+   "query": "Improved for open redirect allow list bypass",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-a003cfab",
+   "commit": "a003cfab034fbadb1c78ae337ee8ab389adda217",
+   "subject": "Allow passing non-strings to res.location with new encoding handling checks fixes #5554 #5555",
+   "query": "Allow passing non-strings to res.location with new encoding handling checks",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-58553394",
+   "commit": "5855339455a7f60774bef4166829e742a5056fa8",
+   "subject": "Fix behavior of null/undefined as \"maxAge\" in res.cookie",
+   "query": "behavior of null/undefined as \"maxAge\" in res.cookie",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-bf4c3ee0",
+   "commit": "bf4c3ee00f3b95a329fc1dd4dd0cd17c74178121",
+   "subject": "docs: fix incomplete JSDoc comment",
+   "query": "incomplete JSDoc comment",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-f275e87d",
+   "commit": "f275e87dff1aaef86080e6931888de4968585fd8",
+   "subject": "Fix handling of undefined when \"json escape\" is enabled",
+   "query": "handling of undefined when \"json escape\" is enabled",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-9dd0e7af",
+   "commit": "9dd0e7afdb6d022e18add1e009c4e3a66258c1fa",
+   "subject": "Fix handling of undefined in res.jsonp",
+   "query": "handling of undefined in res.jsonp",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-a1dbb113",
+   "commit": "a1dbb113779c45a10f56a910de1bc5f7e750eaea",
+   "subject": "Fix res.jsonp(obj, status) deprecation message",
+   "query": "res.jsonp(obj, status) deprecation message",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-f9a0560a",
+   "commit": "f9a0560a9cb5ee2fcb901a6ed3710e9ffb6aa55c",
+   "subject": "docs: fix res.sendStatus/sendFile jsdoc comments",
+   "query": "res.sendStatus/sendFile jsdoc comments",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-3d102798",
+   "commit": "3d10279826f59bf68e28995ce423f7bc4d2f11cf",
+   "subject": "Fix issue where \"Request aborted\" may be logged in res.sendfile",
+   "query": "issue where \"Request aborted\" may be logged in res.sendfile",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-b7817ab1",
+   "commit": "b7817ab1b0bbadabe79fc88819c8338838ead707",
+   "subject": "Fix TypeError in res.send when given Buffer and ETag header set",
+   "query": "TypeError in res.send when given Buffer and ETag header set",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-ae0b630a",
+   "commit": "ae0b630ac7e8f34e4ea37285f30db4b52adf8436",
+   "subject": "Fix error when res.set cannot add charset to Content-Type",
+   "query": "error when res.set cannot add charset to Content-Type",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-de41c0bf",
+   "commit": "de41c0bfa4fc9ff78fb5f0f72daf5e83e53a93ae",
+   "subject": "Fix res.cookie jsdoc comment",
+   "query": "res.cookie jsdoc comment",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-2e1284be",
+   "commit": "2e1284beb6210444932d050b9d31d3908afb7591",
+   "subject": "Fix Windows absolute path check using forward slashes",
+   "query": "Windows absolute path check using forward slashes",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-b5a28011",
+   "commit": "b5a280111f94728e70aa1a22687e64aaf31abd81",
+   "subject": "Fix jsdoc comment for res.get",
+   "query": "jsdoc comment for res.get",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-e5ec966b",
+   "commit": "e5ec966b2f068e935ea1b33374fac133dd06cdc8",
+   "subject": "Fix param definition is jsdoc for app.render",
+   "query": "param definition is jsdoc for app.render",
+   "targets": [
+    "lib/application.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-24d1c98c",
+   "commit": "24d1c98c0ae4cc5dfd79bfff5d536a95034f7569",
+   "subject": "Fix res.format error when only default provided",
+   "query": "res.format error when only default provided",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-7e0afa82",
+   "commit": "7e0afa826816bea6fe048691fdb66bacdc517351",
+   "subject": "Fix regression where \"Request aborted\" is logged using res.sendFile",
+   "query": "regression where \"Request aborted\" is logged using res.sendFile",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-14a58759",
+   "commit": "14a58759c3955d4129990b14ff7f6f621d446855",
+   "subject": "Fix ECONNRESET errors from res.sendFile usage",
+   "query": "ECONNRESET errors from res.sendFile usage",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-dbc61fc1",
+   "commit": "dbc61fc19186b693329895c6be51f32d262da6ea",
+   "subject": "Fix wrong code on aborted connections from res.sendFile",
+   "query": "wrong code on aborted connections from res.sendFile",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-31cb541b",
+   "commit": "31cb541b881d40cb0a16de2aab3799785a138357",
+   "subject": "Fix constructing application with non-configurable prototype properties",
+   "query": "constructing application with non-configurable prototype properties",
+   "targets": [
+    "lib/express.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-2e0f5e78",
+   "commit": "2e0f5e781717a44fd07f08d1c28122e43794611b",
+   "subject": "Fix req.host when using \"trust proxy\" hops count",
+   "query": "req.host when using \"trust proxy\" hops count",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-20aa1261",
+   "commit": "20aa12616abac9466d590c9fb333fd8a0408eedc",
+   "subject": "Fix req.protocol/req.secure when using \"trust proxy\" hops count",
+   "query": "req.protocol/req.secure when using \"trust proxy\" hops count",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-b40e74d6",
+   "commit": "b40e74d6b6a3c32b9ce1b28ce533e5e322eb502d",
+   "subject": "Fix \"trust proxy\" setting to inherit when app is mounted",
+   "query": "\"trust proxy\" setting to inherit when app is mounted",
+   "targets": [
+    "lib/application.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-fea768db",
+   "commit": "fea768dbccc036d883b03e38daebc38e5206031c",
+   "subject": "Fix an incorrect @api jsdoc",
+   "query": "an incorrect @api jsdoc",
+   "targets": [
+    "lib/application.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-2ccb6cf3",
+   "commit": "2ccb6cf3507cac74716f87c6ee056e79f6afdc52",
+   "subject": "Fix res.redirect double-calling res.end for HEAD requests",
+   "query": "res.redirect double-calling res.end for HEAD requests",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-5312a990",
+   "commit": "5312a990b920d5ce1313fafaebcac2d440146c16",
+   "subject": "Fix res.sendFile not always detecting aborted connection",
+   "query": "res.sendFile not always detecting aborted connection",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-3387916e",
+   "commit": "3387916efcac19302188151a24927a0405a373e8",
+   "subject": "Fix incorrect \"Request aborted\" for res.sendFile when HEAD or 304",
+   "query": "incorrect \"Request aborted\" for res.sendFile when HEAD or 304",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-5d74a553",
+   "commit": "5d74a553d67d23b8fd0c236c162fd0b556b9bdfe",
+   "subject": "Fix exception in req.fresh/req.stale without response headers",
+   "query": "exception in req.fresh/req.stale without response headers",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-c24463d8",
+   "commit": "c24463d8298d9dc2d924d346adc8d4db8f4e1928",
+   "subject": "Fix res.send double-calling res.end for HEAD requests",
+   "query": "res.send double-calling res.end for HEAD requests",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-4b26bbde",
+   "commit": "4b26bbde2d34e3cc6f03300c36130618546263ad",
+   "subject": "Fix res.sendFile logging standard write errors",
+   "query": "res.sendFile logging standard write errors",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-0e5f2f84",
+   "commit": "0e5f2f84eacd085438fcdb83ad0a47d3a86a5dae",
+   "subject": "Use path.resolve in view lookup",
+   "query": "Use path.resolve in view lookup",
+   "targets": [
+    "lib/view.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-4dd97057",
+   "commit": "4dd970578a5ec4c8a26e85e7f93296ec2de1cfa5",
+   "subject": "Fix res.send to mention res.sendStatus",
+   "query": "res.send to mention res.sendStatus",
+   "targets": [
+    "lib/response.js"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-76d289ca",
+   "commit": "76d289ca3028f6e33a7623f7e8085e2dc7de0099",
+   "subject": "fix types and docs for `run_wsgi_app`",
+   "query": "types and docs for `run_wsgi_app`",
+   "targets": [
+    "src/werkzeug/test.py",
+    "src/werkzeug/wrappers/response.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-92229dc4",
+   "commit": "92229dc4167511fd75055002acc49bd7e297ce81",
+   "subject": "fix type_checking deprecation guard",
+   "query": "type_checking deprecation guard",
+   "targets": [
+    "src/werkzeug/sansio/utils.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-15fc22b6",
+   "commit": "15fc22b699ecacd04824092453c0cd2a8c4a3a67",
+   "subject": "fix entity header refactor",
+   "query": "entity header refactor",
+   "targets": [
+    "src/werkzeug/wrappers/response.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-594452f6",
+   "commit": "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+   "subject": "put sign in correct place for small negative float",
+   "query": "put sign in correct place for small negative float",
+   "targets": [
+    "src/werkzeug/routing/converters.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-f85f3807",
+   "commit": "f85f38071774a46a95830e7614c55a7a481c1c89",
+   "subject": "handle dump_func returning empty",
+   "query": "handle dump_func returning empty",
+   "targets": [
+    "src/werkzeug/utils.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-0ac9f126",
+   "commit": "0ac9f126e143498a2357b62e7cdbb0d45f004205",
+   "subject": "handle unclosed quote",
+   "query": "handle unclosed quote",
+   "targets": [
+    "src/werkzeug/http.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-884437ae",
+   "commit": "884437aef93e543ebaff3b9cdbe857ee47e7e00c",
+   "subject": "fix boolean logic for external url",
+   "query": "boolean logic for external url",
+   "targets": [
+    "src/werkzeug/routing/map.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-051fd663",
+   "commit": "051fd66352cf8b3f0797249858068dedaead6d39",
+   "subject": "fix trailing whitespace in WWW-Authenticate bearer",
+   "query": "trailing whitespace in WWW-Authenticate bearer",
+   "targets": [
+    "src/werkzeug/datastructures/auth.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-1049dd6b",
+   "commit": "1049dd6b2a363e1ef302b4161c340fb8582f627a",
+   "subject": "Correct parsing up to a potential partial boundary",
+   "query": "Correct parsing up to a potential partial boundary",
+   "targets": [
+    "src/werkzeug/sansio/multipart.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-77bde333",
+   "commit": "77bde3337286c405280bef1870442be7f235393c",
+   "subject": "handle chunk across \\r\\n ending",
+   "query": "handle chunk across \\r\\n ending",
+   "targets": [
+    "src/werkzeug/sansio/multipart.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-738074ad",
+   "commit": "738074ad4c87de13c81763a0b31f0864b95d68af",
+   "subject": "tbtools: Fix typing of `current`",
+   "query": "typing of `current`",
+   "targets": [
+    "src/werkzeug/debug/tbtools.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-afc4ea7b",
+   "commit": "afc4ea7b5e969d501194d8acdc88025f877a5510",
+   "subject": "fix str(request.headers)",
+   "query": "str(request.headers)",
+   "targets": [
+    "src/werkzeug/datastructures/headers.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-7326de64",
+   "commit": "7326de64ea7d1ba783bb372144d59e7433113b68",
+   "subject": "fix logging addresses with ipv6 scope",
+   "query": "logging addresses with ipv6 scope",
+   "targets": [
+    "src/werkzeug/serving.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-b28001e0",
+   "commit": "b28001e06f71126d32ec095721282c7da647c3c6",
+   "subject": "fix cache control issues",
+   "query": "cache control issues",
+   "targets": [
+    "src/werkzeug/datastructures/cache_control.py",
+    "src/werkzeug/utils.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-0b472374",
+   "commit": "0b472374af1ab91000ea244a0da44d49c04c7cce",
+   "subject": "Fix issue with repeated-slash requests redirecting",
+   "query": "issue with repeated-slash requests redirecting",
+   "targets": [
+    "src/werkzeug/routing/map.py",
+    "src/werkzeug/routing/matcher.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-f516c400",
+   "commit": "f516c4005c7c4510b61ae07969450771b929809d",
+   "subject": "Handle TypeError in TypeConversionDict",
+   "query": "Handle TypeError in TypeConversionDict",
+   "targets": [
+    "src/werkzeug/datastructures/structures.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-7ab3823f",
+   "commit": "7ab3823fb620d29bcfeeff7499dd9a64ad90f360",
+   "subject": "Fix: Use `issubclass` instead of `isinstance`",
+   "query": "Use `issubclass` instead of `isinstance`",
+   "targets": [
+    "src/werkzeug/test.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-f2300208",
+   "commit": "f2300208d5e2a5076cbbb4c2aad71096fd040ef9",
+   "subject": "Fix: slow multipart parsing for huge files with few CR/LF characters",
+   "query": "slow multipart parsing for huge files with few CR/LF characters",
+   "targets": [
+    "src/werkzeug/sansio/multipart.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-a0f4bf4b",
+   "commit": "a0f4bf4bb60a95a959314f3540a42f186f1f8ace",
+   "subject": "fix: improve error message",
+   "query": "improve error message",
+   "targets": [
+    "src/werkzeug/routing/rules.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-a3a313a3",
+   "commit": "a3a313a3a65d6404592aa2508a50f133e3d16e7c",
+   "subject": "Fix empty stream file uploads when testing",
+   "query": "empty stream file uploads when testing",
+   "targets": [
+    "src/werkzeug/test.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-a1841116",
+   "commit": "a184111664e89d17cc4514be6c30bc4f64b2482c",
+   "subject": "fix parsing error in FileStorage.content_length",
+   "query": "parsing error in FileStorage.content_length",
+   "targets": [
+    "src/werkzeug/datastructures/file_storage.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-c52fa377",
+   "commit": "c52fa3770e732e06121dae8a2d1a0679056380d4",
+   "subject": "Fix handling of invalid base64 values",
+   "query": "handling of invalid base64 values",
+   "targets": [
+    "src/werkzeug/datastructures/auth.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-2051469a",
+   "commit": "2051469a2be722121369b416a5c14435c9e82f90",
+   "subject": "WWWAuthenticate.from_header handles base64 padding in token",
+   "query": "WWWAuthenticate.from_header handles base64 padding in token",
+   "targets": [
+    "src/werkzeug/datastructures/auth.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-282061cb",
+   "commit": "282061cb41d680b98ef99e67afc5d757616251dc",
+   "subject": "Authorization.from_header handles base64 padding in token",
+   "query": "Authorization.from_header handles base64 padding in token",
+   "targets": [
+    "src/werkzeug/datastructures/auth.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-f0a1733f",
+   "commit": "f0a1733f52a7241f51cc519593233e8be6aeaa0e",
+   "subject": "Fix the parsing of large multipart bodies",
+   "query": "the parsing of large multipart bodies",
+   "targets": [
+    "src/werkzeug/sansio/multipart.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-15cf425c",
+   "commit": "15cf425c8f33d344097fa79c2bdcf0a3715cf52a",
+   "subject": "fix ProfilerMiddleware stream param type hint",
+   "query": "ProfilerMiddleware stream param type hint",
+   "targets": [
+    "src/werkzeug/middleware/profiler.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-45c1e774",
+   "commit": "45c1e774eb77a91b6de2c1923c77d7c7aceaf946",
+   "subject": "fix Map.bind raising BadHost on invalid idna",
+   "query": "Map.bind raising BadHost on invalid idna",
+   "targets": [
+    "src/werkzeug/routing/map.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-971a9649",
+   "commit": "971a9649a45a17590dc98ec7c977562e0078cdd5",
+   "subject": "fix LimitedStream.read method to work with raw IO streams",
+   "query": "LimitedStream.read method to work with raw IO streams",
+   "targets": [
+    "src/werkzeug/wsgi.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-a80dc5e9",
+   "commit": "a80dc5e9398572366061721b8b0cb2307860ce34",
+   "subject": "Fix strict slash redirects for final RuleParts",
+   "query": "strict slash redirects for final RuleParts",
+   "targets": [
+    "src/werkzeug/routing/matcher.py",
+    "src/werkzeug/routing/rules.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-ee5f5cd4",
+   "commit": "ee5f5cd4227a7fcf0508231ba9515e5c0d5874c8",
+   "subject": "fix unclosed socket ResourceWarning",
+   "query": "unclosed socket ResourceWarning",
+   "targets": [
+    "src/werkzeug/serving.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-b484e549",
+   "commit": "b484e5497d12a11766544d79d320d5953d3a753d",
+   "subject": "handle unclosed socket resource warning",
+   "query": "handle unclosed socket resource warning",
+   "targets": [
+    "src/werkzeug/serving.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-8e084470",
+   "commit": "8e084470a0c0868eb18fb0faa3d516498aae2632",
+   "subject": "Bugfix rewrite the rule parsing",
+   "query": "rewrite the rule parsing",
+   "targets": [
+    "src/werkzeug/routing/rules.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-56a24f76",
+   "commit": "56a24f760ac90726f7147832b5881cc1c6199c01",
+   "subject": "Bugfix the calculation of weighting based on static parts",
+   "query": "the calculation of weighting based on static parts",
+   "targets": [
+    "src/werkzeug/routing/rules.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-3a408edf",
+   "commit": "3a408edffde8a006a644d9c2d7bd32973421b924",
+   "subject": "Bugfix ensure that the entire part is matched",
+   "query": "ensure that the entire part is matched",
+   "targets": [
+    "src/werkzeug/routing/rules.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-ad4a2d97",
+   "commit": "ad4a2d977eb63c4d46f5f96a88605d70c5d6d3b4",
+   "subject": "fix append_slash_redirect when PATH_INFO has internal slashes",
+   "query": "append_slash_redirect when PATH_INFO has internal slashes",
+   "targets": [
+    "src/werkzeug/utils.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-eb73beb4",
+   "commit": "eb73beb4c475ea694a93158a86069e166a2696a1",
+   "subject": "fix proxy fallback for __class__ and __doc__ attrs",
+   "query": "proxy fallback for __class__ and __doc__ attrs",
+   "targets": [
+    "src/werkzeug/local.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-a2b95a7f",
+   "commit": "a2b95a7fe0a85506a1dc1e0bd30d6c227a71867b",
+   "subject": "fix type for user_agent_class",
+   "query": "type for user_agent_class",
+   "targets": [
+    "src/werkzeug/sansio/request.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-a0260958",
+   "commit": "a02609581689cdd2307b376d533da4ea93f46fb3",
+   "subject": "handle an exception without a traceback",
+   "query": "handle an exception without a traceback",
+   "targets": [
+    "src/werkzeug/debug/tbtools.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-f408b252",
+   "commit": "f408b2527c9c8eeca4fee13cefcc22c9ae3a3e59",
+   "subject": "Fixed expand frame exception",
+   "query": "expand frame exception",
+   "targets": [
+    "src/werkzeug/debug/shared/debugger.js"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-9ee2b8cc",
+   "commit": "9ee2b8cc62c2d7d3201a7d7d78a68b5f25e11821",
+   "subject": "fix setting CSP header options",
+   "query": "setting CSP header options",
+   "targets": [
+    "src/werkzeug/sansio/response.py"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-1c947954",
+   "commit": "1c94795439459b37693c41c455717df698583564",
+   "subject": "Fix documentation drift in the hooks, timeout, https and cache contracts",
+   "query": "documentation drift in the hooks, timeout, https and cache contracts",
+   "targets": [
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-a7ede3a8",
+   "commit": "a7ede3a8f0162cd9636eaf6b0c8c4db25d5a46a0",
+   "subject": "Fix the empty cause message in the rebuilt stack",
+   "query": "the empty cause message in the rebuilt stack",
+   "targets": [
+    "source/core/errors.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-c930cd91",
+   "commit": "c930cd91a3a478e49d154861756617438d854bdd",
+   "subject": "Fix the defects the review turned up in this branch",
+   "query": "the defects the review turned up in this branch",
+   "targets": [
+    "source/core/errors.ts",
+    "source/core/index.ts",
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-d012d1db",
+   "commit": "d012d1dba3ae98a1ffbd2b1a22dfca8917737dc4",
+   "subject": "Match the documentation and fix the DNS lookup, body framing and retry teardown",
+   "query": "Match the documentation and the DNS lookup, body framing and retry teardown",
+   "targets": [
+    "source/core/index.ts",
+    "source/core/options.ts",
+    "source/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-c1cf0f85",
+   "commit": "c1cf0f85bed4a76c4088c95868049aa85080252e",
+   "subject": "Fix stale upload progress total after body replacement in beforeRequest",
+   "query": "stale upload progress total after body replacement in beforeRequest",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-795234f0",
+   "commit": "795234f03c7782e95c4b9d49bedb2a58b090a95f",
+   "subject": "Fix redirected upload completion and response timeouts",
+   "query": "redirected upload completion and response timeouts",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-4712e5b9",
+   "commit": "4712e5b9c1b7c7d185b7d8589c1a783659853832",
+   "subject": "Fix pagination option merging edge cases",
+   "query": "pagination option merging edge cases",
+   "targets": [
+    "source/core/options.ts",
+    "source/create.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-01936052",
+   "commit": "019360527790f4747c4608dd70f3515787e35010",
+   "subject": "Fix retry delay calculation edge cases",
+   "query": "retry delay calculation edge cases",
+   "targets": [
+    "source/core/calculate-retry-delay.ts",
+    "source/core/index.ts",
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-4e4c5835",
+   "commit": "4e4c5835049ec84c84be9059f065ba9cdee12290",
+   "subject": "Fix timeout phase tracking edge cases",
+   "query": "timeout phase tracking edge cases",
+   "targets": [
+    "source/core/timed-out.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-d3c549c0",
+   "commit": "d3c549c0e77555369c12d275cf25c70651901338",
+   "subject": "Fix HTTP/2 request and response edge cases",
+   "query": "HTTP/2 request and response edge cases",
+   "targets": [
+    "source/core/utils/http2-client.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-45c201c8",
+   "commit": "45c201c88e184a8b6bf889e07aaf0dd77066c1d2",
+   "subject": "Fix afterResponse hook replacement handling",
+   "query": "afterResponse hook replacement handling",
+   "targets": [
+    "source/as-promise/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-60b62a05",
+   "commit": "60b62a0553bbecbdd3d98cc7b679778ae06dfd88",
+   "subject": "Fix HTTPS option normalization",
+   "query": "HTTPS option normalization",
+   "targets": [
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-557e61f0",
+   "commit": "557e61f026434e67df610f66e7c44fc7bb117f60",
+   "subject": "Fix pagination limits, options, and backoff cancellation",
+   "query": "pagination limits, options, and backoff cancellation",
+   "targets": [
+    "source/create.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-526a988a",
+   "commit": "526a988acb981f96d003d1d731f4a08c607ebb7d",
+   "subject": "Fix default pagination link and JSON handling",
+   "query": "default pagination link and JSON handling",
+   "targets": [
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-b3dc5c6a",
+   "commit": "b3dc5c6abf3de941fd28706b43a4b92fe617adec",
+   "subject": "Fix custom DNS cache lookup edge cases",
+   "query": "custom DNS cache lookup edge cases",
+   "targets": [
+    "source/core/options.ts",
+    "source/core/utils/dns-cache.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-c409a84c",
+   "commit": "c409a84c9034eb65afe7349a3224ed7bbe703f46",
+   "subject": "Fix response body parsing edge cases",
+   "query": "response body parsing edge cases",
+   "targets": [
+    "source/as-promise/index.ts",
+    "source/core/response.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-cfce7b6e",
+   "commit": "cfce7b6e264b8045710d1eeb2ec90a4369e9ca82",
+   "subject": "Fix diagnostics coverage across retries and terminal errors",
+   "query": "diagnostics coverage across retries and terminal errors",
+   "targets": [
+    "source/core/diagnostics-channel.ts",
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-9d61a37f",
+   "commit": "9d61a37f3cb7b381e9115c67364119f15e18fbf2",
+   "subject": "Fix error cause and response binding edge cases",
+   "query": "error cause and response binding edge cases",
+   "targets": [
+    "source/core/errors.ts",
+    "source/core/response.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-30023f73",
+   "commit": "30023f73fd13b6d31404e62998cf83e7f2f34a37",
+   "subject": "Fix option normalization and cloning edge cases",
+   "query": "option normalization and cloning edge cases",
+   "targets": [
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-f98d0e1c",
+   "commit": "f98d0e1c23324e490fddfcdaf435443df82af550",
+   "subject": "Fix Link header parameter parsing edge cases",
+   "query": "Link header parameter parsing edge cases",
+   "targets": [
+    "source/core/parse-link-header.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-5548b00a",
+   "commit": "5548b00a819f6f39722b5b064ac94c48f2c625a0",
+   "subject": "Fix immutable defaults and instance extension",
+   "query": "immutable defaults and instance extension",
+   "targets": [
+    "source/core/options.ts",
+    "source/create.ts",
+    "source/types.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-602b1793",
+   "commit": "602b1793f92b7387939a7a3916aae24ed064fe63",
+   "subject": "Fix abort listener cleanup, HTTP/2 continue events, and Link relation parsing",
+   "query": "abort listener cleanup, HTTP/2 continue events, and Link relation parsing",
+   "targets": [
+    "source/core/index.ts",
+    "source/core/parse-link-header.ts",
+    "source/core/utils/http2-client.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-1d64f7ca",
+   "commit": "1d64f7caab3c3938257a757603e26d6465be0969",
+   "subject": "Fix stale Content-Length on beforeRedirect body replacement",
+   "query": "stale Content-Length on beforeRedirect body replacement",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-9cd2ee6a",
+   "commit": "9cd2ee6a15ef7928f6e651b6662668421ddedc25",
+   "subject": "Fix `timeout.request` restarting with the full budget on each redirect",
+   "query": "`timeout.request` restarting with the full budget on each redirect",
+   "targets": [
+    "source/core/index.ts",
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-1febf3cf",
+   "commit": "1febf3cf993ebf836bbe3b98290547b7049c1517",
+   "subject": "Fix redirects dropping the fragment of the original URL",
+   "query": "redirects dropping the fragment of the original URL",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-dc56e4bb",
+   "commit": "dc56e4bbbc54d8d96c2e0ce65005287a85823585",
+   "subject": "Fix hop-by-hop headers being copied when piping to a `ServerResponse`",
+   "query": "hop-by-hop headers being copied when piping to a `ServerResponse`",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-687eb7dc",
+   "commit": "687eb7dcc100ea3e548ebba227173b886789e670",
+   "subject": "Fix assigning a partial `pagination` object to `Options`",
+   "query": "assigning a partial `pagination` object to `Options`",
+   "targets": [
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-d272656b",
+   "commit": "d272656b0cbb9e7dfb21a0c37792b20412a8e2a4",
+   "subject": "Fix `Content-Length: NaN` when the header is explicitly `undefined`",
+   "query": "`Content-Length: NaN` when the header is explicitly `undefined`",
+   "targets": [
+    "source/core/utils/get-body-size.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-78bf3940",
+   "commit": "78bf3940ac81d58e2cfcf1729b95b2be29406837",
+   "subject": "Fix HTTP/2 requests not emitting `close` after early errors",
+   "query": "HTTP/2 requests not emitting `close` after early errors",
+   "targets": [
+    "source/core/utils/http2-client.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-0238069a",
+   "commit": "0238069ad405c86ced7819fb268d1871c5d048e9",
+   "subject": "Fix progress `total` being `undefined` for `Content-Length: 0`",
+   "query": "progress `total` being `undefined` for `Content-Length: 0`",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-7c833b80",
+   "commit": "7c833b8064a2bfe5c3270bd41e3f8e318e4e478f",
+   "subject": "Fix the TypeScript argument order of the `redirect` event listener",
+   "query": "the TypeScript argument order of the `redirect` event listener",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-0f1263d9",
+   "commit": "0f1263d974a409fc918da698732993da72a021d8",
+   "subject": "Fix `timings.phases.firstByte` being `NaN` on early responses",
+   "query": "`timings.phases.firstByte` being `NaN` on early responses",
+   "targets": [
+    "source/core/utils/timer.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-8f44d815",
+   "commit": "8f44d815634a995fb7771acdc286522e7446646f",
+   "subject": "Fix assigning a partial `retry` object to `Options`",
+   "query": "assigning a partial `retry` object to `Options`",
+   "targets": [
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-d35ce873",
+   "commit": "d35ce8737865f489d656cebc8e56cbcccd2e5800",
+   "subject": "Fix HTTP/2 socket timeout handling (#2471)",
+   "query": "HTTP/2 socket timeout handling",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-67919b2c",
+   "commit": "67919b2cc282759b3cabd10af49553524f6186e8",
+   "subject": "Fix retries on connection errors (#2470)",
+   "query": "retries on connection errors",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-aee92494",
+   "commit": "aee9249444c4bd01c4fd094e46b4bb5a691382f5",
+   "subject": "Fix: Preserve request body on cross-origin 307 and 308 redirects (#2460)",
+   "query": "Preserve request body on cross-origin 307 and 308 redirects",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-5772bf24",
+   "commit": "5772bf24dc7dd69db52fc26f8274039f52063fd2",
+   "subject": "Fix `searchParams` setter dropping the value when a URL is set (#2454)",
+   "query": "`searchParams` setter dropping the value when a URL is set",
+   "targets": [
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-74e3167b",
+   "commit": "74e3167b705b713f00f32f48f09dce94faa20dbb",
+   "subject": "Fix: Handle abort signals added by handlers",
+   "query": "Handle abort signals added by handlers",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-11a2202d",
+   "commit": "11a2202de328abc668cee5593ec59077c103d88e",
+   "subject": "Fix aborting during download progress",
+   "query": "aborting during download progress",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-071ea074",
+   "commit": "071ea0749d813f34d8458dbc1fb5e3dc66e80890",
+   "subject": "Fix false `ReadError` on responses without `Content-Length`",
+   "query": "false `ReadError` on responses without `Content-Length`",
+   "targets": [
+    "source/core/index.ts",
+    "source/core/timed-out.ts"
+   ]
+  }
+ ]
+}

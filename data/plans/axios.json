@@ -1,0 +1,545 @@
+{
+  "version": 1,
+  "backend": "none",
+  "root": "/workspace/dirindex-work/axios/renamed",
+  "items": [
+    {
+      "path": "docs/es/index.md",
+      "kind": "file",
+      "language": "markdown",
+      "current_name": "index.md",
+      "proposed_name": "vitepress_dev_home_theme.md",
+      "proposed_path": "docs/es/vitepress_dev_home_theme.md",
+      "reason": "Keywords from the file text: vitepress, dev, home, theme.",
+      "confidence": 0.58,
+      "signals": {
+        "language": "markdown",
+        "docstring": "https://vitepress.dev/reference/default-theme-home-page",
+        "symbols": [],
+        "imports": [],
+        "comments": [],
+        "excerpt": "---\n# https://vitepress.dev/reference/default-theme-home-page\nlayout: home\nsearch: false\n\nhero:\n  name: 'axios docs'\n  text: 'axios es un cliente HTTP simple para el navegador y Node.js'\n  image:\n    dark: /logo.svg\n    light: /logo-light.svg\n    alt: axios\n  actions:\n    - theme: brand\n      text: Comenzar\n      link: /es/pages/getting-started/first-steps\n    - theme: alt\n      text: Referencia de API\n      link: /es/pages/advanced/api-reference\n\nfeatures:\n  - title: Implementaci\u00f3n sencilla\n    details: Comenzar con axios es tan simple como una sola l\u00ednea de c\u00f3digo. Las solicitudes API b\u00e1sicas se pueden realizar en 2 l\u00edneas de c\u00f3digo.\n  - title: Interceptores potentes\n    details: Nuestro innovador sistema de interceptores le permite controlar el ciclo de vida de solicitudes y respuestas."
+      },
+      "extra_tokens": [
+        "reference",
+        "page"
+      ]
+    },
+    {
+      "path": "docs/fr/index.md",
+      "kind": "file",
+      "language": "markdown",
+      "current_name": "index.md",
+      "proposed_name": "vitepress_dev_home_theme.md",
+      "proposed_path": "docs/fr/vitepress_dev_home_theme.md",
+      "reason": "Keywords from the file text: vitepress, dev, home, theme.",
+      "confidence": 0.58,
+      "signals": {
+        "language": "markdown",
+        "docstring": "https://vitepress.dev/reference/default-theme-home-page",
+        "symbols": [],
+        "imports": [],
+        "comments": [],
+        "excerpt": "---\n# https://vitepress.dev/reference/default-theme-home-page\nlayout: home\nsearch: false\n\nhero:\n  name: 'axios docs'\n  text: 'axios est un client HTTP simple pour le navigateur et Node.js'\n  image:\n    dark: /logo.svg\n    light: /logo-light.svg\n    alt: axios\n  actions:\n    - theme: brand\n      text: D\u00e9marrer\n      link: /fr/pages/getting-started/first-steps\n    - theme: alt\n      text: R\u00e9f\u00e9rence API\n      link: /fr/pages/advanced/api-reference\n\nfeatures:\n  - title: Impl\u00e9mentation simple\n    details: D\u00e9marrer avec axios est aussi simple qu'une seule ligne de code. Les requ\u00eates API basiques peuvent \u00eatre effectu\u00e9es en 2 lignes de code.\n  - title: Intercepteurs puissants\n    details: Notre syst\u00e8me d'intercepteurs innovant vous permet de contr\u00f4ler le cycle de vie des requ\u00eates et des r\u00e9ponses. "
+      },
+      "extra_tokens": [
+        "reference",
+        "page"
+      ]
+    },
+    {
+      "path": "docs/index.md",
+      "kind": "file",
+      "language": "markdown",
+      "current_name": "index.md",
+      "proposed_name": "vitepress_dev_home_theme.md",
+      "proposed_path": "docs/vitepress_dev_home_theme.md",
+      "reason": "Keywords from the file text: vitepress, dev, home, theme.",
+      "confidence": 0.58,
+      "signals": {
+        "language": "markdown",
+        "docstring": "https://vitepress.dev/reference/default-theme-home-page",
+        "symbols": [],
+        "imports": [],
+        "comments": [],
+        "excerpt": "---\n# https://vitepress.dev/reference/default-theme-home-page\nlayout: home\nsearch: false\n\nhero:\n  name: 'axios docs'\n  text: 'axios is a simple HTTP client for the browser and Node.js'\n  image:\n    dark: /logo.svg\n    light: /logo-light.svg\n    alt: axios\n  actions:\n    - theme: brand\n      text: Get started\n      link: /pages/getting-started/first-steps\n    - theme: alt\n      text: API reference\n      link: /pages/advanced/api-reference\n\nfeatures:\n  - title: Simple implementation\n    details: Getting started with axios is as simple as a single line of code. Making simple API requests can be done in 2 lines of code.\n  - title: Powerful interceptors\n    details: Our innovative interceptor system allows you to control the request and response lifecycle. You can modify requests, responses, an"
+      },
+      "extra_tokens": [
+        "reference",
+        "page"
+      ]
+    },
+    {
+      "path": "docs/scripts/utils.js",
+      "kind": "file",
+      "language": "javascript",
+      "current_name": "utils.js",
+      "proposed_name": "print-info-message.js",
+      "proposed_path": "docs/scripts/print-info-message.js",
+      "reason": "Most distinctive public symbol printInfoMessage among 3.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "javascript",
+        "docstring": "",
+        "symbols": [
+          {
+            "name": "printSuccessMessage",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "printInfoMessage",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "printErrorMessage",
+            "kind": "const",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "chalk"
+        ],
+        "comments": [],
+        "excerpt": "import chalk from 'chalk';\n\nexport const printSuccessMessage = (message) => {\n  console.log(chalk.green('Success:'), `${message}`);\n};\n\nexport const printInfoMessage = (message) => {\n  console.log(chalk.blue('Info:'), `${message}`);\n};\n\nexport const printErrorMessage = (message) => {\n  console.log(chalk.red('Error:'), `${message}`);\n};"
+      },
+      "extra_tokens": [
+        "success",
+        "error"
+      ]
+    },
+    {
+      "path": "docs/zh/index.md",
+      "kind": "file",
+      "language": "markdown",
+      "current_name": "index.md",
+      "proposed_name": "vitepress_dev_home_theme.md",
+      "proposed_path": "docs/zh/vitepress_dev_home_theme.md",
+      "reason": "Keywords from the file text: vitepress, dev, home, theme.",
+      "confidence": 0.58,
+      "signals": {
+        "language": "markdown",
+        "docstring": "https://vitepress.dev/reference/default-theme-home-page",
+        "symbols": [],
+        "imports": [],
+        "comments": [],
+        "excerpt": "---\n# https://vitepress.dev/reference/default-theme-home-page\nlayout: home\nsearch: false\n\nhero:\n  name: 'axios \u6587\u6863'\n  text: 'axios \u662f\u4e00\u4e2a\u57fa\u4e8e Promise \u7684\u7b80\u5355 HTTP \u5ba2\u6237\u7aef\uff0c\u9002\u7528\u4e8e\u6d4f\u89c8\u5668\u548c Node.js'\n  image:\n    dark: /logo.svg\n    light: /logo-light.svg\n    alt: axios\n  actions:\n    - theme: brand\n      text: \u5feb\u901f\u5f00\u59cb\n      link: /zh/pages/getting-started/first-steps\n    - theme: alt\n      text: API \u53c2\u8003\n      link: /zh/pages/advanced/api-reference\n\nfeatures:\n  - title: \u7b80\u5355\u6613\u7528\n    details: axios \u4e0a\u624b\u6781\u4e3a\u7b80\u5355\uff0c\u4e00\u884c\u4ee3\u7801\u5373\u53ef\u5b8c\u6210\u521d\u59cb\u5316\u3002\u6700\u57fa\u672c\u7684 API \u8bf7\u6c42\u4ec5\u9700 2 \u884c\u4ee3\u7801\u3002\n  - title: \u5f3a\u5927\u7684\u62e6\u622a\u5668\n    details: \u521b\u65b0\u7684\u62e6\u622a\u5668\u7cfb\u7edf\u8ba9\u60a8\u53ef\u4ee5\u5b8c\u5168\u638c\u63a7\u8bf7\u6c42\u548c\u54cd\u5e94\u7684\u751f\u547d\u5468\u671f\uff0c\u652f\u6301\u4fee\u6539\u8bf7\u6c42\u3001\u54cd\u5e94\u53ca\u9519\u8bef\u3002\n  - title: TypeScript \u652f\u6301\n    details: axios \u63d0\u4f9b\u5b8c\u6574\u7684\u7c7b\u578b\u58f0\u660e\uff0c\u5168\u9762\u652f\u6301 TypeScript\uff0c\u8ba9\u60a8\u53ef\u4ee5\u5728 TypeScript \u9879\u76ee\u4e2d\u653e\u5fc3\u4f7f\u7528\u3002\n---\n\n<script setup>\nimport HomeSponsorsCarousel from '../.vitepress/theme/HomeSponsorsCarousel.vue';\nimport PartnersGrid fr"
+      },
+      "extra_tokens": [
+        "reference",
+        "page"
+      ]
+    },
+    {
+      "path": "examples/abort-controller/index.html",
+      "kind": "file",
+      "language": "text",
+      "current_name": "index.html",
+      "proposed_name": "request_abort_create_single.html",
+      "proposed_path": "examples/abort-controller/request_abort_create_single.html",
+      "reason": "Keywords from the file text: request, abort, create, single.",
+      "confidence": 0.58,
+      "signals": {
+        "language": "text",
+        "docstring": "-----------------------------------------------------------------------",
+        "symbols": [],
+        "imports": [],
+        "comments": [
+          "-----------------------------------------------------------------------",
+          "1. Single Request Cancellation",
+          "-----------------------------------------------------------------------",
+          "Create a new AbortController instance for this request",
+          "Abort the request",
+          "-----------------------------------------------------------------------",
+          "2. Search-as-you-type",
+          "-----------------------------------------------------------------------"
+        ],
+        "excerpt": "<!doctype html>\n<html>\n\n<head>\n  <title>axios - abort controller example</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"//maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css\" />\n  <style>\n    .status {\n      margin-top: 10px;\n    }\n  </style>\n</head>\n\n<body class=\"container\">\n  <h1>axios.AbortController</h1>\n\n  <div class=\"row\" style=\"margin-top: 20px;\">\n    <div class=\"col-md-12\">\n      <h3>1. Single Request Cancellation</h3>\n      <p>Click \"Start Request\" to begin a 3-second request. Click \"Cancel Request\" to abort it.</p>\n      <button id=\"startBtn\" class=\"btn btn-primary\">Start Request</button>\n      <button id=\"cancelBtn\" class=\"btn btn-danger\" disabled>Cancel Request</button>\n      <div id=\"singleStatus\" class=\"status\"></div>\n    </div>\n  </div>\n\n  <hr />\n\n  <div cl"
+      },
+      "extra_tokens": [
+        "previous",
+        "search"
+      ]
+    },
+    {
+      "path": "examples/postMultipartFormData/index.html",
+      "kind": "file",
+      "language": "text",
+      "current_name": "index.html",
+      "proposed_name": "functionality_theme_display_toggle.html",
+      "proposed_path": "examples/postMultipartFormData/functionality_theme_display_toggle.html",
+      "reason": "Keywords from the file text: functionality, theme, display, toggle.",
+      "confidence": 0.58,
+      "signals": {
+        "language": "text",
+        "docstring": "Theme toggle functionality",
+        "symbols": [],
+        "imports": [],
+        "comments": [
+          "Theme toggle functionality",
+          "Check for saved theme preference or default to light",
+          "Form submission functionality",
+          "Show network/loading indicator",
+          "Grab values from inputs",
+          "Helper to add value to FormData or plain object",
+          "Preserve existing nested objects if any",
+          "Display the response in the result section"
+        ],
+        "excerpt": "<!doctype html>\n<html>\n\n<head>\n  <title>Axios - Multipart Form Example</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"//maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css\" />\n  <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n  <style>\n    :root {\n      --primary: #6c63ff;\n      --primary-dark: #5a52d5;\n      --primary-light: #8b85ff;\n      --secondary: #ff6584;\n      --light: #f8f9fa;\n      --dark: #1a1a2e;\n      --gray: #6c757d;\n      --gray-light: #e9ecef;\n      --gray-dark: #495057;\n      --success: #4bb543;\n      --danger: #dc3545;\n      --border-radius: 12px;\n      --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);\n      --transition: all 0.3s ease;\n      --card-bg: #ffffff;\n      --text-color: #333333;\n      --input-b"
+      },
+      "extra_tokens": [
+        "section",
+        "form"
+      ]
+    },
+    {
+      "path": "lib/platform/common/utils.js",
+      "kind": "file",
+      "language": "javascript",
+      "current_name": "utils.js",
+      "proposed_name": "has-standard-browser-web-worker-env.js",
+      "proposed_path": "lib/platform/common/has-standard-browser-web-worker-env.js",
+      "reason": "Most distinctive public symbol hasStandardBrowserWebWorkerEnv among 4.",
+      "confidence": 0.78,
+      "signals": {
+        "language": "javascript",
+        "docstring": "Determine if we're running in a standard browser environment This allows axios to run in a web worker, and react-native. Both environments support XMLHttpRequest, but not fully standard globals. web workers: typeof window -> undefined typeof document -> undefined react-native: navigator.product -> 'ReactNative' nativescript navigator.product -> 'NativeScript' or 'NS' @returns {boolean}",
+        "symbols": [
+          {
+            "name": "hasBrowserEnv",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_navigator",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "hasStandardBrowserEnv",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "hasStandardBrowserWebWorkerEnv",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "origin",
+            "kind": "const",
+            "exported": true
+          }
+        ],
+        "imports": [],
+        "comments": [
+          "Determine if we're running in a standard browser environment This allows axios to run in a web worker, and react-native. Both environments support XMLHttpRequest, but not fully standard globals. web workers: typeof window -> undefined typeof document -> undefined react-native: navigator.product -> 'ReactNative' nativescript navigator.product -> 'NativeScript' or 'NS' @returns {boolean}",
+          "Determine if we're running in a standard browser webWorker environment Although the `isStandardBrowserEnv` method indicates that `allows axios to run in a web worker`, the WebWorker will still be filtered out due to its judgment standard `typeof window !== 'undefined' && typeof document !== 'undefined'`. This leads to a problem when axios post `FormData` in webWorker",
+          "eslint-disable-next-line no-undef",
+          "localhost';"
+        ],
+        "excerpt": "const hasBrowserEnv = typeof window !== 'undefined' && typeof document !== 'undefined';\n\nconst _navigator = (typeof navigator === 'object' && navigator) || undefined;\n\n/**\n * Determine if we're running in a standard browser environment\n *\n * This allows axios to run in a web worker, and react-native.\n * Both environments support XMLHttpRequest, but not fully standard globals.\n *\n * web workers:\n *  typeof window -> undefined\n *  typeof document -> undefined\n *\n * react-native:\n *  navigator.product -> 'ReactNative'\n * nativescript\n *  navigator.product -> 'NativeScript' or 'NS'\n *\n * @returns {boolean}\n */\nconst hasStandardBrowserEnv =\n  hasBrowserEnv &&\n  (!_navigator || ['ReactNative', 'NativeScript', 'NS'].indexOf(_navigator.product) < 0);\n\n/**\n * Determine if we're running in a standar"
+      },
+      "extra_tokens": [
+        "typeof",
+        "native"
+      ]
+    },
+    {
+      "path": "lib/utils.js",
+      "kind": "file",
+      "language": "javascript",
+      "current_name": "utils.js",
+      "proposed_name": "is-spec-compliant-form.js",
+      "proposed_path": "lib/is-spec-compliant-form.js",
+      "reason": "Most distinctive public symbol isSpecCompliantForm among 17.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "javascript",
+        "docstring": "Creating a function that will check if an object has a property.",
+        "symbols": [
+          {
+            "name": "that",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "isBuffer",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "isArrayBufferView",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "getGlobal",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "for",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "forEach",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "findKey",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "merge",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "to",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "that",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "with",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "to",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "returns",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "replacer",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "isSpecCompliantForm",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "to",
+            "kind": "function",
+            "exported": false
+          }
+        ],
+        "imports": [
+          "./helpers/bind.js"
+        ],
+        "comments": [
+          "Creating a function that will check if an object has a property.",
+          "Determine whether an inherited object must be treated as a shared-prototype boundary. Cross-realm Object.prototype objects cannot be distinguished reliably from application-created null-prototype objects because their properties are mutable, so all inherited terminal prototypes are excluded as a fail-closed boundary. A null-prototype source still keeps its own properties, as produced by mergeConfig and other safe materialization paths. @param {*} obj The object to inspect @param {*} prototype The object's prototype @param {boolean} source Whether obj is the original traversal source @returns {boolean} True when obj is a safe prototype traversal boundary",
+          "Determine whether an object can retain its identity through code paths that add, replace, and remove config properties without bypassing unsafe-key filtering. Immutable objects, unsafe-key-bearing objects, and objects with accessor or restricted data properties must be materialized instead. @param {*} obj The object to inspect @returns {boolean} True when every own property is safe and fully mutable",
+          "Walk the prototype chain (excluding the source realm's Object.prototype) looking for an own `prop`. This distinguishes genuine own/inherited members \u2014 including class accessors and template prototypes \u2014 from members injected via Object.prototype pollution (e.g. `Object.prototype.username = '...'`), which live on Object.prototype itself and are therefore never matched. @param {*} thing The value whose chain to inspect @param {string|symbol} prop The property key to look for @returns {boolean} True when `prop` is owned below Object.prototype",
+          "Read `obj[prop]` only when it is safe from Object.prototype pollution. Own properties and members inherited from a non-Object.prototype source (a class instance or template object) are honored; a value reachable only through a polluted Object.prototype is ignored and `undefined` is returned. @param {*} obj The source object @param {string|symbol} prop The property key to read @returns {*} The resolved value, or undefined when unsafe/absent",
+          "Flatten an object and its application-defined prototype chain into a null-prototype object. Members inherited only from the source realm's Object.prototype are deliberately excluded, while class/template members below that boundary are preserved. @param {*} thing The value to flatten @returns {*} A null-prototype copy, or the original value when it is already structurally safe or is not an object",
+          "Determine if a value is a non-null object @param {Object} val The value to test @returns {boolean} True if value is an Array, otherwise false",
+          "Determine if a value is undefined @param {*} val The value to test @returns {boolean} True if the value is undefined, otherwise false"
+        ],
+        "excerpt": "'use strict';\n\nimport bind from './helpers/bind.js';\n\n// utils is a library of generic helper functions non-specific to axios\n\nconst { toString } = Object.prototype;\nconst { getPrototypeOf } = Object;\nconst { iterator, toStringTag } = Symbol;\n\n/* Creating a function that will check if an object has a property. */\nconst hasOwnProperty = (\n  ({ hasOwnProperty }) =>\n  (obj, prop) =>\n    hasOwnProperty.call(obj, prop)\n)(Object.prototype);\n\nconst isUnsafeObjectKey = (prop) =>\n  typeof prop === 'string' &&\n  (prop === '__proto__' || prop === 'constructor' || prop === 'prototype');\n\n/**\n * Determine whether an inherited object must be treated as a shared-prototype\n * boundary. Cross-realm Object.prototype objects cannot be distinguished\n * reliably from application-created null-prototype objects "
+      },
+      "extra_tokens": [
+        "boolean",
+        "determine",
+        "prototype",
+        "otherwise"
+      ]
+    },
+    {
+      "path": "sandbox/client.html",
+      "kind": "file",
+      "language": "text",
+      "current_name": "client.html",
+      "proposed_name": "toggle_theme_hover_sandbox.html",
+      "proposed_path": "sandbox/toggle_theme_hover_sandbox.html",
+      "reason": "Keywords from the file text: toggle, theme, hover, sandbox.",
+      "confidence": 0.58,
+      "signals": {
+        "language": "text",
+        "docstring": "theme-toggle {",
+        "symbols": [],
+        "imports": [],
+        "comments": [
+          "theme-toggle {",
+          "theme-toggle:hover {",
+          "Original sandbox script (untouched)",
+          "New script for theme toggle and footer year"
+        ],
+        "excerpt": "<!doctype html>\n<html>\n\n<head>\n  <title>AXIOS | Sandbox</title>\n  <link rel=\"stylesheet\" type=\"text/css\"\n    href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css\" />\n  <style type=\"text/css\">\n    /* \n   :root & Dark Mode Variables\n    */\n    :root {\n      --bg-color: #f0f4ff;\n      /* main page background */\n      --text-color: #1a1a1a;\n      /* main text color */\n      --border-color: #cfd8ff;\n      /* default borders */\n      --well-bg: rgba(255, 255, 255, 0.9);\n      /* card & well background */\n      --input-bg: rgba(255, 255, 255, 0.95);\n      /* input background */\n      --footer-text-color: #555;\n      --footer-heading-color: #1a1a1a;\n      --footer-link-color: #5b4bff;\n      --footer-link-hover-color: #3a2ecb;\n      --shadow-color: rgba(0, 0, 0, 0.1);\n     "
+      },
+      "extra_tokens": [
+        "year",
+        "untouched"
+      ]
+    },
+    {
+      "path": "sandbox/client.js",
+      "kind": "file",
+      "language": "javascript",
+      "current_name": "client.js",
+      "proposed_name": "handle-failure.js",
+      "proposed_path": "sandbox/handle-failure.js",
+      "reason": "Most distinctive public symbol handleFailure among 2.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "javascript",
+        "docstring": "127.0.0.1:3000/api';",
+        "symbols": [
+          {
+            "name": "handleSuccess",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "handleFailure",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "URL",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "BODY",
+            "kind": "const",
+            "exported": false
+          }
+        ],
+        "imports": [
+          "../index.js"
+        ],
+        "comments": [
+          "127.0.0.1:3000/api';",
+          "GET",
+          "POST"
+        ],
+        "excerpt": "import axios from '../index.js';\n\nconst URL = 'http://127.0.0.1:3000/api';\nconst BODY = {\n  foo: 'bar',\n  baz: 1234,\n};\n\nfunction handleSuccess(data) {\n  console.log(data);\n}\nfunction handleFailure(data) {\n  console.log('error', data);\n}\n\n// GET\naxios.get(URL, { params: BODY }).then(handleSuccess).catch(handleFailure);\n\n// POST\naxios.post(URL, BODY).then(handleSuccess).catch(handleFailure);"
+      },
+      "extra_tokens": [
+        "api",
+        "success",
+        "post",
+        "body"
+      ]
+    }
+  ],
+  "path_map": [
+    {
+      "from": "docs/es/index.md",
+      "to": "docs/es/vitepress_dev_home_theme.md"
+    },
+    {
+      "from": "docs/fr/index.md",
+      "to": "docs/fr/vitepress_dev_home_theme.md"
+    },
+    {
+      "from": "docs/index.md",
+      "to": "docs/vitepress_dev_home_theme.md"
+    },
+    {
+      "from": "docs/scripts/utils.js",
+      "to": "docs/scripts/print-info-message.js"
+    },
+    {
+      "from": "docs/zh/index.md",
+      "to": "docs/zh/vitepress_dev_home_theme.md"
+    },
+    {
+      "from": "examples/abort-controller/index.html",
+      "to": "examples/abort-controller/request_abort_create_single.html"
+    },
+    {
+      "from": "examples/postMultipartFormData/index.html",
+      "to": "examples/postMultipartFormData/functionality_theme_display_toggle.html"
+    },
+    {
+      "from": "lib/platform/common/utils.js",
+      "to": "lib/platform/common/has-standard-browser-web-worker-env.js"
+    },
+    {
+      "from": "lib/utils.js",
+      "to": "lib/is-spec-compliant-form.js"
+    },
+    {
+      "from": "sandbox/client.html",
+      "to": "sandbox/toggle_theme_hover_sandbox.html"
+    },
+    {
+      "from": "sandbox/client.js",
+      "to": "sandbox/handle-failure.js"
+    }
+  ],
+  "warnings": [],
+  "skipped": [
+    {
+      "path": "docs/blog/index.md",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/all/index.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/amd/index.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/get/index.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/post/index.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/transform-response/index.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/upload/index.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "lib/defaults/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "lib/platform/browser/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "lib/platform/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "lib/platform/node/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "tests/unit/utils.test.js",
+      "reason": "test discovery name"
+    }
+  ]
+}

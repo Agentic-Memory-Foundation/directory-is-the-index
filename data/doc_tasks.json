@@ -1,0 +1,2471 @@
+{
+ "procedure": "Task family B (favorable by construction): docstring-derived feature lookups.\n\nFor each pinned repository, collect public functions and classes in source files\n(same source-file filter as mine_tasks.py) that carry a docstring (Python) or a\nJSDoc block (JS/TS). The query is the first sentence of that documentation; the\ntarget is the file that defines the symbol. Sentences with fewer than four\ncontent tokens, or that contain the target file name, are dropped; duplicate\nqueries are dropped. Up to MAX_PER_REPO tasks are sampled per repository with a\nfixed seed. Because repo-atlas derives names and map rows from the same symbols\nand docstrings, this family favors it in the same way the author's fixture does.\n",
+ "tasks": [
+  {
+   "repo": "requests",
+   "id": "requests-doc-49",
+   "symbol": "RequestException",
+   "query": "There was an ambiguous exception that occurred while handling your request.",
+   "targets": [
+    "src/requests/exceptions.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-127",
+   "symbol": "resolve_proxies",
+   "query": "This method takes proxy information from a request and configuration input to resolve a mapping of target proxies.",
+   "targets": [
+    "src/requests/utils.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-135",
+   "symbol": "proxy_bypass",
+   "query": "Return True, if the host should be bypassed.",
+   "targets": [
+    "src/requests/utils.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-118",
+   "symbol": "unquote_unreserved",
+   "query": "Un-escape any percent-escape sequences in a URI that are unreserved characters.",
+   "targets": [
+    "src/requests/utils.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-112",
+   "symbol": "parse_list_header",
+   "query": "Parse lists as described by RFC 2068 Section 2.",
+   "targets": [
+    "src/requests/utils.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-42",
+   "symbol": "list_domains",
+   "query": "Utility method to list all the domains in the jar.",
+   "targets": [
+    "src/requests/cookies.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-122",
+   "symbol": "is_valid_cidr",
+   "query": "Very simple check of the cidr format in no_proxy variable.",
+   "targets": [
+    "src/requests/utils.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-0",
+   "symbol": "to_native_string",
+   "query": "Given a string object, regardless of type, returns a representation of that string in the native string type, encoding and decoding where necessary.",
+   "targets": [
+    "src/requests/_internal_utils.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-79",
+   "symbol": "prepare_auth",
+   "query": "Prepares the given HTTP auth data.",
+   "targets": [
+    "src/requests/models.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-73",
+   "symbol": "prepare",
+   "query": "Prepares the entire request with the given parameters.",
+   "targets": [
+    "src/requests/models.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-94",
+   "symbol": "should_strip_auth",
+   "query": "Decide whether Authorization header should be removed when redirecting",
+   "targets": [
+    "src/requests/sessions.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-22",
+   "symbol": "handle_401",
+   "query": "Takes the given response and tries digest-auth, if needed.",
+   "targets": [
+    "src/requests/auth.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-37",
+   "symbol": "keys",
+   "query": "Dict-like keys() that returns a list of names of cookies from the jar.",
+   "targets": [
+    "src/requests/cookies.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-5",
+   "symbol": "HTTPAdapter",
+   "query": "The built-in HTTP Adapter for urllib3.",
+   "targets": [
+    "src/requests/adapters.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-34",
+   "symbol": "get",
+   "query": "Dict-like get() that also supports optional domain and path args in order to resolve naming collisions from using one cookie jar over multiple domains.",
+   "targets": [
+    "src/requests/cookies.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-61",
+   "symbol": "RetryError",
+   "query": "Custom retries logic failed",
+   "targets": [
+    "src/requests/exceptions.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-14",
+   "symbol": "request_url",
+   "query": "Obtain the url to use when making the final request.",
+   "targets": [
+    "src/requests/adapters.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-48",
+   "symbol": "get_policy",
+   "query": "Return the CookiePolicy instance used.",
+   "targets": [
+    "src/requests/cookies.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-59",
+   "symbol": "ContentDecodingError",
+   "query": "Failed to decode response content.",
+   "targets": [
+    "src/requests/exceptions.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-86",
+   "symbol": "iter_lines",
+   "query": "Iterates over the response data, one line at a time.",
+   "targets": [
+    "src/requests/models.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-39",
+   "symbol": "values",
+   "query": "Dict-like values() that returns a list of values of cookies from the jar.",
+   "targets": [
+    "src/requests/cookies.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-84",
+   "symbol": "next",
+   "query": "Returns a PreparedRequest for the next request in a redirect chain, if there is one.",
+   "targets": [
+    "src/requests/models.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-107",
+   "symbol": "get_netrc_auth",
+   "query": "Returns the Requests tuple auth for a given url from netrc.",
+   "targets": [
+    "src/requests/utils.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-62",
+   "symbol": "UnrewindableBodyError",
+   "query": "Requests encountered an error when trying to rewind a body.",
+   "targets": [
+    "src/requests/exceptions.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-32",
+   "symbol": "merge_cookies",
+   "query": "Add cookies to cookiejar and returns a merged CookieJar.",
+   "targets": [
+    "src/requests/cookies.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-125",
+   "symbol": "get_environ_proxies",
+   "query": "Return a dict of environment proxies.",
+   "targets": [
+    "src/requests/utils.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-93",
+   "symbol": "session",
+   "query": "Returns a :class:`Session` for context-management.",
+   "targets": [
+    "src/requests/sessions.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-19",
+   "symbol": "HTTPProxyAuth",
+   "query": "Attaches HTTP Proxy Authentication to a given Request object.",
+   "targets": [
+    "src/requests/auth.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-21",
+   "symbol": "handle_redirect",
+   "query": "Reset num_401_calls counter on redirects.",
+   "targets": [
+    "src/requests/auth.py"
+   ]
+  },
+  {
+   "repo": "requests",
+   "id": "requests-doc-3",
+   "symbol": "is_prepared",
+   "query": "Verify a PreparedRequest has been fully prepared.",
+   "targets": [
+    "src/requests/_types.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-33",
+   "symbol": "format_usage",
+   "query": "Writes the usage line into the formatter.",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-107",
+   "symbol": "push_context",
+   "query": "Pushes a new context to the current stack.",
+   "targets": [
+    "src/click/globals.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-70",
+   "symbol": "consume_value",
+   "query": "For :class:`Option`, the value can be collected from an interactive prompt if the option is a flag that needs a value (and the :attr:`prompt` property is set).",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-5",
+   "symbol": "TextWrapper",
+   "query": "``textwrap.TextWrapper`` variant that measures widths by visible character count.",
+   "targets": [
+    "src/click/_textwrap.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-136",
+   "symbol": "BytesIOCopy",
+   "query": "Patch ``io.BytesIO`` to let the written stream be copied to another.",
+   "targets": [
+    "src/click/testing.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-170",
+   "symbol": "echo",
+   "query": "Print a message and newline to stdout or a file.",
+   "targets": [
+    "src/click/utils.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-8",
+   "symbol": "iter_params_for_processing",
+   "query": "Returns all declared parameters in the order they should be processed.",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-147",
+   "symbol": "invoke",
+   "query": "Invokes a command in an isolated environment.",
+   "targets": [
+    "src/click/testing.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-50",
+   "symbol": "command",
+   "query": "A shortcut decorator for declaring and attaching a command to the group.",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-64",
+   "symbol": "flag_activation_value",
+   "query": "Value the function receives when this flag is activated on the command line.",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-172",
+   "symbol": "format_filename",
+   "query": "Format a filename as a string for display.",
+   "targets": [
+    "src/click/utils.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-77",
+   "symbol": "pass_meta_key",
+   "query": "Create a decorator that passes a key from",
+   "targets": [
+    "src/click/decorators.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-38",
+   "symbol": "get_help",
+   "query": "Formats the help into a string and returns it.",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-128",
+   "symbol": "progressbar",
+   "query": "This function creates an iterable context manager that can be used to iterate over something while showing a progress bar.",
+   "targets": [
+    "src/click/termui.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-32",
+   "symbol": "get_usage",
+   "query": "Formats the usage line into a string and returns it.",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-143",
+   "symbol": "stdout",
+   "query": "The standard output as unicode string.",
+   "targets": [
+    "src/click/testing.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-104",
+   "symbol": "section",
+   "query": "Helpful context manager that writes a paragraph, a heading, and the indents.",
+   "targets": [
+    "src/click/formatting.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-124",
+   "symbol": "format_completion",
+   "query": "Format a completion item into the form recognized by the shell script.",
+   "targets": [
+    "src/click/shell_completion.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-119",
+   "symbol": "func_name",
+   "query": "The name of the shell function defined by the completion script.",
+   "targets": [
+    "src/click/shell_completion.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-24",
+   "symbol": "ensure_object",
+   "query": "Like :meth:`find_object` but sets the innermost object to a new instance of `object_type` if it does not exist.",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-161",
+   "symbol": "normalize_choice",
+   "query": "Normalize a choice value, used to map a passed string to a choice.",
+   "targets": [
+    "src/click/types.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-80",
+   "symbol": "confirmation_option",
+   "query": "Add a ``--yes`` option which shows a prompt before continuing if not passed.",
+   "targets": [
+    "src/click/decorators.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-79",
+   "symbol": "group",
+   "query": "Creates a new :class:`Group` with a function as callback.",
+   "targets": [
+    "src/click/decorators.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-18",
+   "symbol": "scope",
+   "query": "This helper method can be used with the context object to promote it to the current thread local (see :func:`get_current_context`).",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-123",
+   "symbol": "get_completions",
+   "query": "Determine the context and last complete command or parameter from the complete args.",
+   "targets": [
+    "src/click/shell_completion.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-7",
+   "symbol": "augment_usage_errors",
+   "query": "Context manager that attaches extra information to exceptions.",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-84",
+   "symbol": "help_option",
+   "query": "Pre-configured ``--help`` option which immediately prints the help page and exits the program.",
+   "targets": [
+    "src/click/decorators.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-69",
+   "symbol": "value_from_envvar",
+   "query": "For :class:`Option`, this method processes the raw environment variable string the same way as :func:`Parameter.value_from_envvar` does.",
+   "targets": [
+    "src/click/core.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-106",
+   "symbol": "get_current_context",
+   "query": "Returns the current click context.",
+   "targets": [
+    "src/click/globals.py"
+   ]
+  },
+  {
+   "repo": "click",
+   "id": "click-doc-6",
+   "symbol": "Sentinel",
+   "query": "Enum used to define sentinel values.",
+   "targets": [
+    "src/click/_utils.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-87",
+   "symbol": "is_redirect",
+   "query": "Returns `True` for 3xx status codes, `False` otherwise.",
+   "targets": [
+    "httpx/_status_codes.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-120",
+   "symbol": "get_list",
+   "query": "Get all values from the query param for a given key.",
+   "targets": [
+    "httpx/_urls.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-108",
+   "symbol": "query",
+   "query": "The URL query string, as raw bytes, excluding the leading b\"?\".",
+   "targets": [
+    "httpx/_urls.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-41",
+   "symbol": "InvalidURL",
+   "query": "URL is improperly formed or cannot be parsed.",
+   "targets": [
+    "httpx/_exceptions.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-39",
+   "symbol": "DecodingError",
+   "query": "Decoding of the response failed, due to a malformed encoding.",
+   "targets": [
+    "httpx/_exceptions.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-69",
+   "symbol": "has_redirect_location",
+   "query": "Returns True for 3xx responses with a properly formed URL redirection, `False` otherwise.",
+   "targets": [
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-0",
+   "symbol": "stream",
+   "query": "Alternative to `httpx.request()` that streams the response body instead of loading it into memory at once.",
+   "targets": [
+    "httpx/_api.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-126",
+   "symbol": "get_environment_proxies",
+   "query": "Gets proxy information from the environment",
+   "targets": [
+    "httpx/_utils.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-34",
+   "symbol": "NetworkError",
+   "query": "The base class for network-related errors.",
+   "targets": [
+    "httpx/_exceptions.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-19",
+   "symbol": "Limits",
+   "query": "Configuration for limits to various client behaviors.",
+   "targets": [
+    "httpx/_config.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-95",
+   "symbol": "validate_path",
+   "query": "Path validation rules that depend on if the URL contains a scheme or authority component.",
+   "targets": [
+    "httpx/_urlparse.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-59",
+   "symbol": "request",
+   "query": "Returns the request instance associated to the current response.",
+   "targets": [
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-61",
+   "symbol": "encoding",
+   "query": "Set the encoding to use for decoding the byte content into text.",
+   "targets": [
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-9",
+   "symbol": "BoundAsyncStream",
+   "query": "An async byte stream that is bound to a given response instance, and that ensures the `response.elapsed` is set once the response is closed.",
+   "targets": [
+    "httpx/_client.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-40",
+   "symbol": "HTTPStatusError",
+   "query": "The response had an error HTTP status of 4xx or 5xx.",
+   "targets": [
+    "httpx/_exceptions.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-3",
+   "symbol": "BasicAuth",
+   "query": "Allows the 'auth' argument to be passed as a (username, password) pair, and uses HTTP Basic authentication.",
+   "targets": [
+    "httpx/_auth.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-119",
+   "symbol": "get",
+   "query": "Get a value from the query param for a given key.",
+   "targets": [
+    "httpx/_urls.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-42",
+   "symbol": "CookieConflict",
+   "query": "Attempted to lookup a cookie by name, but multiple cookies existed.",
+   "targets": [
+    "httpx/_exceptions.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-15",
+   "symbol": "headers",
+   "query": "HTTP headers to include when sending requests.",
+   "targets": [
+    "httpx/_client.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-32",
+   "symbol": "WriteTimeout",
+   "query": "Timed out while sending data to the host.",
+   "targets": [
+    "httpx/_exceptions.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-92",
+   "symbol": "handle_request",
+   "query": "Send a single HTTP request and return a response.",
+   "targets": [
+    "httpx/_transports/base.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-111",
+   "symbol": "fragment",
+   "query": "The URL fragments, as used in HTML anchors.",
+   "targets": [
+    "httpx/_urls.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-124",
+   "symbol": "merge",
+   "query": "Return a new QueryParams instance, updated with.",
+   "targets": [
+    "httpx/_urls.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-125",
+   "symbol": "primitive_value_to_str",
+   "query": "Coerce a primitive data type into a string value.",
+   "targets": [
+    "httpx/_utils.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-121",
+   "symbol": "set",
+   "query": "Return a new QueryParams instance, setting the value of a key.",
+   "targets": [
+    "httpx/_urls.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-5",
+   "symbol": "sync_auth_flow",
+   "query": "Execute the authentication flow synchronously.",
+   "targets": [
+    "httpx/_auth.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-53",
+   "symbol": "raw",
+   "query": "Returns a list of the raw header items, as byte pairs.",
+   "targets": [
+    "httpx/_models.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-22",
+   "symbol": "encode_response",
+   "query": "Handles encoding the given `content`, returning a two-tuple of (<headers>, <stream>).",
+   "targets": [
+    "httpx/_content.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-14",
+   "symbol": "base_url",
+   "query": "Base URL to use when sending requests with relative URLs.",
+   "targets": [
+    "httpx/_client.py"
+   ]
+  },
+  {
+   "repo": "httpx",
+   "id": "httpx-doc-30",
+   "symbol": "TransportError",
+   "query": "Base class for all exceptions that occur at the level of the Transport API.",
+   "targets": [
+    "httpx/_exceptions.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-32",
+   "symbol": "Constant",
+   "query": "A field that (de)serializes to a preset constant.",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-58",
+   "symbol": "Range",
+   "query": "Validator which succeeds if the value passed to it is within the specified range.",
+   "targets": [
+    "src/marshmallow/validate.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-39",
+   "symbol": "from_dict",
+   "query": "Generate a `Schema <marshmallow.Schema>` class given a dictionary of fields.",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-29",
+   "symbol": "Enum",
+   "query": "An Enum field (de)serializing enum members by symbol (name) or by value.",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-22",
+   "symbol": "NaiveDateTime",
+   "query": "A formatted naive datetime string.",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-67",
+   "symbol": "options",
+   "query": "Return a generator over the (value, label) pairs, where value is a string associated with each choice.",
+   "targets": [
+    "src/marshmallow/validate.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-0",
+   "symbol": "register",
+   "query": "Add a class to the registry of serializer classes.",
+   "targets": [
+    "src/marshmallow/class_registry.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-63",
+   "symbol": "NoneOf",
+   "query": "Validator which fails if ``value`` is a member of ``iterable``.",
+   "targets": [
+    "src/marshmallow/validate.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-43",
+   "symbol": "dumps",
+   "query": "Same as :meth:`dump`, except return a JSON-encoded string.",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-47",
+   "symbol": "on_bind_field",
+   "query": "Hook to modify a field when it is bound to the `Schema <marshmallow.Schema>`.",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-6",
+   "symbol": "post_load",
+   "query": "Register a method to invoke after deserializing an object.",
+   "targets": [
+    "src/marshmallow/decorators.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-26",
+   "symbol": "Mapping",
+   "query": "Abstract base class for objects with key-value pairs.",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-42",
+   "symbol": "dump",
+   "query": "Serialize an object to native Python data types according to this Schema's fields.",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-15",
+   "symbol": "Nested",
+   "query": "Allows you to nest a :class:`Schema <marshmallow.Schema>` inside a field.",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-2",
+   "symbol": "validates_schema",
+   "query": "Register a schema-level validator.",
+   "targets": [
+    "src/marshmallow/decorators.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-36",
+   "symbol": "SchemaOpts",
+   "query": "Defines defaults for `marshmallow.Schema.Meta`.",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-28",
+   "symbol": "IPv6Interface",
+   "query": "An IPv6 Network Interface field.",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-9",
+   "symbol": "MarshmallowError",
+   "query": "Base class for all marshmallow-related errors.",
+   "targets": [
+    "src/marshmallow/exceptions.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-34",
+   "symbol": "make_error",
+   "query": "Helper method to make a `ValidationError` with an error message from ``self.error_messages``.",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-20",
+   "symbol": "Float",
+   "query": "A double as an IEEE-754 double precision string.",
+   "targets": [
+    "src/marshmallow/fields.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-5",
+   "symbol": "pre_load",
+   "query": "Register a method to invoke before deserializing an object.",
+   "targets": [
+    "src/marshmallow/decorators.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-37",
+   "symbol": "Schema",
+   "query": "Base schema class with which to define schemas.",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-11",
+   "symbol": "RegistryError",
+   "query": "Raised when an invalid operation is performed on the serializer class registry.",
+   "targets": [
+    "src/marshmallow/exceptions.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-38",
+   "symbol": "get_declared_fields",
+   "query": "Returns a dictionary of field_name => `Field` pairs declared on the class.",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-3",
+   "symbol": "pre_dump",
+   "query": "Register a method to invoke before serializing an object.",
+   "targets": [
+    "src/marshmallow/decorators.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-59",
+   "symbol": "Length",
+   "query": "Validator which succeeds if the value passed to it has a length between a minimum and maximum.",
+   "targets": [
+    "src/marshmallow/validate.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-41",
+   "symbol": "get_attribute",
+   "query": "Defines how to pull values from an object to serialize.",
+   "targets": [
+    "src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-52",
+   "symbol": "pluck",
+   "query": "Extracts a list of dictionary values from a list of dictionaries.",
+   "targets": [
+    "src/marshmallow/utils.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-12",
+   "symbol": "StringNotCollectionError",
+   "query": "Raised when a string is passed when a list of strings is expected.",
+   "targets": [
+    "src/marshmallow/exceptions.py"
+   ]
+  },
+  {
+   "repo": "marshmallow",
+   "id": "marshmallow-doc-50",
+   "symbol": "is_sequence_but_not_string",
+   "query": "Return True if ``obj`` is a sequence that isn't a string.",
+   "targets": [
+    "src/marshmallow/utils.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-26",
+   "symbol": "ambiguous",
+   "query": "Indicates whether the :class:`Arrow <arrow.arrow.Arrow>` object is a repeated wall time in the current timezone.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-15",
+   "symbol": "floor",
+   "query": "Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, representing the \"floor\" of the timespan of the :class:`Arrow <arrow.arrow.Arrow>` object in a given timeframe.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-50",
+   "symbol": "for_json",
+   "query": "Serializes for the ``for_json`` protocol of simplejson.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-1",
+   "symbol": "utcnow",
+   "query": "Calls the default :class:`ArrowFactory <arrow.factory.ArrowFactory>` ``utcnow`` method.",
+   "targets": [
+    "arrow/api.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-20",
+   "symbol": "datetime",
+   "query": "Returns a datetime representation of the :class:`Arrow <arrow.arrow.Arrow>` object.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-0",
+   "symbol": "get",
+   "query": "Calls the default :class:`ArrowFactory <arrow.factory.ArrowFactory>` ``get`` method.",
+   "targets": [
+    "arrow/api.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-65",
+   "symbol": "year_full",
+   "query": "Returns the year for specific locale if available",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-39",
+   "symbol": "utcoffset",
+   "query": "Returns a ``timedelta`` object representing the whole number of minutes difference from UTC time.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-53",
+   "symbol": "utcnow",
+   "query": "Returns an :class:`Arrow <arrow.arrow.Arrow>` object, representing \"now\" in UTC time.",
+   "targets": [
+    "arrow/factory.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-54",
+   "symbol": "now",
+   "query": "Returns an :class:`Arrow <arrow.arrow.Arrow>` object, representing \"now\" in the given timezone.",
+   "targets": [
+    "arrow/factory.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-75",
+   "symbol": "parse",
+   "query": "Parse a timezone string and return a datetime timezone object.",
+   "targets": [
+    "arrow/parser.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-42",
+   "symbol": "utctimetuple",
+   "query": "Returns a ``time.struct_time``, in UTC time.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-47",
+   "symbol": "isoformat",
+   "query": "Returns an ISO 8601 formatted representation of the date and time.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-19",
+   "symbol": "tzinfo",
+   "query": "Gets the ``tzinfo`` of the :class:`Arrow <arrow.arrow.Arrow>` object.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-67",
+   "symbol": "ordinal_number",
+   "query": "Returns the ordinal format of a given integer",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-10",
+   "symbol": "fromdate",
+   "query": "Constructs an :class:`Arrow <arrow.arrow.Arrow>` object from a ``date`` and optional replacement timezone.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-73",
+   "symbol": "parse_iso",
+   "query": "Parses a datetime string using a ISO 8601-like format.",
+   "targets": [
+    "arrow/parser.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-43",
+   "symbol": "toordinal",
+   "query": "Returns the proleptic Gregorian ordinal of the date.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-36",
+   "symbol": "time",
+   "query": "Returns a ``time`` object with the same hour, minute, second, microsecond.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-34",
+   "symbol": "is_between",
+   "query": "Returns a boolean denoting whether the :class:`Arrow <arrow.arrow.Arrow>` object is between the start and end limits.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-41",
+   "symbol": "timetuple",
+   "query": "Returns a ``time.struct_time``, in the current timezone.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-76",
+   "symbol": "next_weekday",
+   "query": "Get next weekday from the specified start date.",
+   "targets": [
+    "arrow/util.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-61",
+   "symbol": "day_abbreviation",
+   "query": "Returns the day abbreviation for a specified day of the week.",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-78",
+   "symbol": "validate_ordinal",
+   "query": "Raise an exception if value is an invalid Gregorian ordinal.",
+   "targets": [
+    "arrow/util.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-5",
+   "symbol": "now",
+   "query": "Constructs an :class:`Arrow <arrow.arrow.Arrow>` object, representing \"now\" in the given timezone.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-59",
+   "symbol": "describe_multi",
+   "query": "Describes a delta within multiple timeframes in plain language.",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-12",
+   "symbol": "fromordinal",
+   "query": "Constructs an :class:`Arrow <arrow.arrow.Arrow>` object corresponding to the Gregorian Ordinal.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-69",
+   "symbol": "year_full",
+   "query": "Lao always use Buddhist Era (BE) which is CE + 543",
+   "targets": [
+    "arrow/locales.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-24",
+   "symbol": "float_timestamp",
+   "query": "Returns a floating-point timestamp representation of the :class:`Arrow <arrow.arrow.Arrow>` object, in UTC time.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "arrow",
+   "id": "arrow-doc-9",
+   "symbol": "fromdatetime",
+   "query": "Constructs an :class:`Arrow <arrow.arrow.Arrow>` object from a ``datetime`` and optional replacement timezone.",
+   "targets": [
+    "arrow/arrow.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-257",
+   "symbol": "get_time",
+   "query": "float: Get the current time, in seconds.",
+   "targets": [
+    "rich/progress.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-325",
+   "symbol": "normalize",
+   "query": "Normalize a style definition so that styles with the same effect have the same string representation.",
+   "targets": [
+    "rich/style.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-171",
+   "symbol": "Layout",
+   "query": "A renderable to divide a fixed height in to rows or columns.",
+   "targets": [
+    "rich/layout.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-46",
+   "symbol": "get_windows_console_features",
+   "query": "Get windows console features.",
+   "targets": [
+    "rich/_windows.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-349",
+   "symbol": "get_theme",
+   "query": "Get a syntax theme instance.",
+   "targets": [
+    "rich/syntax.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-150",
+   "symbol": "move_to_column",
+   "query": "Move to the given column, optionally add offset to row.",
+   "targets": [
+    "rich/control.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-61",
+   "symbol": "CellTable",
+   "query": "Contains unicode data required to measure the cell widths of glyphs.",
+   "targets": [
+    "rich/cells.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-182",
+   "symbol": "Live",
+   "query": "Renders an auto-updating live display of any given renderable.",
+   "targets": [
+    "rich/live.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-127",
+   "symbol": "update_screen_lines",
+   "query": "Update lines of the screen at a given offset.",
+   "targets": [
+    "rich/console.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-78",
+   "symbol": "from_triplet",
+   "query": "Create a truecolor RGB color from a triplet of values.",
+   "targets": [
+    "rich/color.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-20",
+   "symbol": "WindowsCoordinates",
+   "query": "Coordinates in the Windows Console API are (y, x), not (x, y).",
+   "targets": [
+    "rich/_win32_console.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-316",
+   "symbol": "render",
+   "query": "Render the spinner for a given time.",
+   "targets": [
+    "rich/spinner.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-83",
+   "symbol": "ColorTriplet",
+   "query": "The red, green, and blue components of a color.",
+   "targets": [
+    "rich/color_triplet.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-372",
+   "symbol": "from_markup",
+   "query": "Create Text instance from markup.",
+   "targets": [
+    "rich/text.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-282",
+   "symbol": "process_response",
+   "query": "Process response from user, convert to prompt type.",
+   "targets": [
+    "rich/prompt.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-355",
+   "symbol": "stylize_range",
+   "query": "Adds a custom style on a part of the code, that will be applied to the syntax display when it's rendered.",
+   "targets": [
+    "rich/syntax.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-148",
+   "symbol": "home",
+   "query": "Move cursor to 'home' position.",
+   "targets": [
+    "rich/control.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-7",
+   "symbol": "get_object_types_mro_as_strings",
+   "query": "Returns the MRO of an object's class as full qualified names, or of the object itself if it's a class.",
+   "targets": [
+    "rich/_inspect.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-410",
+   "symbol": "install",
+   "query": "Install a rich traceback handler.",
+   "targets": [
+    "rich/traceback.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-394",
+   "symbol": "append_text",
+   "query": "Append another Text instance.",
+   "targets": [
+    "rich/text.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-277",
+   "symbol": "InvalidResponse",
+   "query": "Exception to indicate a response was invalid.",
+   "targets": [
+    "rich/prompt.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-266",
+   "symbol": "tasks",
+   "query": "Get a list of Task instances.",
+   "targets": [
+    "rich/progress.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-128",
+   "symbol": "print_exception",
+   "query": "Prints a rich render of the last exception and traceback.",
+   "targets": [
+    "rich/console.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-332",
+   "symbol": "get_html_style",
+   "query": "Get a CSS style rule.",
+   "targets": [
+    "rich/style.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-190",
+   "symbol": "restore_cursor",
+   "query": "Get control codes to clear the render and restore the cursor to its previous position.",
+   "targets": [
+    "rich/live_render.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-16",
+   "symbol": "ratio_distribute",
+   "query": "Distribute an integer total in to parts based on ratios.",
+   "targets": [
+    "rich/_ratio.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-347",
+   "symbol": "get_style_for_token",
+   "query": "Get a style from a Pygments class.",
+   "targets": [
+    "rich/syntax.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-276",
+   "symbol": "PromptError",
+   "query": "Exception base class for prompt related errors.",
+   "targets": [
+    "rich/prompt.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-205",
+   "symbol": "on_child_close",
+   "query": "Called when a child element is closed.",
+   "targets": [
+    "rich/markdown.py"
+   ]
+  },
+  {
+   "repo": "rich",
+   "id": "rich-doc-300",
+   "symbol": "is_control",
+   "query": "Check if the segment contains control codes.",
+   "targets": [
+    "rich/segment.py"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-80",
+   "symbol": "asap",
+   "query": "Schedules a microtask or asynchronous callback as soon as possible.",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-70",
+   "symbol": "endsWith",
+   "query": "Determines whether a string ends with the characters of a specified string",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-43",
+   "symbol": "renderKey",
+   "query": "It takes a path, a key, and a boolean, and returns a string",
+   "targets": [
+    "lib/helpers/toFormData.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-52",
+   "symbol": "toSafeFlatObject",
+   "query": "Flatten an object and its application-defined prototype chain into a null-prototype object.",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-1",
+   "symbol": "isResolvedHandle",
+   "query": "Check if the adapter is resolved (function, null, or false)",
+   "targets": [
+    "lib/adapters/adapters.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-41",
+   "symbol": "spread",
+   "query": "Syntactic sugar for invoking a function and expanding an array for arguments.",
+   "targets": [
+    "lib/helpers/spread.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-0",
+   "symbol": "renderReason",
+   "query": "Render a rejection reason string for unknown or unsupported adapters",
+   "targets": [
+    "lib/adapters/adapters.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-20",
+   "symbol": "settle",
+   "query": "Resolve or reject a Promise based on response status.",
+   "targets": [
+    "lib/core/settle.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-39",
+   "symbol": "parseIPv4Octet",
+   "query": "Canonicalize an IPv4 address written in shorthand, octal, or hex form into dotted-decimal.",
+   "targets": [
+    "lib/helpers/shouldBypassProxy.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-26",
+   "symbol": "encode",
+   "query": "It replaces URL-encoded forms of `:`, `$`, `,`, and spaces with their plain counterparts (`:`, `$`, `,`, `+`).",
+   "targets": [
+    "lib/helpers/buildURL.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-15",
+   "symbol": "resolveClock",
+   "query": "Resolve the clock used to time adapter execution.",
+   "targets": [
+    "lib/core/dispatchRequest.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-9",
+   "symbol": "throwIfRequested",
+   "query": "Throws a `CanceledError` if cancellation has been requested.",
+   "targets": [
+    "lib/cancel/CancelToken.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-76",
+   "symbol": "isSpecCompliantForm",
+   "query": "If the thing is a FormData object, return true, otherwise return false.",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-32",
+   "symbol": "estimateDataURLBufferAllocation",
+   "query": "Estimate the Buffer backing allocation used after Node's percent-decoding step.",
+   "targets": [
+    "lib/helpers/estimateDataURLDecodedBytes.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-34",
+   "symbol": "formDataToJSON",
+   "query": "It takes a FormData object and returns a JavaScript object",
+   "targets": [
+    "lib/helpers/formDataToJSON.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-47",
+   "symbol": "hasStandardBrowserWebWorkerEnv",
+   "query": "Determine if we're running in a standard browser webWorker environment",
+   "targets": [
+    "lib/platform/common/utils.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-57",
+   "symbol": "isEmptyObject",
+   "query": "Determine if a value is an empty object (safely handles Buffers)",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-10",
+   "symbol": "constructor",
+   "query": "A `CanceledError` is an object that is thrown when an operation is canceled.",
+   "targets": [
+    "lib/cancel/CanceledError.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-74",
+   "symbol": "isRegExp",
+   "query": "Determine if a value is a RegExp object",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-53",
+   "symbol": "isUndefined",
+   "query": "Determine if a value is a non-null object",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-45",
+   "symbol": "toFormData",
+   "query": "Convert a data object to FormData",
+   "targets": [
+    "lib/helpers/toFormData.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-79",
+   "symbol": "isThenable",
+   "query": "Determines if a value is thenable (has then and catch methods).",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-42",
+   "symbol": "isVisitable",
+   "query": "Determines if the given thing is a array or js object.",
+   "targets": [
+    "lib/helpers/toFormData.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-77",
+   "symbol": "toJSONObject",
+   "query": "Recursively converts an object to a JSON-compatible object, handling circular references and Buffers.",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-18",
+   "symbol": "mergeConfig",
+   "query": "Config-specific merge-function which creates a new config-object by merging two configuration objects together.",
+   "targets": [
+    "lib/core/mergeConfig.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-68",
+   "symbol": "inherits",
+   "query": "Inherit the prototype methods from one constructor into another",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-5",
+   "symbol": "isFetchAdapter",
+   "query": "Check whether a function was created by the fetch adapter factory.",
+   "targets": [
+    "lib/adapters/fetch.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-61",
+   "symbol": "getGlobal",
+   "query": "Determine if a value is a FormData",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-12",
+   "symbol": "constructor",
+   "query": "Create an Error with the specified message, config, error code, request and response.",
+   "targets": [
+    "lib/core/AxiosError.js"
+   ]
+  },
+  {
+   "repo": "axios",
+   "id": "axios-doc-62",
+   "symbol": "isURLSearchParams",
+   "query": "Determine if a value is a URLSearchParams object",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-4",
+   "symbol": "defineGetter",
+   "query": "Short-hand for `url.parse(req.url).pathname`.",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-2",
+   "symbol": "defineGetter",
+   "query": "Return the remote address from the trusted proxy.",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-13",
+   "symbol": "tryStat",
+   "query": "Lookup view by the given `name`",
+   "targets": [
+    "lib/view.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-1",
+   "symbol": "defineGetter",
+   "query": "Check if the incoming request contains the \"Content-Type\" header field, and it contains the given mime `type`.",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-7",
+   "symbol": "defineGetter",
+   "query": "Check if the request is fresh, aka Last-Modified or the ETag still match.",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-11",
+   "symbol": "createETagGenerator",
+   "query": "Compile \"etag\" value to function.",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-5",
+   "symbol": "defineGetter",
+   "query": "Parse the \"Host\" header field to a host.",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-12",
+   "symbol": "parseExtendedQueryString",
+   "query": "Parse an extended query string with qs.",
+   "targets": [
+    "lib/utils.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-0",
+   "symbol": "trustProxyDefaultSymbol",
+   "query": "Variable for trust proxy inheritance back-compat",
+   "targets": [
+    "lib/application.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-6",
+   "symbol": "defineGetter",
+   "query": "Parse the \"Host\" header field to a hostname.",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-10",
+   "symbol": "defineGetter",
+   "query": "Helper function for creating a getter on an object.",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-3",
+   "symbol": "defineGetter",
+   "query": "When \"trust proxy\" is set, trusted proxy addresses + client.",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-8",
+   "symbol": "defineGetter",
+   "query": "Check if the request is stale, aka \"Last-Modified\" and / or the \"ETag\" for the resource has changed.",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "express",
+   "id": "express-doc-9",
+   "symbol": "defineGetter",
+   "query": "Check if the request was an _XMLHttpRequest_.",
+   "targets": [
+    "lib/request.js"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-330",
+   "symbol": "exhaust",
+   "query": "Exhaust the stream by reading until the limit is reached or the client disconnects, returning the remaining data.",
+   "targets": [
+    "src/werkzeug/wsgi.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-21",
+   "symbol": "WWWAuthenticate",
+   "query": "A parsed ``WWW-Authenticate`` header.",
+   "targets": [
+    "src/werkzeug/datastructures/auth.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-324",
+   "symbol": "make_conditional",
+   "query": "Check preconditions from the request, advertise range support, and apply a requested range.",
+   "targets": [
+    "src/werkzeug/wrappers/response.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-202",
+   "symbol": "access_route",
+   "query": "The route taken from the client to the application.",
+   "targets": [
+    "src/werkzeug/sansio/request.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-255",
+   "symbol": "server_name",
+   "query": "The server name (read-only, use :attr:`host` to set)",
+   "targets": [
+    "src/werkzeug/test.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-248",
+   "symbol": "from_environ",
+   "query": "Turn an environ dict back into a builder.",
+   "targets": [
+    "src/werkzeug/test.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-10",
+   "symbol": "LanguageAccept",
+   "query": "A parsed ``Accept-Language`` header.",
+   "targets": [
+    "src/werkzeug/datastructures/accept.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-66",
+   "symbol": "to_header",
+   "query": "Convert to an ``If-Range`` header value.",
+   "targets": [
+    "src/werkzeug/datastructures/range.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-88",
+   "symbol": "lists",
+   "query": "Return a iterator of ``(key, values)`` pairs, where values is the list of all values associated with the key.",
+   "targets": [
+    "src/werkzeug/datastructures/structures.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-272",
+   "symbol": "test_app",
+   "query": "Simple test application that dumps the environment.",
+   "targets": [
+    "src/werkzeug/testapp.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-207",
+   "symbol": "root_url",
+   "query": "The request URL scheme, host, and root path.",
+   "targets": [
+    "src/werkzeug/sansio/request.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-327",
+   "symbol": "is_exhausted",
+   "query": "Whether the current stream position has reached the limit.",
+   "targets": [
+    "src/werkzeug/wsgi.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-312",
+   "symbol": "make_sequence",
+   "query": "Convert the :attr:`response` iterator to a fixed-length sequence.",
+   "targets": [
+    "src/werkzeug/wrappers/response.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-131",
+   "symbol": "parse_options_header",
+   "query": "Parse a header that consists of a value with ``key=value`` parameters separated by semicolons ``;``.",
+   "targets": [
+    "src/werkzeug/http.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-77",
+   "symbol": "as_set",
+   "query": "Convert to a plain :class:`set`.",
+   "targets": [
+    "src/werkzeug/datastructures/set.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-213",
+   "symbol": "status_code",
+   "query": "The HTTP status code as a number.",
+   "targets": [
+    "src/werkzeug/sansio/response.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-193",
+   "symbol": "provides_defaults_for",
+   "query": "Check if this rule has defaults for a given rule.",
+   "targets": [
+    "src/werkzeug/routing/rules.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-67",
+   "symbol": "range_for_length",
+   "query": "Return the ``(start, stop)`` values to use for a",
+   "targets": [
+    "src/werkzeug/datastructures/range.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-239",
+   "symbol": "log_startup",
+   "query": "Show information about the address when starting the server.",
+   "targets": [
+    "src/werkzeug/serving.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-138",
+   "symbol": "LocalStack",
+   "query": "Create a stack of context-local data.",
+   "targets": [
+    "src/werkzeug/local.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-161",
+   "symbol": "RequestAliasRedirect",
+   "query": "This rule is an alias and wants to redirect to the canonical URL.",
+   "targets": [
+    "src/werkzeug/routing/exceptions.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-155",
+   "symbol": "AnyConverter",
+   "query": "Matches one of the items provided.",
+   "targets": [
+    "src/werkzeug/routing/converters.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-128",
+   "symbol": "dump_header",
+   "query": "Produce a header value from a list of items or ``key=value`` pairs, separated by commas ``,``.",
+   "targets": [
+    "src/werkzeug/http.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-33",
+   "symbol": "ContentSecurityPolicy",
+   "query": "A parsed ``Content-Security-Policy`` header.",
+   "targets": [
+    "src/werkzeug/datastructures/csp.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-45",
+   "symbol": "mimetype_params",
+   "query": "The parameters from :attr:`content_type``.",
+   "targets": [
+    "src/werkzeug/datastructures/file_storage.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-50",
+   "symbol": "EnvironHeaders",
+   "query": "Read only version of the headers from a WSGI environment.",
+   "targets": [
+    "src/werkzeug/datastructures/headers.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-149",
+   "symbol": "LintMiddleware",
+   "query": "Warns about common errors in the WSGI and HTTP behavior of the server and wrapped application.",
+   "targets": [
+    "src/werkzeug/middleware/lint.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-203",
+   "symbol": "full_path",
+   "query": "Requested path, including the query string.",
+   "targets": [
+    "src/werkzeug/sansio/request.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-52",
+   "symbol": "getlist",
+   "query": "Return the list of items for a given key.",
+   "targets": [
+    "src/werkzeug/datastructures/headers.py"
+   ]
+  },
+  {
+   "repo": "werkzeug",
+   "id": "werkzeug-doc-92",
+   "symbol": "deepcopy",
+   "query": "Return a deep copy of this object.",
+   "targets": [
+    "src/werkzeug/datastructures/structures.py"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-11",
+   "symbol": "assertAny",
+   "query": "Helper function that wraps assert.any() to provide better error messages.",
+   "targets": [
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-3",
+   "symbol": "TimeoutError",
+   "query": "An error to be thrown when the request is aborted due to a timeout.",
+   "targets": [
+    "source/core/errors.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-9",
+   "symbol": "wrappedHandler",
+   "query": "Transfers the source-error subscription without destroying the previous body.",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-4",
+   "symbol": "ReadError",
+   "query": "An error to be thrown when reading from response stream fails.",
+   "targets": [
+    "source/core/errors.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-13",
+   "symbol": "safeObjectAssign",
+   "query": "Safely assign own properties from source to target, skipping `__proto__` to prevent prototype pollution from JSON.parse'd input.",
+   "targets": [
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-5",
+   "symbol": "RetryError",
+   "query": "An error which always triggers a new retry when thrown.",
+   "targets": [
+    "source/core/errors.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-15",
+   "symbol": "ParseError",
+   "query": "An error to be thrown when server response code is 2xx, and parsing body fails.",
+   "targets": [
+    "source/core/response.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-8",
+   "symbol": "cloneHeaders",
+   "query": "`request` event to get the request object of the request.",
+   "targets": [
+    "source/core/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-17",
+   "symbol": "timedOutRead",
+   "query": "Bounds reading an accepted response and releases its timer when the response or its owner finishes.",
+   "targets": [
+    "source/core/timed-out.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-19",
+   "symbol": "getUnixSocketPath",
+   "query": "Extract the socket path from a UNIX socket URL.",
+   "targets": [
+    "source/core/utils/is-unix-socket-url.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-2",
+   "symbol": "UploadError",
+   "query": "An error to be thrown when the request body is a stream and an error occurs while reading from that stream.",
+   "targets": [
+    "source/core/errors.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-14",
+   "symbol": "isResponseBodyless",
+   "query": "Whether the response method and status prohibit a content body.",
+   "targets": [
+    "source/core/response.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-6",
+   "symbol": "AbortError",
+   "query": "An error to be thrown when the request is aborted by AbortController.",
+   "targets": [
+    "source/core/errors.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-10",
+   "symbol": "wrapAssertionWithContext",
+   "query": "Utility type to override specific properties in a type.",
+   "targets": [
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-0",
+   "symbol": "copyRequestMethods",
+   "query": "Copy Got's methods without copying another Promise implementation's private state.",
+   "targets": [
+    "source/as-promise/index.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-1",
+   "symbol": "CacheError",
+   "query": "An error to be thrown when the server response code is not 2xx nor 3xx if `options.followRedirect` is `true`, but always except for 304.",
+   "targets": [
+    "source/core/errors.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-12",
+   "symbol": "assertPlainObject",
+   "query": "Helper function that wraps assert.plainObject() to provide better error messages.",
+   "targets": [
+    "source/core/options.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-7",
+   "symbol": "SchemaValidationError",
+   "query": "An error to be thrown when the response body does not match the [Standard Schema](https://standardschema.dev) validator passed to `.json(schema)`.",
+   "targets": [
+    "source/core/errors.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-16",
+   "symbol": "isArmableTimerDelay",
+   "query": "Whether a delay can be armed as a Node.js timer without collapsing into an instant timeout.",
+   "targets": [
+    "source/core/timed-out.ts"
+   ]
+  },
+  {
+   "repo": "got",
+   "id": "got-doc-18",
+   "symbol": "getConnectionHeaderTokens",
+   "query": "Extract the lowercased field names nominated by a Connection or Proxy-Connection header.",
+   "targets": [
+    "source/core/utils/get-connection-header-tokens.ts"
+   ]
+  }
+ ]
+}

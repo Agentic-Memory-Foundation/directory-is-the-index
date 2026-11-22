@@ -1,0 +1,417 @@
+\PassOptionsToPackage{expansion=false,protrusion=false,tracking=false,kerning=false,spacing=false}{microtype}
+\documentclass[manuscript,screen,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{placeins}
+\let\Bbbk\relax
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{seqsplit}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+
+\setlist{nosep}
+\setlist[itemize]{leftmargin=1.2em}
+\setlist[enumerate]{leftmargin=1.6em,labelsep=0.4em,itemindent=0pt}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\sloppy
+\setlength{\emergencystretch}{3.5em}
+\tolerance=2500
+\hbadness=10000
+\newcommand{\code}[1]{\texttt{\seqsplit{#1}}}
+\newcommand{\secref}[1]{Sec.~\ref{#1}}
+
+\AtBeginDocument{\microtypesetup{activate=false}}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}%
+}
+
+
+\definecolor{idxbg}{RGB}{232,244,253}
+\definecolor{tblbg}{RGB}{255,243,224}
+\definecolor{mapbg}{RGB}{232,245,233}
+\definecolor{warnbg}{RGB}{255,235,230}
+
+\title{The Directory Is the Index:\\
+Repository Naming as Retrieval Infrastructure for Coding Agents}
+
+\author{Parag Paul}
+\email{parag@rigai.co}
+\affiliation{%
+  \institution{RigAi / Agentic Memory Foundation}
+  \city{Seattle}
+  \country{USA}
+}
+
+\author{Saurabh Sarkar}
+\email{sarkar@chicory.ai}
+\affiliation{%
+  \institution{Chicory AI / Agentic Memory Foundation}
+  \city{Seattle}
+  \country{USA}
+}
+
+\renewcommand{\shortauthors}{Paul and Sarkar}
+
+\acmConference[Working Paper]{Agentic Memory Foundation}{November 2026}{Seattle, USA}
+\acmYear{2026}
+\setcopyright{none}
+\acmISBN{}
+\acmDOI{}
+
+\input{generated/stats.tex}
+
+\begin{abstract}
+A coding agent that cannot see the whole repository finds code the way a query optimizer finds rows: it picks an access path. The cheapest paths an agent has are \emph{name lookups} (glob, find, a file tree) and the most expensive is a \emph{scan} (grep, then open files until something fits). File and directory names are therefore an index, and a repository with names such as \code{utils.py}, \code{core.py}, or \code{lib/} is a table whose index key is a row number. We make this analogy precise and test it on the open-source tool repo-atlas, which renames files to content-derived slugs, rewrites imports, and writes an \code{AGENTS.md} feature map. On the tool's own synthetic fixture, renaming lifts path-only BM25 hit@5 from $\FxOrigBmFive\%$ to $\FxRenBmFive\%$, as its authors report; that fixture is favorable by construction. On $\NRepos$ pinned open-source Python and JavaScript/TypeScript repositories, with $\FixN$ localization tasks mined from real bug-fix commits, physical renaming moved $\TotPathsMoved$ paths and changed path-only BM25 hit@5 by only $\FixRenDelta$ points (95\% CI $[\FixRenLo, \FixRenHi]$). Adding the feature map without renaming anything (a \emph{virtual rename}) improved keyword hit@5 by $\FixOMapKwDelta$ points ($[\FixOMapKwLo, \FixOMapKwHi]$) on bug-fix tasks and by $\DocOMapKwDelta$ points on a favorable docstring-lookup family ($n{=}\DocN$), where physical renaming gave $\DocRenKwDelta$. Neither names nor maps come close to content search (bug-fix BM25 hit@5 $\FixContentBmFive\%$), and a simulated grep/glob agent made about one \emph{more} tool call per task when it read the map first. Renaming was cheap for version control (at most $\MaxBlamePct\%$ of blamed lines moved to the rename commit, and \texttt{git log --follow} recovers history) but not free: it made test suites regress in $\NTestRegress$ of $\NTestedRepos$ repositories (in click and got, most or all tests stopped working), emptied a published npm package, left stale references in documentation, and produced misleading names such as \code{utils.py} $\rightarrow$ \code{stream\_decode\_response\_unicode.py}. Our reading is that names are an index whose value depends on whether the query vocabulary matches the index key; for real bug reports it mostly does not ($\FixOverlapOrig\%$ of bug-fix queries share any token with the target path, before and after renaming). The catalog (a map) is cheaper to build and maintain than a physical re-clustering of the tree, and it should be evaluated with real agents and real token accounting before anyone renames a mature repository.
+\end{abstract}
+
+\keywords{coding agents, code localization, information retrieval, identifier naming, repository structure, AGENTS.md, database indexes, information foraging}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Coding agents such as SWE-agent~\cite{yang2024sweagent}, Claude Code, Codex, Cursor, and Pi work inside a repository through a small set of tools: list a directory, glob for paths, grep for text, open a file, edit, and run commands. Before an agent can fix anything it has to find the right file. Benchmarks built from real GitHub issues, such as SWE-bench~\cite{jimenez2024swebench}, show that this localization step is a large part of the problem, and systems such as Agentless~\cite{xia2024agentless} and LocAgent~\cite{chen2025locagent} make it an explicit stage.
+
+The cheapest localization step available to an agent uses names alone. A glob for \code{*refund*} costs one tool call and returns a few dozen bytes; a grep for \code{refund} returns every file that mentions the word, and the agent then has to open candidates one at a time. When the names in a repository say what the code does, the cheap step works. When the repository is full of \code{utils.py}, \code{helpers/}, \code{core.py} and \code{misc/}, it does not, and the agent falls back to scanning.
+
+This is the situation a database query optimizer faces when it chooses between an index seek and a table scan~\cite{selinger1979access}. We take the analogy seriously. In \secref{sec:index} we argue that a repository's paths form a secondary index on its content, that an \code{AGENTS.md}~\cite{agentsmd2025} feature map plays the role of the system catalog, and that renaming files is a physical reorganization with real maintenance cost. That framing predicts both when renaming helps and when it cannot.
+
+We then test the prediction on repo-atlas~\cite{repoatlas2026}, an open-source tool that proposes content-derived names for files and generic directories, applies them with \texttt{git mv}, rewrites imports, supports undo, and writes a feature map. Its authors report a large gain on a synthetic fixture: name-only hit@1 goes from 1/10 to 10/10 and the simulated agent's tool calls from 63 to 10. We reproduce that result and then ask whether it survives contact with real repositories.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A database framing of repository naming: names are a secondary index, the map is the catalog, renaming is physical re-clustering, and query/key vocabulary mismatch bounds what any index can do (\secref{sec:index}).
+\item A reproducible benchmark on $\NRepos$ pinned open-source repositories with $\FixN$ localization tasks mined from real bug-fix commits by a documented procedure, a second, deliberately favorable family of $\DocN$ docstring lookups, and the tool's own fixture (\secref{sec:setup}).
+\item An ablation that separates physical renaming from the feature map, including a \emph{virtual rename} condition that keeps the original tree and adds only the map (\secref{sec:results}).
+\item A measurement of rename cost: files touched, import rewrites, test outcomes before and after, git blame and history disruption, stale references, and naming errors (\secref{sec:cost}).
+\item A discussion of what this means for agent tooling, including the human cost of renaming and a link to the shared-blindness problem~\cite{paul2026sharedblindness} (\secref{sec:discussion}).
+\end{enumerate}
+
+The short answer is that the index framing holds, but the index key that matters most for real bug reports is not the one renaming changes. Physical renaming helped little on real tasks. A map helped more, cost nothing in version control, and cost about one extra tool call per task in our simulated agent. Content search beat both by a wide margin. Every number in this paper is produced by the scripts in the accompanying repository and is inserted into the text by generated macros.
+
+\section{The Directory Is the Index}
+\label{sec:index}
+
+\subsection{Access paths for an agent}
+
+A relational optimizer chooses among access paths: a full scan of the table, a seek on a B-tree index~\cite{comer1979btree} followed by lookups into the base rows, or an index-only plan when the index covers the query~\cite{selinger1979access}. It chooses using statistics kept in the system catalog. A coding agent has analogous options (\autoref{fig:analogy}):
+\begin{itemize}
+\item \textbf{Scan.} Grep the content, or open files in some order and read them. Cost grows with repository size and with how common the query words are.
+\item \textbf{Index seek.} Glob or list paths and open the file whose name matches. The index is the set of path strings; the key is the sequence of tokens in each path.
+\item \textbf{Catalog lookup.} Read a summary of the repository (an \code{AGENTS.md} file, a README, a module list) and jump to the named file. This is the agent's version of consulting the system catalog before planning.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=0.9cm, text width=3.2cm, inner sep=3pt},
+  lab/.style={font=\footnotesize\bfseries, align=center},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+% database column
+\node[lab] (dbh) at (0,3.3) {Relational database};
+\node[box, fill=idxbg] (q1) at (0,2.4) {Query predicate\\\texttt{WHERE customer = 'X'}};
+\node[box, fill=mapbg] (cat1) at (0,1.1) {System catalog\\(indexes, statistics)};
+\node[box, fill=idxbg] (ix1) at (-1.8,-0.3) {Index seek\\(B-tree on key)};
+\node[box, fill=warnbg] (sc1) at (1.8,-0.3) {Table scan};
+\node[box, fill=tblbg] (t1) at (0,-1.7) {Rows (heap)};
+\draw[arr] (q1) -- (cat1);
+\draw[arr] (cat1) -- (ix1);
+\draw[arr] (cat1) -- (sc1);
+\draw[arr] (ix1) -- (t1);
+\draw[arr] (sc1) -- (t1);
+% agent column
+\node[lab] (agh) at (7.4,3.3) {Coding agent in a repository};
+\node[box, fill=idxbg] (q2) at (7.4,2.4) {Task text\\``fix stripe refund rounding''};
+\node[box, fill=mapbg] (cat2) at (7.4,1.1) {Feature map\\(\code{AGENTS.md})};
+\node[box, fill=idxbg] (ix2) at (5.6,-0.3) {Glob on names\\(\code{**/*refund*})};
+\node[box, fill=warnbg] (sc2) at (9.2,-0.3) {Grep, then open\\candidates};
+\node[box, fill=tblbg] (t2) at (7.4,-1.7) {File contents};
+\draw[arr] (q2) -- (cat2);
+\draw[arr] (cat2) -- (ix2);
+\draw[arr] (cat2) -- (sc2);
+\draw[arr] (ix2) -- (t2);
+\draw[arr] (sc2) -- (t2);
+% correspondences
+\draw[dashed, gray] (cat1.east) -- node[above, font=\scriptsize, text=black]{catalog $\leftrightarrow$ map} (cat2.west);
+\draw[dashed, gray] (t1.east) -- node[below, font=\scriptsize, text=black]{rows $\leftrightarrow$ files} (t2.west);
+\node[font=\scriptsize, align=center, text width=4.0cm] at (3.7,0.45) {index key $\leftrightarrow$ path tokens\\re-cluster $\leftrightarrow$ physical rename};
+\end{tikzpicture}}
+\Description{Two parallel diagrams. Left: a database query goes to the system catalog, which chooses an index seek or a table scan, both reaching rows. Right: an agent task goes to a feature map, which chooses a glob on names or a grep followed by opening files, both reaching file contents. Dashed lines connect catalog to map and rows to files.}
+\caption{The analogy that frames the paper. A path name is an index key, a feature map is a catalog, and renaming files is a physical reorganization of the index. A seek works only when the predicate uses the indexed vocabulary.}
+\label{fig:analogy}
+\end{figure}
+
+\subsection{What the analogy predicts}
+
+The analogy is useful because it makes predictions that the plain claim ``good names help agents'' does not.
+
+\paragraph{An index helps only queries on its key.} An index on \code{customer\_id} does nothing for a predicate on \code{order\_date}. A path index built from function names helps a task phrased in the vocabulary of function names and does nothing for a task phrased in the vocabulary of user-visible symptoms. The upper bound on any path-only method is the share of tasks whose words appear in the target's path at all. We measure that share directly (\secref{sec:results}).
+
+\paragraph{Selectivity matters.} A seek on a key that matches half the table is no better than a scan. A glob for \code{*request*} in an HTTP library matches dozens of paths. Renaming helps when it introduces rare, specific tokens, and can hurt when it replaces a short generic name with a long name whose tokens are common elsewhere in the repository.
+
+\paragraph{One clustering order.} A table can be physically clustered on only one key. A repository tree is a single hierarchy: \code{billing/stripe/refund.py} groups by domain, not by layer or by owner. A rename picks one order and makes the others worse. Secondary indexes exist so that several access paths can coexist without re-clustering, and a map is the repository's secondary index.
+
+\paragraph{Maintenance cost.} Every index slows writes. A physical rename touches every import of the moved module, shifts blame, breaks links from issues and documentation, and changes the public module path for downstream users. A map is maintained separately and its staleness is the main risk.
+
+\paragraph{The catalog is read first, and it is not free.} A query optimizer reads catalog statistics on every plan, but the catalog is small relative to the data. A feature map is read into the agent's context. If it is large, or if it rarely changes the plan, it is overhead.
+
+\paragraph{Information scent.} Information foraging theory~\cite{pirolli1999foraging} describes the same trade-off from the forager's side: people follow cues (``scent'') whose words resemble their goal, and programmers debugging code navigate the same way~\cite{lawrance2013debug}. A name is a cue. A generic name has no scent; a misleading name has the wrong scent, which is worse than none because it sends the forager confidently to the wrong patch.
+
+\section{The System Under Test: repo-atlas}
+\label{sec:tool}
+
+repo-atlas v0.1.0~\cite{repoatlas2026} (commit \code{16be16f}) has four commands. \code{propose} writes a rename plan with a proposed name, a reason, and a confidence for each file or directory. \code{apply} renames with \texttt{git mv} and rewrites Python and JavaScript/TypeScript imports, as a dry run unless \code{--write} is given. \code{undo} reverses the last apply. \code{map} writes a managed ``Feature map'' section into \code{AGENTS.md} and, optionally, other agent guide files.
+
+The proposal step has four backends. The \code{none} backend uses no model: a file with one public function or class is named after it; a file with several symbols is named by scoring symbols against the docstring and TF-IDF keywords; generic directory names (\code{misc}, \code{lib}, \code{utils}, \code{helpers} and similar) are renamed when the files inside share a token; structural directories such as \code{src} and \code{tests} stay put. The \code{local} backend sends the same signals to a small model on an OpenAI-compatible server, the \code{api} backend to a hosted model, and the \code{agent} backend writes a prompt pack for an external coding agent to fill in. We evaluate only the \code{none} backend. It is deterministic and free, and it is the default. We did not run the \code{local} backend: a reproducible run would need a pinned local model and inference server for every repository, and the results would describe that model as much as the tool. The model backends could produce better names than the heuristic, and our conclusions about name \emph{quality} apply to the \code{none} backend only.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Repositories}
+
+We pinned ten actively maintained repositories (\autoref{tab:repos}): seven Python projects and three JavaScript/TypeScript projects, chosen for a range of sizes (44 to 516 text files after excluding binary and vendored files) and for a test suite we could run offline. We first considered two more JavaScript projects (koa and commander.js) and dropped them because their source trees have only nine files each, too small for retrieval to be interesting. All repositories were cloned with full history and checked out at the commit shown.
+
+\begin{table}[t]
+\centering
+\caption{Repositories, pinned commits, task counts, and how many paths the \texttt{none} backend moved. ``Paths moved'' counts file paths changed by the rename commit (a renamed directory moves every file inside it). ``Tasks w/ moved target'' counts bug-fix tasks whose target file path changed.}
+\label{tab:repos}
+\small
+\resizebox{\linewidth}{!}{\input{generated/table_repos.tex}}
+\end{table}
+
+\subsection{Three task families}
+
+\paragraph{F1: Author fixture ($n{=}\FxN$).} The \code{messy\_shop} fixture and ten natural-language questions shipped with repo-atlas. Its files are named \code{misc/a.py}, \code{stuff/handler2.py} and so on, and each contains one well-named function. We include it to replicate the published result and to show what a maximally favorable case looks like.
+
+\paragraph{F2: Docstring lookups ($n{=}\DocN$).} For each repository we sampled up to 30 public functions or classes (fixed seed) and used the first sentence of the docstring or JSDoc comment (at least four tokens) as the query and the defining file as the target. This family is favorable to renaming and to the map, because the \code{none} backend reads the same docstrings and symbol names that generate the queries. Express has 14 and got 20 eligible symbols.
+
+\paragraph{F3: Bug-fix commits ($n{=}\FixN$).} This is the main family. For each repository we walked the history (without rename detection) and kept commits whose subject contains a fix keyword (\code{fix}, \code{bug}, \code{correct}, \code{handle}, \code{prevent} and similar) and does not match a noise filter (reverts, merges, version bumps, releases, typos, lint and type-checker fixes, CI, changelog, docstring and test-only commits). We kept a commit only if it modified one to three source files, excluding tests, documentation, examples, benchmarks, scripts, type stubs, configuration and fixtures, and only if every modified source file still exists at the pinned head. The query is the commit subject with the conventional-commit prefix, issue references and the fix verb removed; queries with fewer than three tokens, duplicates, and queries that contain the target's file name with its extension were dropped. We took up to the 40 most recent commits per repository (requests yields 10, httpx 38). The modified files are the targets, and a task counts as solved if any target is retrieved. Commit subjects are written after the fix by someone who knows the code, so they are a proxy for issue text; they are usually shorter than issues and sometimes name an internal function.
+
+\subsection{Conditions}
+
+Each task is evaluated under four conditions (\autoref{fig:conditions}), plus two references:
+\begin{itemize}
+\item \textbf{Original}: the pinned tree.
+\item \textbf{Renamed}: \texttt{repo-atlas propose --backend none}, then \texttt{apply --write}, committed as one commit on a work branch. Targets are mapped to their new paths using git's rename detection on that commit.
+\item \textbf{Original + map} (virtual rename): the original tree, with each file's feature-map description from \texttt{repo-atlas map} on the original tree appended to its path text.
+\item \textbf{Renamed + map}: the renamed tree with the map generated after renaming.
+\item \textbf{Map rows only}: the map descriptions without path tokens, as a check on how much the map carries by itself.
+\item \textbf{Content BM25}: BM25 over full file contents, as a reference for what a scan can do.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\resizebox{0.9\linewidth}{!}{\begin{tikzpicture}[font=\small,
+  t/.style={draw, rounded corners=2pt, fill=tblbg, align=left, font=\footnotesize\ttfamily, inner sep=4pt, text width=5.0cm},
+  m/.style={draw, rounded corners=2pt, fill=mapbg, align=left, font=\footnotesize, inner sep=4pt, text width=5.0cm},
+  h/.style={font=\small\bfseries, align=left, anchor=south west},
+  arr/.style={-{Stealth[length=2.5mm]}, thick}]
+\node[t] (o) at (0,0) {src/click/core.py\\src/click/utils.py\\src/click/\_compat.py};
+\node[h] at (o.north west) {Original};
+\node[t] (om) at (7.5,0) {src/click/core.py\\src/click/utils.py\\src/click/\_compat.py};
+\node[h] at (om.north west) {Original + map (virtual rename)};
+\node[m, below=0.15cm of om] (mm) {\texttt{AGENTS.md} row for \texttt{utils.py}: format filename, open file, echo, \dots};
+\node[t] (r) at (0,-3.7) {src/click/augment\_usage\_errors.py\\src/click/format\_filename.py\\src/click/\_compat.py};
+\node[h] at (r.north west) {Renamed (physical rename)};
+\node[t] (rm) at (7.5,-3.7) {src/click/augment\_usage\_errors.py\\src/click/format\_filename.py\\src/click/\_compat.py};
+\node[h] at (rm.north west) {Renamed + map};
+\node[m, below=0.15cm of rm] (mr) {\texttt{AGENTS.md} rows for the new paths};
+\draw[arr] (o.east) -- node[above, font=\footnotesize]{add map} (om.west);
+\draw[arr] (o.south) -- node[right, font=\footnotesize]{\texttt{git mv} + import rewrites} ++(0,-2.05);
+\draw[arr] (r.east) -- node[above, font=\footnotesize]{add map} (rm.west);
+\node[font=\footnotesize, align=left, text width=5.0cm, anchor=north west] at ([yshift=-0.2cm]r.south west) {Physical: paths, imports and public module names change; blame and plain \texttt{git log} history shift.};
+\node[font=\footnotesize, align=left, text width=5.0cm, anchor=north west] at ([yshift=-0.1cm]mm.south west) {Virtual: nothing moves; the map can be regenerated or deleted.};
+\end{tikzpicture}}
+\Description{A two by two grid. Top left: original click tree with core.py, utils.py and _compat.py. Top right: the same tree plus an AGENTS.md row describing utils.py. Bottom left: renamed tree in which core.py became augment_usage_errors.py and utils.py became format_filename.py. Bottom right: renamed tree plus AGENTS.md rows for the new paths. Notes explain that the virtual rename moves nothing while the physical rename changes paths, imports and history views.}
+\caption{The four conditions, illustrated with the actual proposals for \texttt{pallets/click}. A virtual rename attaches descriptive text to the existing paths; a physical rename changes the paths.}
+\label{fig:conditions}
+\end{figure}
+
+\subsection{Metrics}
+
+\paragraph{Path-only retrieval.} Each file's index text is its path split on separators, \code{snake\_case} and \code{camelCase}, lower-cased, with a short stop list and a light suffix stemmer; in the map conditions the file's map text is appended. We rank files with two scorers: a keyword scorer that sums the inverse document frequency of query tokens present in the path, and Okapi BM25~\cite{robertson2009bm25} ($k_1{=}1.2$, $b{=}0.75$). Ties break toward the shorter path, then lexicographically. We report hit@1, hit@5 and mean reciprocal rank (MRR). The keyword scorer is the closer model of an agent typing a glob; BM25 is the stronger ranking model.
+
+\paragraph{Simulated agent.} We do not run a language model. A deterministic agent with a budget of 12 tool calls follows a fixed policy that resembles what coding agents do. In the map conditions it first reads \code{AGENTS.md} (one call, the whole file counted as bytes returned) and opens the top two files ranked by path-plus-map BM25. It then globs up to three query keywords as path substrings, rarest first, and opens the best-ranked hit when there are one to eight. Finally it greps up to two keywords in file contents and opens the top three, then the top two, candidates by content BM25. Each glob, grep, map read and file open is one call; we count bytes returned (paths for globs and greps, whole files for opens, the map for a map read). We report the share of tasks found within budget, mean calls, and mean kilobytes returned. Token cost is roughly bytes divided by four, but we report bytes because that conversion depends on the tokenizer.
+
+\paragraph{Rename cost.} For each repository we count paths moved, files edited by import rewriting, lines changed, the share of \texttt{git blame} lines attributed to the rename commit, the commit history visible at a renamed path with and without \texttt{git log --follow}~\cite{gitlog}, public modules whose import path changed, files with many public symbols that were named after one of them, and textual references to old file names that remain in the renamed tree (a heuristic basename search). We run each repository's test suite before and after the rename in the same environment.
+
+\paragraph{Statistics.} Deltas against the original condition use a paired bootstrap over tasks (2000 resamples, fixed seed) and are reported with 95\% percentile intervals.
+
+\section{Results}
+\label{sec:results}
+
+\autoref{tab:main} gives the full results and \autoref{tab:delta} the paired deltas. \autoref{fig:hit5} summarizes hit@5.
+
+\begin{table*}[t]
+\centering
+\caption{Localization results. Hit rates are percentages. ``Found'', ``calls'' and ``KB'' are for the simulated agent with a 12-call budget. Content BM25 is a reference scan over file contents, not a naming condition.}
+\label{tab:main}
+\small
+\resizebox{\linewidth}{!}{\input{generated/table_main.tex}}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Paired differences against the original tree, with 95\% bootstrap intervals over tasks.}
+\label{tab:delta}
+\small
+\resizebox{\linewidth}{!}{\input{generated/table_delta.tex}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_hit5.pdf}
+\Description{Grouped bar chart of BM25 hit@5 by task family and condition. On the fixture, original is 10 percent and every other condition is 100 percent. On docstring lookups and bug-fix commits, the naming and map conditions are between about 18 and 40 percent, while content BM25 is far higher.}
+\caption{Path-only BM25 hit@5 by condition. The fixture gain does not carry over to real repositories; content search dominates on both real task families. Error bars show the 95\% paired-bootstrap interval of the difference from the original names, drawn around each bar.}
+\label{fig:hit5}
+\end{figure}
+
+\subsection{The fixture result replicates}
+
+On the author fixture, renaming takes BM25 hit@5 from $\FxOrigBmFive\%$ to $\FxRenBmFive\%$ and hit@1 from $\FxOrigBmOne\%$ to $\FxRenBmOne\%$, matching the 1/10 to 10/10 the tool's benchmark reports. The map alone, with the original names, also reaches $\FxOMapBmFive\%$ hit@5 (hit@1 $\FxOMapBmOne\%$), and the simulated agent resolves every task in the map step. Our agent needs $\FxOrigCalls$ calls per task on the original fixture and $\FxRenCalls$ after renaming; the tool's own agent needs 6.3 and 1.0. The direction agrees; the magnitudes differ because the policies differ.
+
+The fixture is favorable in three ways: each file holds one function whose name is the answer, the questions use that function's vocabulary, and the original names (\code{a.py}, \code{handler2.py}) carry no information at all. The tool's authors built it to demonstrate the mechanism, and it does that. It says little about real repositories.
+
+\subsection{Real repositories: renaming barely moves path retrieval}
+
+On the $\FixN$ bug-fix tasks, physical renaming changed BM25 hit@5 from $\FixOrigBmFive\%$ to $\FixRenBmFive\%$ ($\FixRenDelta$ points, $[\FixRenLo, \FixRenHi]$) and keyword hit@5 by $\FixRenKwDelta$ points ($[\FixRenKwLo, \FixRenKwHi]$). Neither interval excludes zero. On the favorable docstring family the change was $\DocRenDelta$ points for BM25 ($[\DocRenLo, \DocRenHi]$) and $\DocRenKwDelta$ for the keyword scorer ($[\DocRenKwLo, \DocRenKwHi]$).
+
+Two facts explain most of this. First, renaming touches few files. The \code{none} backend moved $\TotPathsMoved$ paths across ten repositories, and only $\FixSubN$ of the $\FixN$ bug-fix tasks have a target that moved. On that subset, BM25 hit@5 rose from $\FixSubOrig\%$ to $\FixSubRen\%$; excluding express, where the \code{lib/} directory was renamed and every task is in the subset, it rose from $\FixSubNoExpOrig\%$ to $\FixSubNoExpRen\%$ ($n{=}\FixSubNoExpN$). On the docstring subset with a moved target ($n{=}\DocSubN$) it rose from $\DocSubOrig\%$ to $\DocSubRen\%$, and from $\DocSubNoExpOrig\%$ to $\DocSubNoExpRen\%$ without express ($n{=}\DocSubNoExpN$). Renaming does help the tasks whose targets it renames, especially when the query uses the code's own vocabulary; there are just not many of them.
+
+Second, the query vocabulary does not match the index key. Only $\FixOverlapOrig\%$ of bug-fix queries share any token with the path of a target file, and after renaming the figure is still $\FixOverlapRen\%$. For docstring queries it rises from $\DocOverlapOrig\%$ to $\DocOverlapRen\%$. A bug report is written in the vocabulary of behavior, and a file name is written in the vocabulary of structure. In axios, the commit ``synchronous interceptors swallow errors and proceed with request'' fixed \texttt{lib/core/Axios.js}; in got, ``redirected upload completion and response timeouts'' fixed \texttt{source/core/index.ts}. No renaming scheme based on the file's own symbols can close that gap, in the same way that no index on \code{customer\_id} serves a predicate on \code{order\_date}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_repo_delta.pdf}
+\Description{Two per-repository bar charts of the change in BM25 hit@5 for renamed, original plus map, and renamed plus map. Left, docstring lookups: most repositories gain with the map, got gains strongly and express loses. Right, bug-fix commits: changes are small and mixed in sign.}
+\caption{Per-repository change in BM25 hit@5 against the original tree, for docstring lookups (left) and bug-fix commits (right). On bug-fix tasks the effects are small and mixed in sign; on docstring lookups the map (original + map) helps seven of ten repositories, got by 70.0 points, and hurts express ($-35.7$), rich ($-13.3$) and werkzeug ($-3.3$).}
+\label{fig:repodelta}
+\end{figure}
+
+\subsection{A map helps more than a rename}
+
+Adding the feature map to the original tree, with no file moved, improved keyword hit@5 by $\FixOMapKwDelta$ points on bug-fix tasks ($[\FixOMapKwLo, \FixOMapKwHi]$) and by $\DocOMapKwDelta$ points on docstring lookups ($[\DocOMapKwLo, \DocOMapKwHi]$). Under BM25 the docstring gain was $\DocOMapDelta$ points ($[\DocOMapLo, \DocOMapHi]$), but the bug-fix gain was $\FixOMapDelta$ points with an interval that includes zero ($[\FixOMapLo, \FixOMapHi]$), and bug-fix BM25 hit@1 fell from $\FixOrigBmOne\%$ to $\FixOMapBmOne\%$: map text adds matches but also adds noise that BM25 length normalization does not fully absorb. Renaming on top of the map added nothing that we can distinguish from zero (docstring BM25 hit@5 $\DocOMapBmFive\%$ for original plus map, $\DocRMapBmFive\%$ for renamed plus map; bug-fix $\FixOMapBmFive\%$ and $\FixRMapBmFive\%$). The map rows by themselves, with no path tokens, reached $\FixMapOnlyBmFive\%$ on bug-fix tasks and $\DocMapOnlyBmFive\%$ on docstring tasks, so the path still carries information the map does not.
+
+The maps themselves are not polished. They range from $\MapKBMin$ to $\MapKBMax$ kilobytes and $\MapRowsMin$ to $\MapRowsMax$ feature rows per repository, and the descriptions are extracted text: the click map describes \code{docs/conf.py} with a line of dashes taken from a comment. A better description generator would likely do better; the point is that even a crude catalog helps more than physical re-clustering.
+
+\subsection{Content search dominates, and the agent pays for the map}
+
+A plain BM25 scan of file contents reached $\FixContentBmFive\%$ hit@5 on bug-fix tasks and $\DocContentBmFive\%$ on docstring lookups, against at most $\FixOMapBmFive\%$ and $\DocOMapBmFive\%$ for any path-based condition. In index terms, the repositories are small enough that a scan is affordable and the index is not selective enough to beat it.
+
+The simulated agent found the target within budget in $\FixOrigFound\%$ of bug-fix tasks on the original tree and $\FixRenFound\%$ on the renamed tree, using $\FixOrigCalls$ and $\FixRenCalls$ calls on average (\autoref{fig:agent}). With the map it found $\FixOMapFound\%$ and used $\FixOMapCalls$ calls ($\FixOMapCallDelta$ per task), and the bytes returned rose from $\FixOrigKB$ to $\FixOMapKB$ KB because every task pays for reading the map. The map step itself resolved $\FixOMapViaMap\%$ of bug-fix tasks and $\DocOMapViaMap\%$ of docstring tasks; for the rest, the read and the two speculative opens were overhead. On the fixture the map resolves every task, which is why the published benchmark shows a large saving. Whether a real agent would pay this overhead depends on its policy: an agent that reads the map once per session and reuses it across tasks amortizes the cost, and an agent that reads only the map's directory guide pays less. Our policy reads the map on every task, which is the worst case for the map.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_agent.pdf}
+\Description{Bar charts of simulated agent mean tool calls and kilobytes returned per task, by family and condition. Map conditions add about one call per task on the real repositories and save calls on the fixture.}
+\caption{Simulated agent cost per task. The map saves calls on the fixture and adds about one call on real repositories.}
+\label{fig:agent}
+\end{figure}
+
+\section{What Renaming Costs}
+\label{sec:cost}
+
+\autoref{tab:cost} lists the cost of applying the \code{none} backend's plan to each repository.
+
+\begin{table}[t]
+\centering
+\caption{Rename cost. ``Files'' and ``Dirs'' are rename-plan entries applied; ``Files edited'' and ``Lines'' are import rewrites; ``Blame'' is the share of blamed lines in the renamed tree attributed to the rename commit; ``Public modules'' counts importable modules whose path changed. Test columns are passed/failed (and collection errors) in the same environment before and after the rename. For got after renaming, node's test runner reports each test file that fails to load as one failed test.}
+\label{tab:cost}
+\small
+\resizebox{\linewidth}{!}{\input{generated/table_cost.tex}}
+\end{table}
+
+\paragraph{Version control.} Renaming is cheap for git. At most $\MaxBlamePct\%$ of blamed lines in any real repository moved to the rename commit, because \texttt{git mv} plus small import edits leaves line content intact. History is the bigger surprise for people: plain \texttt{git log} on a renamed path shows only the rename commit, while \texttt{git log --follow} recovered the full history in every repository (exactly the original path's commits plus the rename commit). Tools and people that do not pass \code{--follow} see a file with no past.
+
+\paragraph{Tests.} We ran each suite before and after renaming in the same environment; pre-existing failures (click, requests, axios and got each have a few in our offline environment) appear in both columns. Six of the ten repositories had identical results before and after, including werkzeug, whose plan renamed 17 files and one directory and rewrote 229 lines. Four regressed ($\NTestRegress$ of $\NTestedRepos$):
+\begin{itemize}
+\item \textbf{click} went from $\TestClickOrigPassed$ passed and $\TestClickOrigFailed$ failed to $\TestClickRenPassed$ passed, $\TestClickRenFailed$ failed and $\TestClickRenErrors$ collection error. \texttt{utils.py} was renamed after its function \texttt{format\_filename}, which \texttt{click/\_\_init\_\_.py} re-exports. The import rewriter turned \texttt{from . import utils} into \texttt{from . import format\_filename as utils}, which now binds the function rather than the module, so the test runner helper and every test that uses it fail.
+\item \textbf{got} went from $\TestGotOrigPassed$ passed and $\TestGotOrigFailed$ failed to no test file loading at all ($\TestGotRenFailed$ test files failed). Two test helpers were renamed (\texttt{test/helpers.ts} and \texttt{test/helpers/test.ts}) but none of the TypeScript imports that reference them through \texttt{.js} specifiers was rewritten, so every test file fails with \texttt{ERR\_MODULE\_NOT\_FOUND}.
+\item \textbf{httpx} lost one test: private modules such as \texttt{\_client.py} became public-looking names (\texttt{bound\_sync\_stream.py}), which appear in the package namespace and break the test that checks \texttt{httpx.\_\_all\_\_} against it.
+\item \textbf{express} lost one test: the example view \texttt{index.md} was renamed to \texttt{title.md}, but the example renders it by the string name \texttt{index}.
+\end{itemize}
+Passing tests are also weak evidence of safety. Werkzeug's public \texttt{wrappers/} package became \texttt{mixins/} and its \texttt{\_internal.py} became \texttt{t.py}, and every test still passed because the tests' own imports were rewritten; a downstream \texttt{from werkzeug.wrappers import Request} would fail. Httpx's documentation home page \texttt{docs/index.md} became \texttt{command\_dependency\_line.md}, which no test checks.
+
+\paragraph{Packaging and references.} Express's \code{package.json} publishes the \code{lib/} directory through its \code{files} field. The backend renamed \code{lib/} to \code{christopher/} (the backend's reason: the token \code{christopher} appears in all six files, in their copyright headers) and did not update the manifest, so \texttt{npm pack} goes from 10 files to 4 and the published package would contain no library code. Across all repositories the heuristic stale-reference search found $\TotStale$ remaining mentions of old file names outside the rewritten imports. Some are true breaks that tests do not catch: the express \code{examples/search} page still loads \code{client.js} after it was renamed, and httpx's \code{mkdocs.yml} navigation still points to \code{advanced/clients.md}, which became \code{why.md}. Others are harmless prose mentions.
+
+\paragraph{Name quality.} The \code{none} backend names a file after one symbol, and $\TotMultiSym$ moved files define many public symbols. The results are often misleading: requests' \code{utils.py}, with 42 public functions, became \code{stream\_decode\_response\_unicode.py}; click's \code{core.py}, which defines \code{Command}, \code{Group}, \code{Context} and \code{Option}, became \code{augment\_usage\_errors.py}; werkzeug's \code{test.py} became \code{stream\_encode\_multipart.py} and its \code{wrappers/} package became \code{mixins/}; express's \code{lib/} became \code{christopher/}. In foraging terms these names have strong scent pointing to the wrong place. A model-based backend would very likely avoid the worst of these, and the tool already drops proposals below a confidence threshold, but the heuristic backend we tested accepted all of them. Across repositories, $\TotPublicRenames$ public modules changed their import path, which is a breaking change for downstream users of a library.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Why the directory works as an index, and when it does not}
+
+The directory works as an index for the same reason a B-tree does: it lets a cheap lookup on a key replace an expensive scan. It works when three conditions hold, and the experiments show each one failing in practice.
+\begin{enumerate}
+\item \textbf{The query is phrased in the key's vocabulary.} The fixture and docstring tasks are; bug reports mostly are not ($\FixOverlapOrig\%$ token overlap).
+\item \textbf{The key is selective.} Small single-purpose files with specific names are; a 3000-line \code{core.py} renamed after one of its hundred functions is selective for the wrong thing.
+\item \textbf{The scan is expensive.} In repositories of a few hundred files, a content grep plus BM25 is already a strong access path ($\FixContentBmFive\%$ hit@5). Names matter more where the scan is costly: very large monorepos, generated code, and agents with tight context budgets.
+\end{enumerate}
+Where all three hold, as in the fixture, naming is the cheapest localization improvement available. Where they do not, the effort is better spent elsewhere.
+
+\subsection{Virtual versus physical rename}
+
+A database administrator who wants a new access path adds a secondary index before re-clustering a table. The same logic applies here. A virtual rename (a map that attaches descriptive text to existing paths) delivered most of the measurable benefit, required no file moves, changed no blame, broke no tests, and can be regenerated or deleted at any time. A physical rename delivered a small additional benefit only for the files it moved, and carried every cost in \secref{sec:cost}. For a mature repository with external users, the map is the right default. For a new repository, or an internal one whose names are as uninformative as the fixture's, physical renaming is reasonable, preferably file by file with human review.
+
+The map has costs of its own. It must be kept in sync with the code, it occupies context on every read, and our agent shows that reading it on every task is a net cost when the answer is not in it. A catalog that the agent consults selectively (for example, only the directory guide, or only when the first glob misses) would likely preserve the benefit at lower cost; we did not test such a policy.
+
+\subsection{The human cost}
+
+Names are shared memory for the humans who maintain a codebase as well as for agents. A rename invalidates muscle memory, open pull requests, bookmarks, links in issues and chat, and the mental map of every contributor. In libraries it also changes public import paths, which is a breaking change. None of this appears in a localization metric. The case for renaming is strongest when names are bad for humans too; a name that is bad only for an agent is better fixed in the agent's catalog.
+
+\subsection{Link to shared blindness}
+
+In earlier work we described \emph{shared blindness}: when every agent in an organization runs the same harness, their failures become correlated~\cite{paul2026sharedblindness}. A repository-wide map and a repository-wide naming scheme are part of that harness. If every agent reads the same \code{AGENTS.md} first, and its description of a file is wrong or stale, every agent is steered to the same wrong file. A physical rename with a misleading name has the same effect on agents and humans alike. Our measurements show the map step resolving only a minority of real tasks; the remaining tasks depend on each agent's own search, which is where diversity among agents still lives. Teams that adopt maps should treat them as a shared component with a large blast radius: generate them deterministically, review changes, and check that agents still fall back to content search when the map is silent.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Repository-level localization.} SWE-bench~\cite{jimenez2024swebench} established real GitHub issues as the standard test for coding agents, and SWE-agent~\cite{yang2024sweagent} showed that the agent-computer interface (how search and file viewing are exposed) strongly affects success. Agentless~\cite{xia2024agentless} localizes hierarchically, first over a repository's file structure and then within files, which makes path names an explicit input. LocAgent~\cite{chen2025locagent} builds a graph over files, classes and functions so that agents can traverse dependencies instead of guessing. Our work is complementary: we hold the agent fixed and vary the names it searches.
+
+\paragraph{IR-based bug localization and code search.} Information-retrieval bug localization ranks source files by similarity to a bug report. BugLocator~\cite{zhou2012buglocator} uses a revised vector space model with similar past bugs, and BLUiR~\cite{saha2013bluir} shows that structured fields (class, method and identifier names) improve retrieval. CodeSearchNet~\cite{husain2019codesearchnet} frames code search as natural-language retrieval and uses docstrings as queries, the same construction as our docstring family, which is why we treat that family as favorable. Our BM25 baseline follows the standard probabilistic relevance framework~\cite{robertson2009bm25}.
+
+\paragraph{Naming.} Identifier quality affects comprehension~\cite{lawrie2006name}, and concise, consistent naming has been formalized as a design goal~\cite{deissenboeck2006concise}. Renaming is common and semantically varied in practice~\cite{arnaoudova2014repent}. These studies concern identifiers inside code; we study file and directory names as a retrieval surface for automated agents.
+
+\paragraph{Information foraging.} Information foraging theory~\cite{pirolli1999foraging} models navigation as following scent, and Lawrance et al.\ showed that programmers debugging code forage this way~\cite{lawrance2013debug}. A file name is one of the strongest cues in that environment, for humans and agents.
+
+\paragraph{Databases.} Access path selection~\cite{selinger1979access} and the B-tree~\cite{comer1979btree} are the source of our framing. The design lessons carry over directly: secondary indexes before re-clustering, selectivity before coverage, and maintenance cost as part of the design.
+
+\section{Limitations and Future Work}
+\label{sec:limits}
+
+\paragraph{No real agents.} Our agent is a deterministic policy, not a language model. Real agents rewrite queries, read directory listings, follow imports, and stop when they are confident. The next step is to run Claude Code, Codex and Pi on the same tasks and conditions with exact token accounting from each harness, which our harness is designed to accept: the tasks, variants and maps are released.
+
+\paragraph{Task construction.} Commit subjects are a proxy for issue text, and some are terse after the fix verb is removed (rich's ``for panel title''), and including only targets that still exist at the pinned head excludes files that were later renamed or deleted, which biases toward stable files. Docstring tasks are circular by design. The fixture is the tool authors' own and is favorable. We did not use SWE-bench instances: that benchmark covers Python only, its instances sit at many different commits per repository, and we wanted one pinned commit per repository so that each rename and test run is done once. Extending the evaluation to SWE-bench issue text is straightforward and would replace commit subjects with real issue descriptions.
+
+\paragraph{One backend.} We evaluated only the heuristic \code{none} backend. Model-based backends may produce better names and should be evaluated with pinned models.
+
+\paragraph{Scorers.} Our path tokenizer, stop list and stemmer are simple. Embedding-based retrieval over paths and map text could change the picture, though it would not change the vocabulary-overlap bound for exact-match globs.
+
+\paragraph{Cost measures.} The stale-reference count is a basename heuristic with false positives. Test suites cover the repositories unevenly, and we ran them in one environment, so environmental failures that occur in both variants are present in the counts (click has 24 failures before renaming in our environment). We measured \texttt{npm pack} only for express.
+
+\paragraph{Scale.} Ten repositories of 44 to 516 files is small. The index argument predicts that names matter more as repositories grow and scans get expensive; testing that requires large monorepos.
+
+\section{Conclusion}
+
+File and directory names are an index that coding agents use before anything else, and a repository full of generic names is a table indexed on row numbers. That much of the repo-atlas thesis holds. But an index helps only queries phrased in its key, and real bug reports are phrased in behavior, not in function names. On ten real repositories, physical renaming barely changed path-based localization, a virtual rename through a feature map helped more at no version-control cost, content search beat both, and renaming broke tests, packaging and documentation in ways a localization score does not show. Build the catalog first; re-cluster only when the names are bad for people too; and measure the result with real agents and real tokens before renaming a mature codebase.
+
+\section*{Reproducibility}
+All code, task lists, maps, plans and results are at \url{https://github.com/Agentic-Memory-Foundation/directory-is-the-index}. \texttt{make experiments} clones the pinned repositories, mines tasks, builds variants, runs the evaluation, cost and test scripts, and regenerates every number, table and figure. No paid API was used.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

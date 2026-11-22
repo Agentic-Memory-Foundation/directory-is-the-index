@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "backend": "none",
+  "root": "/workspace/dirindex-work/click/renamed",
+  "items": [
+    {
+      "path": "docs/index.md",
+      "kind": "file",
+      "language": "markdown",
+      "current_name": "index.md",
+      "proposed_name": "welcome_click.md",
+      "proposed_path": "docs/welcome_click.md",
+      "reason": "Keywords from the file text: welcome, click.",
+      "confidence": 0.58,
+      "signals": {
+        "language": "markdown",
+        "docstring": "Welcome to Click",
+        "symbols": [],
+        "imports": [],
+        "comments": [],
+        "excerpt": "{.hide-header}\n# Welcome to Click\n\n```{image} _static/click-name.svg\n:align: center\n:height: 200px\n```\n\nClick is a Python package for creating beautiful command line interfaces\nin a composable way with as little code as necessary. It's the \"Command\nLine Interface Creation Kit\". It's highly configurable but comes with\nsensible defaults out of the box.\n\nIt aims to make the process of writing command line tools quick and fun\nwhile also preventing any frustration caused by the inability to implement\nan intended CLI API.\n\nClick in three points:\n\n- arbitrary nesting of commands\n- automatic help page generation\n- supports lazy loading of subcommands at runtime\n\nWhat does it look like? Here is an example of a simple Click program:\n\n```{eval-rst}\n.. click:example::\n\n    import click\n\n    @click.com"
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "docs/utils.md",
+      "kind": "file",
+      "language": "markdown",
+      "current_name": "utils.md",
+      "proposed_name": "utilities.md",
+      "proposed_path": "docs/utilities.md",
+      "reason": "Keywords from the file text: utilities.",
+      "confidence": 0.52,
+      "signals": {
+        "language": "markdown",
+        "docstring": "Utilities",
+        "symbols": [],
+        "imports": [],
+        "comments": [],
+        "excerpt": "# Utilities\n\n```{currentmodule} click\n```\n\nBesides the functionality that Click provides to interface with argument parsing and handling, it also provides a bunch\nof addon functionality that is useful for writing command line utilities.\n\n## Printing to Stdout\n\nThe most obvious helper is the {func}`echo` function, which in many ways works like the Python `print` statement or\nfunction. The main difference is that it works the same in many different terminal environments.\n\nExample:\n\n```python\nimport click\n\nclick.echo('Hello World!')\n```\n\nIt can output both text and binary data. It will emit a trailing newline by default, which needs to be suppressed by\npassing `nl=False`:\n\n```python\nclick.echo(b'\\xe2\\x98\\x83', nl=False)\n```\n\nLast but not least {func}`echo` uses click's intelligent internal ou"
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "src/click/_utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "_utils.py",
+      "proposed_name": "sentinel.py",
+      "proposed_path": "src/click/sentinel.py",
+      "reason": "Single public symbol Sentinel.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "python",
+        "docstring": "",
+        "symbols": [
+          {
+            "name": "Sentinel",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "UNSET",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "FLAG_NEEDS_VALUE",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "T_UNSET",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "T_FLAG_NEEDS_VALUE",
+            "kind": "const",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "__future__",
+          "enum",
+          "typing"
+        ],
+        "comments": [],
+        "excerpt": "from __future__ import annotations\n\nimport enum\nimport typing as t\n\n\nclass Sentinel(enum.Enum):\n    \"\"\"Enum used to define sentinel values.\n\n    .. seealso::\n\n        `PEP 661 - Sentinel Values <https://peps.python.org/pep-0661/>`_.\n    \"\"\"\n\n    UNSET = object()\n    FLAG_NEEDS_VALUE = object()\n\n    def __repr__(self) -> str:\n        return f\"{self.__class__.__name__}.{self.name}\"\n\n    def __reduce_ex__(self, protocol: object) -> tuple[t.Any, ...]:\n        return getattr, (self.__class__, self.name)\n\n\nUNSET: t.Literal[Sentinel.UNSET] = Sentinel.UNSET\n\"\"\"Sentinel used to indicate that a value is not set.\"\"\"\n\nFLAG_NEEDS_VALUE: t.Literal[Sentinel.FLAG_NEEDS_VALUE] = Sentinel.FLAG_NEEDS_VALUE\n\"\"\"Sentinel used to indicate an option was passed as a flag without a\nvalue but is not a flag option.\n\n"
+      },
+      "extra_tokens": [
+        "pep",
+        "needs",
+        "unset",
+        "flag"
+      ]
+    },
+    {
+      "path": "src/click/core.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "core.py",
+      "proposed_name": "augment_usage_errors.py",
+      "proposed_path": "src/click/augment_usage_errors.py",
+      "reason": "Most distinctive public symbol augment_usage_errors among 11.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "Reserved storage name of the automatic help option. No user parameter is",
+        "symbols": [
+          {
+            "name": "F",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "V",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_HELP_OPTION_STORAGE_NAME",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_complete_visible_commands",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_check_nested_chain",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_echo_aborted",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_outside_click_stacklevel",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_format_deprecated_label",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_format_deprecated_suffix",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "batch",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "augment_usage_errors",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "iter_params_for_processing",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "ParameterSource",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "Context",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "Command",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "_FakeSubclassCheck",
+            "kind": "class",
+            "exported": false
+          }
+        ],
+        "imports": [
+          "__future__",
+          "collections.abc",
+          "enum",
+          "errno",
+          "inspect",
+          "os",
+          "sys",
+          "typing",
+          "abc",
+          "abc",
+          "collections",
+          "collections",
+          "contextlib",
+          "contextlib",
+          "contextlib",
+          "functools"
+        ],
+        "comments": [
+          "Reserved storage name of the automatic help option. No user parameter is",
+          "expected to claim it.",
+          ": The formatter class to create with :meth:`make_formatter`.",
+          ":",
+          ": .. versionadded:: 8.0",
+          ": the parent context or `None` if none exists.",
+          ": the :class:`Command` for this context.",
+          ": the descriptive information name"
+        ],
+        "excerpt": "from __future__ import annotations\n\nimport collections.abc as cabc\nimport enum\nimport errno\nimport inspect\nimport os\nimport sys\nimport typing as t\nfrom abc import ABC\nfrom abc import abstractmethod\nfrom collections import abc\nfrom collections import Counter\nfrom contextlib import AbstractContextManager\nfrom contextlib import contextmanager\nfrom contextlib import ExitStack\nfrom functools import update_wrapper\nfrom gettext import gettext as _\nfrom gettext import ngettext\nfrom itertools import repeat\nfrom types import FrameType\nfrom types import TracebackType\n\nfrom . import types\nfrom ._utils import FLAG_NEEDS_VALUE\nfrom ._utils import UNSET\nfrom .exceptions import Abort\nfrom .exceptions import BadParameter\nfrom .exceptions import ClickException\nfrom .exceptions import Exit\nfrom .exceptions i"
+      },
+      "extra_tokens": [
+        "command",
+        "versionchanged",
+        "help",
+        "context"
+      ]
+    },
+    {
+      "path": "src/click/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "format_filename.py",
+      "proposed_path": "src/click/format_filename.py",
+      "reason": "Most distinctive public symbol format_filename among 5.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "Consider only the first paragraph and collapse newlines, tabs and spaces.",
+        "symbols": [
+          {
+            "name": "P",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "R",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_posixify",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_safecall",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "make_str",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "_make_default_short_help",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_LazyFile",
+            "kind": "class",
+            "exported": false
+          },
+          {
+            "name": "_KeepOpenFile",
+            "kind": "class",
+            "exported": false
+          },
+          {
+            "name": "echo",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "_get_binary_stream",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_get_text_stream",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "open_file",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "format_filename",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "get_app_dir",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "_PacifyFlushWrapper",
+            "kind": "class",
+            "exported": false
+          },
+          {
+            "name": "_detect_program_name",
+            "kind": "function",
+            "exported": false
+          }
+        ],
+        "imports": [
+          "__future__",
+          "collections.abc",
+          "os",
+          "re",
+          "sys",
+          "typing",
+          "functools",
+          "gettext",
+          "types",
+          "types",
+          "._compat",
+          "._compat",
+          "._compat",
+          "._compat",
+          "._compat",
+          "._compat"
+        ],
+        "comments": [
+          "Consider only the first paragraph and collapse newlines, tabs and spaces.",
+          "The first paragraph started with a \"no rewrap\" marker, ignore it.",
+          "A period ends a sentence when it closes the text, or when the next word",
+          "does not start in lowercase. A lowercase word continues the sentence, so",
+          "the period belongs to an abbreviation such as \"vs.\".",
+          "The suffix alone does not fit, and shorten() rejects such a width.",
+          "Imported late to keep the import footprint small.",
+          "Do not split hyphenated words."
+        ],
+        "excerpt": "from __future__ import annotations\n\nimport collections.abc as cabc\nimport os\nimport re\nimport sys\nimport typing as t\nfrom functools import update_wrapper\nfrom gettext import gettext as _\nfrom types import ModuleType\nfrom types import TracebackType\n\nfrom ._compat import _default_text_stderr\nfrom ._compat import _default_text_stdout\nfrom ._compat import _find_binary_writer\nfrom ._compat import binary_streams\nfrom ._compat import open_stream\nfrom ._compat import should_strip_ansi\nfrom ._compat import strip_ansi\nfrom ._compat import text_streams\nfrom ._compat import WIN\nfrom .globals import resolve_color_default\n\nP = t.ParamSpec(\"P\")\nR = t.TypeVar(\"R\")\n\n\ndef _posixify(name: str) -> str:\n    return \"-\".join(name.split()).lower()\n\n\ndef _safecall(func: t.Callable[P, R]) -> t.Callable[P, R | None]"
+      },
+      "extra_tokens": [
+        "stream",
+        "python",
+        "open",
+        "stdout"
+      ]
+    }
+  ],
+  "path_map": [
+    {
+      "from": "docs/index.md",
+      "to": "docs/welcome_click.md"
+    },
+    {
+      "from": "docs/utils.md",
+      "to": "docs/utilities.md"
+    },
+    {
+      "from": "src/click/_utils.py",
+      "to": "src/click/sentinel.py"
+    },
+    {
+      "from": "src/click/core.py",
+      "to": "src/click/augment_usage_errors.py"
+    },
+    {
+      "from": "src/click/utils.py",
+      "to": "src/click/format_filename.py"
+    }
+  ],
+  "warnings": [],
+  "skipped": [
+    {
+      "path": "src/click/py.typed",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/test_types/test_File.py",
+      "reason": "test discovery name"
+    }
+  ]
+}

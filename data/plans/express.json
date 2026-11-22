@@ -1,0 +1,696 @@
+{
+  "version": 1,
+  "backend": "none",
+  "root": "/workspace/dirindex-work/express/renamed",
+  "items": [
+    {
+      "path": "lib",
+      "kind": "directory",
+      "language": null,
+      "current_name": "lib",
+      "proposed_name": "christopher",
+      "proposed_path": "christopher",
+      "reason": "Shared token christopher appears in 6 of 6 files.",
+      "confidence": 0.9,
+      "signals": null,
+      "extra_tokens": [
+        "holowaychuk",
+        "copyright",
+        "licensed"
+      ]
+    },
+    {
+      "path": "examples/content-negotiation/db.js",
+      "kind": "file",
+      "language": "javascript",
+      "current_name": "db.js",
+      "proposed_name": "users_2.js",
+      "proposed_path": "examples/content-negotiation/users_2.js",
+      "reason": "Single public symbol users. Renamed to avoid a collision.",
+      "confidence": 0.86,
+      "signals": {
+        "language": "javascript",
+        "docstring": "",
+        "symbols": [
+          {
+            "name": "users",
+            "kind": "const",
+            "exported": false
+          }
+        ],
+        "imports": [],
+        "comments": [],
+        "excerpt": "'use strict'\n\nvar users = [];\n\nusers.push({ name: 'Tobi' });\nusers.push({ name: 'Loki' });\nusers.push({ name: 'Jane' });\n\nmodule.exports = users;"
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "examples/markdown/views/index.md",
+      "kind": "file",
+      "language": "markdown",
+      "current_name": "index.md",
+      "proposed_name": "title.md",
+      "proposed_path": "examples/markdown/views/title.md",
+      "reason": "Keywords from the file text: title.",
+      "confidence": 0.52,
+      "signals": {
+        "language": "markdown",
+        "docstring": "{title}",
+        "symbols": [],
+        "imports": [],
+        "comments": [],
+        "excerpt": "# {title}\n\nJust an example view rendered with _markdown_."
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "examples/mvc/db.js",
+      "kind": "file",
+      "language": "javascript",
+      "current_name": "db.js",
+      "proposed_name": "pets.js",
+      "proposed_path": "examples/mvc/pets.js",
+      "reason": "Most distinctive public symbol pets among 2.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "javascript",
+        "docstring": "faux database",
+        "symbols": [
+          {
+            "name": "pets",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "users",
+            "kind": "const",
+            "exported": false
+          }
+        ],
+        "imports": [],
+        "comments": [
+          "faux database"
+        ],
+        "excerpt": "'use strict'\n\n// faux database\n\nvar pets = exports.pets = [];\n\npets.push({ name: 'Tobi', id: 0 });\npets.push({ name: 'Loki', id: 1 });\npets.push({ name: 'Jane', id: 2 });\npets.push({ name: 'Raul', id: 3 });\n\nvar users = exports.users = [];\n\nusers.push({ name: 'TJ', pets: [pets[0], pets[1], pets[2]], id: 0  });\nusers.push({ name: 'Guillermo', pets: [pets[3]], id: 1 });\nusers.push({ name: 'Nathan', pets: [], id: 2 });"
+      },
+      "extra_tokens": [
+        "faux",
+        "database",
+        "users"
+      ]
+    },
+    {
+      "path": "examples/search/public/client.js",
+      "kind": "file",
+      "language": "javascript",
+      "current_name": "client.js",
+      "proposed_name": "search.js",
+      "proposed_path": "examples/search/public/search.js",
+      "reason": "Most distinctive public symbol search among 2.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "javascript",
+        "docstring": "",
+        "symbols": [
+          {
+            "name": "search",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "code",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "xhr",
+            "kind": "const",
+            "exported": false
+          }
+        ],
+        "imports": [],
+        "comments": [],
+        "excerpt": "'use strict'\n\nvar search = document.querySelector('[type=search]');\nvar code = document.querySelector('pre');\n\nsearch.addEventListener('keyup', function(){\n  var xhr = new XMLHttpRequest;\n  xhr.open('GET', '/search/' + search.value, true);\n  xhr.onreadystatechange = function(){\n    if (xhr.readyState === 4) {\n      code.textContent = xhr.responseText;\n    }\n  };\n  xhr.send();\n}, false);"
+      },
+      "extra_tokens": [
+        "xhr"
+      ]
+    },
+    {
+      "path": "lib/utils.js",
+      "kind": "file",
+      "language": "javascript",
+      "current_name": "utils.js",
+      "proposed_name": "create-e-tag-generator.js",
+      "proposed_path": "christopher/create-e-tag-generator.js",
+      "reason": "Most distinctive public symbol createETagGenerator among 6.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "javascript",
+        "docstring": "! express Copyright(c) 2009-2013 TJ Holowaychuk Copyright(c) 2014-2015 Douglas Christopher Wilson MIT Licensed",
+        "symbols": [
+          {
+            "name": "acceptParams",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "compileQueryParser",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "setCharset",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "createETagGenerator",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "generateETag",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "parseExtendedQueryString",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "contentType",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "etag",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "mime",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "proxyaddr",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "qs",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "querystring",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "length",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "colonIndex",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "index",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "ret",
+            "kind": "const",
+            "exported": false
+          }
+        ],
+        "imports": [
+          "node:http",
+          "content-type",
+          "etag",
+          "mime-types",
+          "proxy-addr",
+          "qs",
+          "node:querystring",
+          "node:buffer"
+        ],
+        "comments": [
+          "! express Copyright(c) 2009-2013 TJ Holowaychuk Copyright(c) 2014-2015 Douglas Christopher Wilson MIT Licensed",
+          "Module dependencies. @api private",
+          "A list of lowercased HTTP methods that are supported by Node.js. @api private",
+          "Return strong ETag for `body`. @param {String|Buffer} body @param {String} [encoding] @return {String} @api private",
+          "Return weak ETag for `body`. @param {String|Buffer} body @param {String} [encoding] @return {String} @api private",
+          "Normalize the given `type`, for example \"html\" becomes \"text/html\". @param {String} type @return {Object} @api private",
+          "Normalize `types`, for example \"html\" becomes \"text/html\". @param {Array} types @return {Array} @api private",
+          "Parse accept params `str` returning an object with `.value`, `.quality` and `.params`. @param {String} str @return {Object} @api private"
+        ],
+        "excerpt": "/*!\n * express\n * Copyright(c) 2009-2013 TJ Holowaychuk\n * Copyright(c) 2014-2015 Douglas Christopher Wilson\n * MIT Licensed\n */\n\n'use strict';\n\n/**\n * Module dependencies.\n * @api private\n */\n\nvar { METHODS } = require('node:http');\nvar contentType = require('content-type');\nvar etag = require('etag');\nvar mime = require('mime-types')\nvar proxyaddr = require('proxy-addr');\nvar qs = require('qs');\nvar querystring = require('node:querystring');\nconst { Buffer } = require('node:buffer');\n\n\n/**\n * A list of lowercased HTTP methods that are supported by Node.js.\n * @api private\n */\nexports.methods = METHODS.map((method) => method.toLowerCase());\n\n/**\n * Return strong ETag for `body`.\n *\n * @param {String|Buffer} body\n * @param {String} [encoding]\n * @return {String}\n * @api private\n */\n\nexport"
+      },
+      "extra_tokens": [
+        "api",
+        "compile",
+        "charset",
+        "parse"
+      ]
+    },
+    {
+      "path": "test/app.js",
+      "kind": "file",
+      "language": "javascript",
+      "current_name": "app.js",
+      "proposed_name": "fallback.js",
+      "proposed_path": "test/fallback.js",
+      "reason": "Most distinctive public symbol fallback among 6.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "javascript",
+        "docstring": "",
+        "symbols": [
+          {
+            "name": "assert",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "express",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "request",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "app",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "admin",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "blog",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "fallback",
+            "kind": "const",
+            "exported": false
+          }
+        ],
+        "imports": [
+          "node:assert",
+          "..",
+          "supertest"
+        ],
+        "comments": [],
+        "excerpt": "'use strict'\n\nvar assert = require('node:assert')\nvar express = require('..')\nvar request = require('supertest')\n\ndescribe('app', function(){\n  it('should inherit from event emitter', function(done){\n    var app = express();\n    app.on('foo', done);\n    app.emit('foo');\n  })\n\n  it('should be callable', function(){\n    var app = express();\n    assert.equal(typeof app, 'function');\n  })\n\n  it('should 404 without routes', function(done){\n    request(express())\n    .get('/')\n    .expect(404, done);\n  })\n})\n\ndescribe('app.parent', function(){\n  it('should return the parent when mounted', function(){\n    var app = express()\n      , blog = express()\n      , blogAdmin = express();\n\n    app.use('/blog', blog);\n    blog.use('/admin', blogAdmin);\n\n    assert(!app.parent, 'app.parent');\n    assert.str"
+      },
+      "extra_tokens": [
+        "admin",
+        "blog",
+        "assert",
+        "request"
+      ]
+    },
+    {
+      "path": "test/support/utils.js",
+      "kind": "file",
+      "language": "javascript",
+      "current_name": "utils.js",
+      "proposed_name": "get-major-version.js",
+      "proposed_path": "test/support/get-major-version.js",
+      "reason": "Most distinctive public symbol getMajorVersion among 6.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "javascript",
+        "docstring": "Module dependencies. @private",
+        "symbols": [
+          {
+            "name": "shouldHaveBody",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "shouldHaveHeader",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "shouldNotHaveBody",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "shouldNotHaveHeader",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "getMajorVersion",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "shouldSkipQuery",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "assert",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "body",
+            "kind": "const",
+            "exported": false
+          }
+        ],
+        "imports": [
+          "node:assert",
+          "node:buffer"
+        ],
+        "comments": [
+          "Module dependencies. @private",
+          "Module exports. @public",
+          "Assert that a supertest response has a specific body. @param {Buffer} buf @returns {function}",
+          "Assert that a supertest response does have a header. @param {string} header Header name to check @returns {function}",
+          "Assert that a supertest response does not have a body. @returns {function}",
+          "Assert that a supertest response does not have a header. @param {string} header Header name to check @returns {function}",
+          "Skipping HTTP QUERY tests below Node 22, QUERY wasn't fully supported by Node until 22",
+          "we could update this implementation to run on supported versions of 21 once they exist"
+        ],
+        "excerpt": "/**\n * Module dependencies.\n * @private\n */\n\nvar assert = require('node:assert');\nconst { Buffer } = require('node:buffer');\n\n/**\n * Module exports.\n * @public\n */\n\nexports.shouldHaveBody = shouldHaveBody\nexports.shouldHaveHeader = shouldHaveHeader\nexports.shouldNotHaveBody = shouldNotHaveBody\nexports.shouldNotHaveHeader = shouldNotHaveHeader;\nexports.shouldSkipQuery = shouldSkipQuery\n\n/**\n * Assert that a supertest response has a specific body.\n *\n * @param {Buffer} buf\n * @returns {function}\n */\n\nfunction shouldHaveBody (buf) {\n  return function (res) {\n    var body = !Buffer.isBuffer(res.body)\n      ? Buffer.from(res.text)\n      : res.body\n    assert.ok(body, 'response has body')\n    assert.strictEqual(body.toString('hex'), buf.toString('hex'))\n  }\n}\n\n/**\n * Assert that a supertest resp"
+      },
+      "extra_tokens": [
+        "header",
+        "supertest",
+        "response",
+        "body"
+      ]
+    },
+    {
+      "path": "test/utils.js",
+      "kind": "file",
+      "language": "javascript",
+      "current_name": "utils.js",
+      "proposed_name": "assert.js",
+      "proposed_path": "test/assert.js",
+      "reason": "Most distinctive public symbol assert among 2.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "javascript",
+        "docstring": "No parameters are added since \"invalid\" has no \"=\"",
+        "symbols": [
+          {
+            "name": "assert",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "utils",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "result",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "fn",
+            "kind": "const",
+            "exported": false
+          }
+        ],
+        "imports": [
+          "node:assert",
+          "node:buffer",
+          "../lib/utils"
+        ],
+        "comments": [
+          "No parameters are added since \"invalid\" has no \"=\""
+        ],
+        "excerpt": "'use strict'\n\nvar assert = require('node:assert');\nconst { Buffer } = require('node:buffer');\nvar utils = require('../lib/utils');\n\ndescribe('utils.etag(body, encoding)', function(){\n  it('should support strings', function(){\n    assert.strictEqual(utils.etag('express!'),\n      '\"8-O2uVAFaQ1rZvlKLT14RnuvjPIdg\"')\n  })\n\n  it('should support utf8 strings', function(){\n    assert.strictEqual(utils.etag('express\u2764', 'utf8'),\n      '\"a-JBiXf7GyzxwcrxY4hVXUwa7tmks\"')\n  })\n\n  it('should support buffer', function(){\n    assert.strictEqual(utils.etag(Buffer.from('express!')),\n      '\"8-O2uVAFaQ1rZvlKLT14RnuvjPIdg\"')\n  })\n\n  it('should support empty string', function(){\n    assert.strictEqual(utils.etag(''),\n      '\"0-2jmj7l5rSw0yVb/vlWAYkK/YBwk\"')\n  })\n})\n\ndescribe('utils.normalizeType acceptParams m"
+      },
+      "extra_tokens": [
+        "parameters",
+        "added",
+        "invalid",
+        "since"
+      ]
+    }
+  ],
+  "path_map": [
+    {
+      "from": "examples/content-negotiation/db.js",
+      "to": "examples/content-negotiation/users_2.js"
+    },
+    {
+      "from": "examples/markdown/views/index.md",
+      "to": "examples/markdown/views/title.md"
+    },
+    {
+      "from": "examples/mvc/db.js",
+      "to": "examples/mvc/pets.js"
+    },
+    {
+      "from": "examples/search/public/client.js",
+      "to": "examples/search/public/search.js"
+    },
+    {
+      "from": "lib/application.js",
+      "to": "christopher/application.js"
+    },
+    {
+      "from": "lib/express.js",
+      "to": "christopher/express.js"
+    },
+    {
+      "from": "lib/request.js",
+      "to": "christopher/request.js"
+    },
+    {
+      "from": "lib/response.js",
+      "to": "christopher/response.js"
+    },
+    {
+      "from": "lib/utils.js",
+      "to": "christopher/create-e-tag-generator.js"
+    },
+    {
+      "from": "lib/view.js",
+      "to": "christopher/view.js"
+    },
+    {
+      "from": "test/app.js",
+      "to": "test/fallback.js"
+    },
+    {
+      "from": "test/support/utils.js",
+      "to": "test/support/get-major-version.js"
+    },
+    {
+      "from": "test/utils.js",
+      "to": "test/assert.js"
+    },
+    {
+      "from": "lib",
+      "to": "christopher"
+    }
+  ],
+  "warnings": [],
+  "skipped": [
+    {
+      "path": "examples/auth/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/content-negotiation/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/cookie-sessions/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/cookies/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/downloads/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/ejs/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/error-pages/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/error-pages/views/404.ejs",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/error-pages/views/500.ejs",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/error-pages/views/index.ejs",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/error/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/hello-world/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/markdown/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/multi-router/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/mvc/controllers/main/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/mvc/controllers/pet/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/mvc/controllers/user-pet/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/mvc/controllers/user/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/mvc/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/mvc/views/404.ejs",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/online/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/params/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/resource/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/route-map/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/route-middleware/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/route-separation/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/route-separation/views/index.ejs",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/route-separation/views/posts/index.ejs",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/route-separation/views/users/index.ejs",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/search/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/search/public/index.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/session/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/static-files/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/static-files/public/js/app.js",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/vhost/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/view-constructor/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/view-locals/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "examples/view-locals/views/index.ejs",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "examples/web-service/index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "index.js",
+      "reason": "protected file name"
+    },
+    {
+      "path": "test/fixtures/blog/index.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "test/fixtures/blog/post/index.tmpl",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "test/fixtures/todo.html",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "test/fixtures/todo.txt",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "test/fixtures/users/index.html",
+      "reason": "no specific name cleared the confidence threshold"
+    }
+  ]
+}

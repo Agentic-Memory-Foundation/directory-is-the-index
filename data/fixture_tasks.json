@@ -1,0 +1,87 @@
+{
+ "procedure": "Copy repo-atlas's own benchmark fixture (messy_shop) into a git repo and convert its tasks.\n\nThe fixture and its ten questions were written by the tool's author; we use them\nonly as a favorable reference point and to check that our evaluator reproduces\nthe published effect.\n",
+ "repo_atlas_commit": "16be16f9ef6839a3889578de8cd2f1cfce9bc46d",
+ "head": "c72dc42d7d9ae42cb34880eee75f7e677a8bd7a9",
+ "tasks": [
+  {
+   "repo": "messy_shop",
+   "id": "messy_shop-webhook",
+   "query": "where is the code that verifies webhook signatures?",
+   "targets": [
+    "shop/utils.py"
+   ]
+  },
+  {
+   "repo": "messy_shop",
+   "id": "messy_shop-invoice-tax",
+   "query": "where is the invoice tax calculated?",
+   "targets": [
+    "shop/helpers.py"
+   ]
+  },
+  {
+   "repo": "messy_shop",
+   "id": "messy_shop-password-reset",
+   "query": "where are password reset emails sent?",
+   "targets": [
+    "shop/misc/stuff2.py"
+   ]
+  },
+  {
+   "repo": "messy_shop",
+   "id": "messy_shop-discount",
+   "query": "where is a billing discount code applied?",
+   "targets": [
+    "shop/misc/tmp.py"
+   ]
+  },
+  {
+   "repo": "messy_shop",
+   "id": "messy_shop-invoice-csv",
+   "query": "where are invoice CSV rows parsed?",
+   "targets": [
+    "shop/lib/data.py"
+   ]
+  },
+  {
+   "repo": "messy_shop",
+   "id": "messy_shop-invoice-totals",
+   "query": "where are invoice totals summed?",
+   "targets": [
+    "shop/lib/file.py"
+   ]
+  },
+  {
+   "repo": "messy_shop",
+   "id": "messy_shop-cart-total",
+   "query": "where is the shopping cart total calculated?",
+   "targets": [
+    "web/helpers.js"
+   ]
+  },
+  {
+   "repo": "messy_shop",
+   "id": "messy_shop-currency",
+   "query": "where is currency formatted for display?",
+   "targets": [
+    "web/misc/file2.ts"
+   ]
+  },
+  {
+   "repo": "messy_shop",
+   "id": "messy_shop-coupon",
+   "query": "where are coupon codes validated?",
+   "targets": [
+    "web/misc/stuff.ts"
+   ]
+  },
+  {
+   "repo": "messy_shop",
+   "id": "messy_shop-refund",
+   "query": "where are stripe refunds created?",
+   "targets": [
+    "shop/create_stripe_refund.py"
+   ]
+  }
+ ]
+}

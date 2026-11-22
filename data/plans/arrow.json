@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "backend": "none",
+  "root": "/workspace/dirindex-work/arrow/renamed",
+  "items": [
+    {
+      "path": "arrow/util.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "util.py",
+      "proposed_name": "iso_to_gregorian.py",
+      "proposed_path": "arrow/iso_to_gregorian.py",
+      "reason": "Most distinctive public symbol iso_to_gregorian among 6.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "Helpful functions used internally within arrow.",
+        "symbols": [
+          {
+            "name": "next_weekday",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "is_timestamp",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "validate_ordinal",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "normalize_timestamp",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "iso_to_gregorian",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "validate_bounds",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "datetime",
+          "typing",
+          "dateutil.rrule",
+          "arrow.constants"
+        ],
+        "comments": [
+          "Credit to https://stackoverflow.com/a/1700069",
+          "The first week of the year always contains 4 Jan."
+        ],
+        "excerpt": "\"\"\"Helpful functions used internally within arrow.\"\"\"\n\nimport datetime\nfrom typing import Any, Optional\n\nfrom dateutil.rrule import WEEKLY, rrule\n\nfrom arrow.constants import (\n    MAX_ORDINAL,\n    MAX_TIMESTAMP,\n    MAX_TIMESTAMP_MS,\n    MAX_TIMESTAMP_US,\n    MIN_ORDINAL,\n)\n\n\ndef next_weekday(\n    start_date: Optional[datetime.date], weekday: int\n) -> datetime.datetime:\n    \"\"\"Get next weekday from the specified start date.\n\n    :param start_date: Datetime object representing the start date.\n    :param weekday: Next weekday to obtain. Can be a value between 0 (Monday) and 6 (Sunday).\n    :return: Datetime object corresponding to the next weekday after start_date.\n\n    Usage::\n\n        # Get first Monday after epoch\n        >>> next_weekday(datetime(1970, 1, 1), 0)\n        1970-01-05 00:00"
+      },
+      "extra_tokens": [
+        "weekday",
+        "next",
+        "datetime",
+        "date"
+      ]
+    },
+    {
+      "path": "tests/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "assert_timezone_equivalence.py",
+      "proposed_path": "tests/assert_timezone_equivalence.py",
+      "reason": "Most distinctive public symbol assert_timezone_equivalence among 3.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "Since the tests create ZoneInfo objects, we can only use timezones",
+        "symbols": [
+          {
+            "name": "make_full_tz_list",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "assert_datetime_equality",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "assert_timezone_equivalence",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "dateutil.zoneinfo",
+          "zoneinfo",
+          "backports"
+        ],
+        "comments": [
+          "Since the tests create ZoneInfo objects, we can only use timezones",
+          "that are available in zoneinfo. Filter out any dateutil-only timezones",
+          "that are not available in zoneinfo (like Asia/Hanoi which was renamed to Asia/Ho_Chi_Minh)",
+          "Compare timezone behavior instead of object identity for cross-platform compatibility",
+          "Timezone objects are equivalent",
+          "Compare timezone names",
+          "Compare UTC offset and DST behavior at the given datetime"
+        ],
+        "excerpt": "try:\n    import zoneinfo\nexcept ImportError:\n    from backports import zoneinfo\nfrom dateutil.zoneinfo import get_zonefile_instance\n\n\ndef make_full_tz_list():\n    dateutil_zones = set(get_zonefile_instance().zones)\n    zoneinfo_zones = set(zoneinfo.available_timezones())\n    # Since the tests create ZoneInfo objects, we can only use timezones\n    # that are available in zoneinfo. Filter out any dateutil-only timezones\n    # that are not available in zoneinfo (like Asia/Hanoi which was renamed to Asia/Ho_Chi_Minh)\n    all_zones = dateutil_zones.union(zoneinfo_zones)\n    return {tz for tz in all_zones if tz in zoneinfo_zones}\n\n\ndef assert_datetime_equality(dt1, dt2, within=10):\n    # Compare timezone behavior instead of object identity for cross-platform compatibility\n    assert_timezone_equ"
+      },
+      "extra_tokens": [
+        "compare",
+        "timezones",
+        "objects",
+        "available"
+      ]
+    }
+  ],
+  "path_map": [
+    {
+      "from": "arrow/util.py",
+      "to": "arrow/iso_to_gregorian.py"
+    },
+    {
+      "from": "tests/utils.py",
+      "to": "tests/assert_timezone_equivalence.py"
+    }
+  ],
+  "warnings": [],
+  "skipped": [
+    {
+      "path": "arrow/py.typed",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "docs/index.rst",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/test_util.py",
+      "reason": "test discovery name"
+    }
+  ]
+}

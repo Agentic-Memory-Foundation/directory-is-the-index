@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "backend": "none",
+  "root": "/workspace/dirindex-work/messy_shop/renamed",
+  "items": [
+    {
+      "path": "shop/lib",
+      "kind": "directory",
+      "language": "python",
+      "current_name": "lib",
+      "proposed_name": "invoice",
+      "proposed_path": "shop/invoice",
+      "reason": "Shared token invoice appears in 3 of 3 files.",
+      "confidence": 0.9,
+      "signals": null,
+      "extra_tokens": []
+    },
+    {
+      "path": "shop/misc",
+      "kind": "directory",
+      "language": "python",
+      "current_name": "misc",
+      "proposed_name": "billing",
+      "proposed_path": "shop/billing",
+      "reason": "Shared token billing appears in 3 of 3 files.",
+      "confidence": 0.9,
+      "signals": null,
+      "extra_tokens": [
+        "account"
+      ]
+    },
+    {
+      "path": "web/misc",
+      "kind": "directory",
+      "language": null,
+      "current_name": "misc",
+      "proposed_name": "checkout",
+      "proposed_path": "web/checkout",
+      "reason": "Shared token checkout appears in 2 of 2 files.",
+      "confidence": 0.9,
+      "signals": null,
+      "extra_tokens": []
+    },
+    {
+      "path": "shop/helpers.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "helpers.py",
+      "proposed_name": "calculate_invoice_tax.py",
+      "proposed_path": "shop/calculate_invoice_tax.py",
+      "reason": "Single public symbol calculate_invoice_tax.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "python",
+        "docstring": "Calculate invoice tax for a billing period.",
+        "symbols": [
+          {
+            "name": "calculate_invoice_tax",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [],
+        "comments": [],
+        "excerpt": "\"\"\"Calculate invoice tax for a billing period.\"\"\"\n\n\ndef calculate_invoice_tax(subtotal_cents: int, rate: float) -> int:\n    \"\"\"Calculate invoice tax in cents from a subtotal and a tax rate.\"\"\"\n    return round(subtotal_cents * rate)"
+      },
+      "extra_tokens": [
+        "period",
+        "rate",
+        "subtotal"
+      ]
+    },
+    {
+      "path": "shop/lib/data.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "data.py",
+      "proposed_name": "parse_invoice_csv.py",
+      "proposed_path": "shop/invoice/parse_invoice_csv.py",
+      "reason": "Single public symbol parse_invoice_csv.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "python",
+        "docstring": "Parse invoice CSV rows exported by the billing system.",
+        "symbols": [
+          {
+            "name": "parse_invoice_csv",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [],
+        "comments": [],
+        "excerpt": "\"\"\"Parse invoice CSV rows exported by the billing system.\"\"\"\n\n\ndef parse_invoice_csv(text: str) -> list[dict]:\n    \"\"\"Parse invoice CSV rows into dictionaries.\"\"\"\n    rows = []\n    for line in text.splitlines():\n        invoice_id, total = line.split(\",\")\n        rows.append({\"invoice_id\": invoice_id, \"total\": int(total)})\n    return rows"
+      },
+      "extra_tokens": [
+        "rows",
+        "exported",
+        "system"
+      ]
+    },
+    {
+      "path": "shop/lib/file.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "file.py",
+      "proposed_name": "sum_invoice_totals.py",
+      "proposed_path": "shop/invoice/sum_invoice_totals.py",
+      "reason": "Single public symbol sum_invoice_totals.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "python",
+        "docstring": "Sum invoice totals across CSV rows.",
+        "symbols": [
+          {
+            "name": "sum_invoice_totals",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [],
+        "comments": [],
+        "excerpt": "\"\"\"Sum invoice totals across CSV rows.\"\"\"\n\n\ndef sum_invoice_totals(rows: list[dict]) -> int:\n    \"\"\"Sum invoice totals in cents.\"\"\"\n    return sum(int(row[\"total\"]) for row in rows)"
+      },
+      "extra_tokens": [
+        "csv",
+        "rows",
+        "cents"
+      ]
+    },
+    {
+      "path": "shop/misc/stuff2.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "stuff2.py",
+      "proposed_name": "send_password_reset_email.py",
+      "proposed_path": "shop/billing/send_password_reset_email.py",
+      "reason": "Single public symbol send_password_reset_email.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "python",
+        "docstring": "Send a billing password reset email.",
+        "symbols": [
+          {
+            "name": "send_password_reset_email",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [],
+        "comments": [],
+        "excerpt": "\"\"\"Send a billing password reset email.\"\"\"\n\n\ndef send_password_reset_email(address: str, token: str) -> dict:\n    \"\"\"Send a password reset email for a billing account.\"\"\"\n    return {\"to\": address, \"template\": \"password-reset\", \"token\": token}"
+      },
+      "extra_tokens": [
+        "billing",
+        "account"
+      ]
+    },
+    {
+      "path": "shop/misc/tmp.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "tmp.py",
+      "proposed_name": "apply_discount_code.py",
+      "proposed_path": "shop/billing/apply_discount_code.py",
+      "reason": "Single public symbol apply_discount_code.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "python",
+        "docstring": "Apply a billing discount code to an invoice.",
+        "symbols": [
+          {
+            "name": "apply_discount_code",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [
+          ".stuff2"
+        ],
+        "comments": [],
+        "excerpt": "\"\"\"Apply a billing discount code to an invoice.\"\"\"\n\nfrom .stuff2 import send_password_reset_email\n\n\ndef apply_discount_code(subtotal_cents: int, code: str) -> int:\n    \"\"\"Apply a billing discount code and return the new subtotal.\"\"\"\n    if code == \"SAVE10\":\n        send_password_reset_email(\"billing@example.com\", \"notice\")\n        return int(subtotal_cents * 0.9)\n    return subtotal_cents"
+      },
+      "extra_tokens": [
+        "billing",
+        "subtotal",
+        "invoice"
+      ]
+    },
+    {
+      "path": "shop/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "verify_stripe_webhook_signature.py",
+      "proposed_path": "shop/verify_stripe_webhook_signature.py",
+      "reason": "Single public symbol verify_stripe_webhook_signature.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "python",
+        "docstring": "Verify Stripe webhook signatures using the endpoint secret.",
+        "symbols": [
+          {
+            "name": "verify_stripe_webhook_signature",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "hashlib",
+          "hmac"
+        ],
+        "comments": [],
+        "excerpt": "\"\"\"Verify Stripe webhook signatures using the endpoint secret.\"\"\"\n\nimport hashlib\nimport hmac\n\n\ndef verify_stripe_webhook_signature(payload: bytes, header: str, secret: str) -> bool:\n    \"\"\"Return True when the Stripe signature header matches the payload.\"\"\"\n    if not header.startswith(\"t=\"):\n        return False\n    digest = hmac.new(secret.encode(\"utf-8\"), payload, hashlib.sha256).hexdigest()\n    return hmac.compare_digest(digest, header.split(\",\")[-1])"
+      },
+      "extra_tokens": [
+        "signatures",
+        "endpoint"
+      ]
+    },
+    {
+      "path": "web/helpers.js",
+      "kind": "file",
+      "language": "javascript",
+      "current_name": "helpers.js",
+      "proposed_name": "calculate-cart-total.js",
+      "proposed_path": "web/calculate-cart-total.js",
+      "reason": "Single public symbol calculateCartTotal.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "javascript",
+        "docstring": "Calculate the shopping cart total in cents.",
+        "symbols": [
+          {
+            "name": "calculateCartTotal",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [],
+        "comments": [
+          "Calculate the shopping cart total in cents."
+        ],
+        "excerpt": "/**\n * Calculate the shopping cart total in cents.\n */\nexport function calculateCartTotal(items) {\n  return items.reduce((sum, item) => sum + item.priceCents * item.quantity, 0);\n}"
+      },
+      "extra_tokens": [
+        "shopping",
+        "cents"
+      ]
+    },
+    {
+      "path": "web/misc/file2.ts",
+      "kind": "file",
+      "language": "typescript",
+      "current_name": "file2.ts",
+      "proposed_name": "format-currency.ts",
+      "proposed_path": "web/checkout/format-currency.ts",
+      "reason": "Single public symbol formatCurrency.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "typescript",
+        "docstring": "Format a currency amount in cents for checkout display.",
+        "symbols": [
+          {
+            "name": "formatCurrency",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [],
+        "comments": [
+          "Format a currency amount in cents for checkout display."
+        ],
+        "excerpt": "/**\n * Format a currency amount in cents for checkout display.\n */\nexport function formatCurrency(cents: number, currency: string): string {\n  return new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency }).format(cents / 100);\n}"
+      },
+      "extra_tokens": [
+        "amount",
+        "display",
+        "checkout",
+        "cents"
+      ]
+    },
+    {
+      "path": "web/misc/stuff.ts",
+      "kind": "file",
+      "language": "typescript",
+      "current_name": "stuff.ts",
+      "proposed_name": "validate-coupon-code.ts",
+      "proposed_path": "web/checkout/validate-coupon-code.ts",
+      "reason": "Single public symbol validateCouponCode.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "typescript",
+        "docstring": "Validate a coupon code during checkout.",
+        "symbols": [
+          {
+            "name": "validateCouponCode",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [],
+        "comments": [
+          "Validate a coupon code during checkout."
+        ],
+        "excerpt": "/**\n * Validate a coupon code during checkout.\n */\nexport function validateCouponCode(code: string): boolean {\n  return /^[A-Z0-9]{4,12}$/.test(code);\n}"
+      },
+      "extra_tokens": [
+        "during",
+        "checkout"
+      ]
+    }
+  ],
+  "path_map": [
+    {
+      "from": "shop/helpers.py",
+      "to": "shop/calculate_invoice_tax.py"
+    },
+    {
+      "from": "shop/lib/__init__.py",
+      "to": "shop/invoice/__init__.py"
+    },
+    {
+      "from": "shop/lib/data.py",
+      "to": "shop/invoice/parse_invoice_csv.py"
+    },
+    {
+      "from": "shop/lib/file.py",
+      "to": "shop/invoice/sum_invoice_totals.py"
+    },
+    {
+      "from": "shop/misc/__init__.py",
+      "to": "shop/billing/__init__.py"
+    },
+    {
+      "from": "shop/misc/stuff2.py",
+      "to": "shop/billing/send_password_reset_email.py"
+    },
+    {
+      "from": "shop/misc/tmp.py",
+      "to": "shop/billing/apply_discount_code.py"
+    },
+    {
+      "from": "shop/utils.py",
+      "to": "shop/verify_stripe_webhook_signature.py"
+    },
+    {
+      "from": "web/helpers.js",
+      "to": "web/calculate-cart-total.js"
+    },
+    {
+      "from": "web/misc/file2.ts",
+      "to": "web/checkout/format-currency.ts"
+    },
+    {
+      "from": "web/misc/stuff.ts",
+      "to": "web/checkout/validate-coupon-code.ts"
+    },
+    {
+      "from": "shop/lib",
+      "to": "shop/invoice"
+    },
+    {
+      "from": "shop/misc",
+      "to": "shop/billing"
+    },
+    {
+      "from": "web/misc",
+      "to": "web/checkout"
+    }
+  ],
+  "warnings": [],
+  "skipped": [
+    {
+      "path": "tests/test_utils.py",
+      "reason": "test discovery name"
+    },
+    {
+      "path": "web/index.js",
+      "reason": "protected file name"
+    }
+  ]
+}

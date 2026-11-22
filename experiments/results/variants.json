@@ -1,0 +1,1131 @@
+{
+ "requests": {
+  "plan_items": 3,
+  "plan_files": 3,
+  "plan_dirs": 0,
+  "path_map": [
+   {
+    "from": "src/requests/_internal_utils.py",
+    "to": "src/requests/unicode_is_ascii.py"
+   },
+   {
+    "from": "src/requests/utils.py",
+    "to": "src/requests/stream_decode_response_unicode.py"
+   },
+   {
+    "from": "tests/utils.py",
+    "to": "tests/override_environ.py"
+   }
+  ],
+  "proposals": [
+   {
+    "path": "src/requests/_internal_utils.py",
+    "proposed_path": "src/requests/unicode_is_ascii.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol unicode_is_ascii among 2."
+   },
+   {
+    "path": "src/requests/utils.py",
+    "proposed_path": "src/requests/stream_decode_response_unicode.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol stream_decode_response_unicode among 42."
+   },
+   {
+    "path": "tests/utils.py",
+    "proposed_path": "tests/override_environ.py",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol override_environ."
+   }
+  ],
+  "apply_returncode": 0,
+  "git_renames": 3,
+  "renames_with_edits": 1,
+  "files_modified_in_place": 9,
+  "lines_added": 14,
+  "lines_deleted": 14,
+  "tracked_text_lines": 28186,
+  "map_bytes_orig": 2926,
+  "map_bytes_renamed": 2963,
+  "map_rows_orig": 32
+ },
+ "click": {
+  "plan_items": 5,
+  "plan_files": 5,
+  "plan_dirs": 0,
+  "path_map": [
+   {
+    "from": "docs/index.md",
+    "to": "docs/welcome_click.md"
+   },
+   {
+    "from": "docs/utils.md",
+    "to": "docs/utilities.md"
+   },
+   {
+    "from": "src/click/_utils.py",
+    "to": "src/click/sentinel.py"
+   },
+   {
+    "from": "src/click/core.py",
+    "to": "src/click/augment_usage_errors.py"
+   },
+   {
+    "from": "src/click/utils.py",
+    "to": "src/click/format_filename.py"
+   }
+  ],
+  "proposals": [
+   {
+    "path": "docs/index.md",
+    "proposed_path": "docs/welcome_click.md",
+    "kind": "file",
+    "confidence": 0.58,
+    "reason": "Keywords from the file text: welcome, click."
+   },
+   {
+    "path": "docs/utils.md",
+    "proposed_path": "docs/utilities.md",
+    "kind": "file",
+    "confidence": 0.52,
+    "reason": "Keywords from the file text: utilities."
+   },
+   {
+    "path": "src/click/_utils.py",
+    "proposed_path": "src/click/sentinel.py",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol Sentinel."
+   },
+   {
+    "path": "src/click/core.py",
+    "proposed_path": "src/click/augment_usage_errors.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol augment_usage_errors among 11."
+   },
+   {
+    "path": "src/click/utils.py",
+    "proposed_path": "src/click/format_filename.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol format_filename among 5."
+   }
+  ],
+  "apply_returncode": 0,
+  "git_renames": 5,
+  "renames_with_edits": 1,
+  "files_modified_in_place": 21,
+  "lines_added": 94,
+  "lines_deleted": 94,
+  "tracked_text_lines": 41865,
+  "map_bytes_orig": 4339,
+  "map_bytes_renamed": 4367,
+  "map_rows_orig": 57
+ },
+ "httpx": {
+  "plan_items": 10,
+  "plan_files": 9,
+  "plan_dirs": 1,
+  "path_map": [
+   {
+    "from": "docs/advanced/clients.md",
+    "to": "docs/advanced/why.md"
+   },
+   {
+    "from": "docs/index.md",
+    "to": "docs/command_dependency_line.md"
+   },
+   {
+    "from": "httpx/_client.py",
+    "to": "httpx/bound_sync_stream.py"
+   },
+   {
+    "from": "httpx/_main.py",
+    "to": "httpx/print_response_headers.py"
+   },
+   {
+    "from": "httpx/_transports/base.py",
+    "to": "httpx/_transports/async_base_transport.py"
+   },
+   {
+    "from": "httpx/_transports/default.py",
+    "to": "httpx/_transports/map_httpcore_exceptions.py"
+   },
+   {
+    "from": "httpx/_utils.py",
+    "to": "httpx/peek_filelike_length.py"
+   },
+   {
+    "from": "scripts/test",
+    "to": "scripts/bin"
+   },
+   {
+    "from": "tests/client/__init__.py",
+    "to": "tests/request/__init__.py"
+   },
+   {
+    "from": "tests/client/test_async_client.py",
+    "to": "tests/request/test_async_client.py"
+   },
+   {
+    "from": "tests/client/test_auth.py",
+    "to": "tests/request/test_auth.py"
+   },
+   {
+    "from": "tests/client/test_client.py",
+    "to": "tests/request/test_client.py"
+   },
+   {
+    "from": "tests/client/test_cookies.py",
+    "to": "tests/request/test_cookies.py"
+   },
+   {
+    "from": "tests/client/test_event_hooks.py",
+    "to": "tests/request/test_event_hooks.py"
+   },
+   {
+    "from": "tests/client/test_headers.py",
+    "to": "tests/request/test_headers.py"
+   },
+   {
+    "from": "tests/client/test_properties.py",
+    "to": "tests/request/test_properties.py"
+   },
+   {
+    "from": "tests/client/test_proxies.py",
+    "to": "tests/request/test_proxies.py"
+   },
+   {
+    "from": "tests/client/test_queryparams.py",
+    "to": "tests/request/test_queryparams.py"
+   },
+   {
+    "from": "tests/client/test_redirects.py",
+    "to": "tests/request/test_redirects.py"
+   },
+   {
+    "from": "tests/common.py",
+    "to": "tests/fixtures_dir.py"
+   },
+   {
+    "from": "tests/client",
+    "to": "tests/request"
+   }
+  ],
+  "proposals": [
+   {
+    "path": "tests/client",
+    "proposed_path": "tests/request",
+    "kind": "directory",
+    "confidence": 0.79,
+    "reason": "Shared token request appears in 8 of 11 files."
+   },
+   {
+    "path": "docs/advanced/clients.md",
+    "proposed_path": "docs/advanced/why.md",
+    "kind": "file",
+    "confidence": 0.52,
+    "reason": "Keywords from the file text: why."
+   },
+   {
+    "path": "docs/index.md",
+    "proposed_path": "docs/command_dependency_line.md",
+    "kind": "file",
+    "confidence": 0.58,
+    "reason": "Keywords from the file text: command, dependency, line."
+   },
+   {
+    "path": "httpx/_client.py",
+    "proposed_path": "httpx/bound_sync_stream.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol BoundSyncStream among 5."
+   },
+   {
+    "path": "httpx/_main.py",
+    "proposed_path": "httpx/print_response_headers.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol print_response_headers among 13."
+   },
+   {
+    "path": "httpx/_transports/base.py",
+    "proposed_path": "httpx/_transports/async_base_transport.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol AsyncBaseTransport among 2."
+   },
+   {
+    "path": "httpx/_transports/default.py",
+    "proposed_path": "httpx/_transports/map_httpcore_exceptions.py",
+    "kind": "file",
+    "confidence": 0.78,
+    "reason": "Most distinctive public symbol map_httpcore_exceptions among 5."
+   },
+   {
+    "path": "httpx/_utils.py",
+    "proposed_path": "httpx/peek_filelike_length.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol peek_filelike_length among 10."
+   },
+   {
+    "path": "scripts/test",
+    "proposed_path": "scripts/bin",
+    "kind": "file",
+    "confidence": 0.52,
+    "reason": "Keywords from the file text: bin."
+   },
+   {
+    "path": "tests/common.py",
+    "proposed_path": "tests/fixtures_dir.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol FIXTURES_DIR among 2."
+   }
+  ],
+  "apply_returncode": 0,
+  "git_renames": 20,
+  "renames_with_edits": 4,
+  "files_modified_in_place": 13,
+  "lines_added": 21,
+  "lines_deleted": 21,
+  "tracked_text_lines": 33357,
+  "map_bytes_orig": 1869,
+  "map_bytes_renamed": 1948,
+  "map_rows_orig": 27
+ },
+ "marshmallow": {
+  "plan_items": 3,
+  "plan_files": 3,
+  "plan_dirs": 0,
+  "path_map": [
+   {
+    "from": "docs/_static/custom.css",
+    "to": "docs/_static/furo_span_caption_content.css"
+   },
+   {
+    "from": "src/marshmallow/utils.py",
+    "to": "src/marshmallow/timedelta_to_microseconds.py"
+   },
+   {
+    "from": "tests/base.py",
+    "to": "tests/hair_color_enum.py"
+   }
+  ],
+  "proposals": [
+   {
+    "path": "docs/_static/custom.css",
+    "proposed_path": "docs/_static/furo_span_caption_content.css",
+    "kind": "file",
+    "confidence": 0.58,
+    "reason": "Keywords from the file text: furo, span, caption, content."
+   },
+   {
+    "path": "src/marshmallow/utils.py",
+    "proposed_path": "src/marshmallow/timedelta_to_microseconds.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol timedelta_to_microseconds among 15."
+   },
+   {
+    "path": "tests/base.py",
+    "proposed_path": "tests/hair_color_enum.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol HairColorEnum among 22."
+   }
+  ],
+  "apply_returncode": 0,
+  "git_renames": 3,
+  "renames_with_edits": 0,
+  "files_modified_in_place": 10,
+  "lines_added": 10,
+  "lines_deleted": 10,
+  "tracked_text_lines": 25232,
+  "map_bytes_orig": 2060,
+  "map_bytes_renamed": 2091,
+  "map_rows_orig": 26
+ },
+ "arrow": {
+  "plan_items": 2,
+  "plan_files": 2,
+  "plan_dirs": 0,
+  "path_map": [
+   {
+    "from": "arrow/util.py",
+    "to": "arrow/iso_to_gregorian.py"
+   },
+   {
+    "from": "tests/utils.py",
+    "to": "tests/assert_timezone_equivalence.py"
+   }
+  ],
+  "proposals": [
+   {
+    "path": "arrow/util.py",
+    "proposed_path": "arrow/iso_to_gregorian.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol iso_to_gregorian among 6."
+   },
+   {
+    "path": "tests/utils.py",
+    "proposed_path": "tests/assert_timezone_equivalence.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol assert_timezone_equivalence among 3."
+   }
+  ],
+  "apply_returncode": 0,
+  "git_renames": 2,
+  "renames_with_edits": 0,
+  "files_modified_in_place": 8,
+  "lines_added": 8,
+  "lines_deleted": 8,
+  "tracked_text_lines": 22491,
+  "map_bytes_orig": 1562,
+  "map_bytes_renamed": 1596,
+  "map_rows_orig": 15
+ },
+ "rich": {
+  "plan_items": 1,
+  "plan_files": 1,
+  "plan_dirs": 0,
+  "path_map": [
+   {
+    "from": "rich/bar.py",
+    "to": "rich/begin_block_elements.py"
+   }
+  ],
+  "proposals": [
+   {
+    "path": "rich/bar.py",
+    "proposed_path": "rich/begin_block_elements.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol BEGIN_BLOCK_ELEMENTS among 3."
+   }
+  ],
+  "apply_returncode": 0,
+  "git_renames": 1,
+  "renames_with_edits": 0,
+  "files_modified_in_place": 2,
+  "lines_added": 2,
+  "lines_deleted": 2,
+  "tracked_text_lines": 78925,
+  "map_bytes_orig": 9459,
+  "map_bytes_renamed": 9476,
+  "map_rows_orig": 154
+ },
+ "axios": {
+  "plan_items": 11,
+  "plan_files": 11,
+  "plan_dirs": 0,
+  "path_map": [
+   {
+    "from": "docs/es/index.md",
+    "to": "docs/es/vitepress_dev_home_theme.md"
+   },
+   {
+    "from": "docs/fr/index.md",
+    "to": "docs/fr/vitepress_dev_home_theme.md"
+   },
+   {
+    "from": "docs/index.md",
+    "to": "docs/vitepress_dev_home_theme.md"
+   },
+   {
+    "from": "docs/scripts/utils.js",
+    "to": "docs/scripts/print-info-message.js"
+   },
+   {
+    "from": "docs/zh/index.md",
+    "to": "docs/zh/vitepress_dev_home_theme.md"
+   },
+   {
+    "from": "examples/abort-controller/index.html",
+    "to": "examples/abort-controller/request_abort_create_single.html"
+   },
+   {
+    "from": "examples/postMultipartFormData/index.html",
+    "to": "examples/postMultipartFormData/functionality_theme_display_toggle.html"
+   },
+   {
+    "from": "lib/platform/common/utils.js",
+    "to": "lib/platform/common/has-standard-browser-web-worker-env.js"
+   },
+   {
+    "from": "lib/utils.js",
+    "to": "lib/is-spec-compliant-form.js"
+   },
+   {
+    "from": "sandbox/client.html",
+    "to": "sandbox/toggle_theme_hover_sandbox.html"
+   },
+   {
+    "from": "sandbox/client.js",
+    "to": "sandbox/handle-failure.js"
+   }
+  ],
+  "proposals": [
+   {
+    "path": "docs/es/index.md",
+    "proposed_path": "docs/es/vitepress_dev_home_theme.md",
+    "kind": "file",
+    "confidence": 0.58,
+    "reason": "Keywords from the file text: vitepress, dev, home, theme."
+   },
+   {
+    "path": "docs/fr/index.md",
+    "proposed_path": "docs/fr/vitepress_dev_home_theme.md",
+    "kind": "file",
+    "confidence": 0.58,
+    "reason": "Keywords from the file text: vitepress, dev, home, theme."
+   },
+   {
+    "path": "docs/index.md",
+    "proposed_path": "docs/vitepress_dev_home_theme.md",
+    "kind": "file",
+    "confidence": 0.58,
+    "reason": "Keywords from the file text: vitepress, dev, home, theme."
+   },
+   {
+    "path": "docs/scripts/utils.js",
+    "proposed_path": "docs/scripts/print-info-message.js",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol printInfoMessage among 3."
+   },
+   {
+    "path": "docs/zh/index.md",
+    "proposed_path": "docs/zh/vitepress_dev_home_theme.md",
+    "kind": "file",
+    "confidence": 0.58,
+    "reason": "Keywords from the file text: vitepress, dev, home, theme."
+   },
+   {
+    "path": "examples/abort-controller/index.html",
+    "proposed_path": "examples/abort-controller/request_abort_create_single.html",
+    "kind": "file",
+    "confidence": 0.58,
+    "reason": "Keywords from the file text: request, abort, create, single."
+   },
+   {
+    "path": "examples/postMultipartFormData/index.html",
+    "proposed_path": "examples/postMultipartFormData/functionality_theme_display_toggle.html",
+    "kind": "file",
+    "confidence": 0.58,
+    "reason": "Keywords from the file text: functionality, theme, display, toggle."
+   },
+   {
+    "path": "lib/platform/common/utils.js",
+    "proposed_path": "lib/platform/common/has-standard-browser-web-worker-env.js",
+    "kind": "file",
+    "confidence": 0.78,
+    "reason": "Most distinctive public symbol hasStandardBrowserWebWorkerEnv among 4."
+   },
+   {
+    "path": "lib/utils.js",
+    "proposed_path": "lib/is-spec-compliant-form.js",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol isSpecCompliantForm among 17."
+   },
+   {
+    "path": "sandbox/client.html",
+    "proposed_path": "sandbox/toggle_theme_hover_sandbox.html",
+    "kind": "file",
+    "confidence": 0.58,
+    "reason": "Keywords from the file text: toggle, theme, hover, sandbox."
+   },
+   {
+    "path": "sandbox/client.js",
+    "proposed_path": "sandbox/handle-failure.js",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol handleFailure among 2."
+   }
+  ],
+  "apply_returncode": 0,
+  "git_renames": 11,
+  "renames_with_edits": 0,
+  "files_modified_in_place": 50,
+  "lines_added": 50,
+  "lines_deleted": 50,
+  "tracked_text_lines": 106510,
+  "map_bytes_orig": 14756,
+  "map_bytes_renamed": 14824,
+  "map_rows_orig": 169
+ },
+ "express": {
+  "plan_items": 9,
+  "plan_files": 8,
+  "plan_dirs": 1,
+  "path_map": [
+   {
+    "from": "examples/content-negotiation/db.js",
+    "to": "examples/content-negotiation/users_2.js"
+   },
+   {
+    "from": "examples/markdown/views/index.md",
+    "to": "examples/markdown/views/title.md"
+   },
+   {
+    "from": "examples/mvc/db.js",
+    "to": "examples/mvc/pets.js"
+   },
+   {
+    "from": "examples/search/public/client.js",
+    "to": "examples/search/public/search.js"
+   },
+   {
+    "from": "lib/application.js",
+    "to": "christopher/application.js"
+   },
+   {
+    "from": "lib/express.js",
+    "to": "christopher/express.js"
+   },
+   {
+    "from": "lib/request.js",
+    "to": "christopher/request.js"
+   },
+   {
+    "from": "lib/response.js",
+    "to": "christopher/response.js"
+   },
+   {
+    "from": "lib/utils.js",
+    "to": "christopher/create-e-tag-generator.js"
+   },
+   {
+    "from": "lib/view.js",
+    "to": "christopher/view.js"
+   },
+   {
+    "from": "test/app.js",
+    "to": "test/fallback.js"
+   },
+   {
+    "from": "test/support/utils.js",
+    "to": "test/support/get-major-version.js"
+   },
+   {
+    "from": "test/utils.js",
+    "to": "test/assert.js"
+   },
+   {
+    "from": "lib",
+    "to": "christopher"
+   }
+  ],
+  "proposals": [
+   {
+    "path": "lib",
+    "proposed_path": "christopher",
+    "kind": "directory",
+    "confidence": 0.9,
+    "reason": "Shared token christopher appears in 6 of 6 files."
+   },
+   {
+    "path": "examples/content-negotiation/db.js",
+    "proposed_path": "examples/content-negotiation/users_2.js",
+    "kind": "file",
+    "confidence": 0.86,
+    "reason": "Single public symbol users. Renamed to avoid a collision."
+   },
+   {
+    "path": "examples/markdown/views/index.md",
+    "proposed_path": "examples/markdown/views/title.md",
+    "kind": "file",
+    "confidence": 0.52,
+    "reason": "Keywords from the file text: title."
+   },
+   {
+    "path": "examples/mvc/db.js",
+    "proposed_path": "examples/mvc/pets.js",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol pets among 2."
+   },
+   {
+    "path": "examples/search/public/client.js",
+    "proposed_path": "examples/search/public/search.js",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol search among 2."
+   },
+   {
+    "path": "lib/utils.js",
+    "proposed_path": "christopher/create-e-tag-generator.js",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol createETagGenerator among 6."
+   },
+   {
+    "path": "test/app.js",
+    "proposed_path": "test/fallback.js",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol fallback among 6."
+   },
+   {
+    "path": "test/support/utils.js",
+    "proposed_path": "test/support/get-major-version.js",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol getMajorVersion among 6."
+   },
+   {
+    "path": "test/utils.js",
+    "proposed_path": "test/assert.js",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol assert among 2."
+   }
+  ],
+  "apply_returncode": 0,
+  "git_renames": 13,
+  "renames_with_edits": 4,
+  "files_modified_in_place": 21,
+  "lines_added": 33,
+  "lines_deleted": 33,
+  "tracked_text_lines": 27358,
+  "map_bytes_orig": 9408,
+  "map_bytes_renamed": 9506,
+  "map_rows_orig": 180
+ },
+ "werkzeug": {
+  "plan_items": 18,
+  "plan_files": 17,
+  "plan_dirs": 1,
+  "path_map": [
+   {
+    "from": "docs/test.rst",
+    "to": "docs/build_environ_wrapped_request.rst"
+   },
+   {
+    "from": "examples/coolmagic/helpers.py",
+    "to": "examples/coolmagic/thread_local_proxy_request.py"
+   },
+   {
+    "from": "examples/coolmagic/utils.py",
+    "to": "examples/coolmagic/threaded_request.py"
+   },
+   {
+    "from": "examples/couchy/templates/new.html",
+    "to": "examples/couchy/templates/submit.html"
+   },
+   {
+    "from": "examples/couchy/utils.py",
+    "to": "examples/couchy/get_random_uid.py"
+   },
+   {
+    "from": "examples/cupoftee/db.py",
+    "to": "examples/cupoftee/database.py"
+   },
+   {
+    "from": "examples/cupoftee/utils.py",
+    "to": "examples/cupoftee/unicodecmp.py"
+   },
+   {
+    "from": "examples/plnt/utils.py",
+    "to": "examples/plnt/strip_tags.py"
+   },
+   {
+    "from": "examples/shorty/templates/new.html",
+    "to": "examples/shorty/templates/submit.html"
+   },
+   {
+    "from": "examples/shorty/utils.py",
+    "to": "examples/shorty/get_random_uid.py"
+   },
+   {
+    "from": "examples/simplewiki/utils.py",
+    "to": "examples/simplewiki/generate_template.py"
+   },
+   {
+    "from": "examples/webpylike/example.py",
+    "to": "examples/webpylike/about.py"
+   },
+   {
+    "from": "src/werkzeug/_internal.py",
+    "to": "src/werkzeug/t.py"
+   },
+   {
+    "from": "src/werkzeug/middleware/shared_data.py",
+    "to": "src/werkzeug/middleware/shared_data_middleware.py"
+   },
+   {
+    "from": "src/werkzeug/sansio/utils.py",
+    "to": "src/werkzeug/sansio/host_is_trusted.py"
+   },
+   {
+    "from": "src/werkzeug/test.py",
+    "to": "src/werkzeug/stream_encode_multipart.py"
+   },
+   {
+    "from": "src/werkzeug/utils.py",
+    "to": "src/werkzeug/cached_property.py"
+   },
+   {
+    "from": "src/werkzeug/wrappers/__init__.py",
+    "to": "src/werkzeug/mixins/__init__.py"
+   },
+   {
+    "from": "src/werkzeug/wrappers/request.py",
+    "to": "src/werkzeug/mixins/request.py"
+   },
+   {
+    "from": "src/werkzeug/wrappers/response.py",
+    "to": "src/werkzeug/mixins/response.py"
+   },
+   {
+    "from": "src/werkzeug/wrappers",
+    "to": "src/werkzeug/mixins"
+   }
+  ],
+  "proposals": [
+   {
+    "path": "src/werkzeug/wrappers",
+    "proposed_path": "src/werkzeug/mixins",
+    "kind": "directory",
+    "confidence": 0.77,
+    "reason": "Shared token mixins appears in 2 of 3 files."
+   },
+   {
+    "path": "docs/test.rst",
+    "proposed_path": "docs/build_environ_wrapped_request.rst",
+    "kind": "file",
+    "confidence": 0.58,
+    "reason": "Keywords from the file text: build, environ, wrapped, request."
+   },
+   {
+    "path": "examples/coolmagic/helpers.py",
+    "proposed_path": "examples/coolmagic/thread_local_proxy_request.py",
+    "kind": "file",
+    "confidence": 0.58,
+    "reason": "Keywords from the file text: thread, local, proxy, request."
+   },
+   {
+    "path": "examples/coolmagic/utils.py",
+    "proposed_path": "examples/coolmagic/threaded_request.py",
+    "kind": "file",
+    "confidence": 0.78,
+    "reason": "Most distinctive public symbol ThreadedRequest among 6."
+   },
+   {
+    "path": "examples/couchy/templates/new.html",
+    "proposed_path": "examples/couchy/templates/submit.html",
+    "kind": "file",
+    "confidence": 0.52,
+    "reason": "Keywords from the file text: submit."
+   },
+   {
+    "path": "examples/couchy/utils.py",
+    "proposed_path": "examples/couchy/get_random_uid.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol get_random_uid among 6."
+   },
+   {
+    "path": "examples/cupoftee/db.py",
+    "proposed_path": "examples/cupoftee/database.py",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol Database."
+   },
+   {
+    "path": "examples/cupoftee/utils.py",
+    "proposed_path": "examples/cupoftee/unicodecmp.py",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol unicodecmp."
+   },
+   {
+    "path": "examples/plnt/utils.py",
+    "proposed_path": "examples/plnt/strip_tags.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol strip_tags among 6."
+   },
+   {
+    "path": "examples/shorty/templates/new.html",
+    "proposed_path": "examples/shorty/templates/submit.html",
+    "kind": "file",
+    "confidence": 0.52,
+    "reason": "Keywords from the file text: submit."
+   },
+   {
+    "path": "examples/shorty/utils.py",
+    "proposed_path": "examples/shorty/get_random_uid.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol get_random_uid among 6."
+   },
+   {
+    "path": "examples/simplewiki/utils.py",
+    "proposed_path": "examples/simplewiki/generate_template.py",
+    "kind": "file",
+    "confidence": 0.78,
+    "reason": "Most distinctive public symbol generate_template among 6."
+   },
+   {
+    "path": "examples/webpylike/example.py",
+    "proposed_path": "examples/webpylike/about.py",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol about."
+   },
+   {
+    "path": "src/werkzeug/_internal.py",
+    "proposed_path": "src/werkzeug/t.py",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol T."
+   },
+   {
+    "path": "src/werkzeug/middleware/shared_data.py",
+    "proposed_path": "src/werkzeug/middleware/shared_data_middleware.py",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol SharedDataMiddleware."
+   },
+   {
+    "path": "src/werkzeug/sansio/utils.py",
+    "proposed_path": "src/werkzeug/sansio/host_is_trusted.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol host_is_trusted among 3."
+   },
+   {
+    "path": "src/werkzeug/test.py",
+    "proposed_path": "src/werkzeug/stream_encode_multipart.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol stream_encode_multipart among 7."
+   },
+   {
+    "path": "src/werkzeug/utils.py",
+    "proposed_path": "src/werkzeug/cached_property.py",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol cached_property among 8."
+   }
+  ],
+  "apply_returncode": 0,
+  "git_renames": 20,
+  "renames_with_edits": 12,
+  "files_modified_in_place": 71,
+  "lines_added": 229,
+  "lines_deleted": 229,
+  "tracked_text_lines": 49217,
+  "map_bytes_orig": 9795,
+  "map_bytes_renamed": 9907,
+  "map_rows_orig": 124
+ },
+ "got": {
+  "plan_items": 2,
+  "plan_files": 2,
+  "plan_dirs": 0,
+  "path_map": [
+   {
+    "from": "test/helpers.ts",
+    "to": "test/second-error.ts"
+   },
+   {
+    "from": "test/helpers/test.ts",
+    "to": "test/helpers/run-test-skipping.ts"
+   }
+  ],
+  "proposals": [
+   {
+    "path": "test/helpers.ts",
+    "proposed_path": "test/second-error.ts",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol secondError among 2."
+   },
+   {
+    "path": "test/helpers/test.ts",
+    "proposed_path": "test/helpers/run-test-skipping.ts",
+    "kind": "file",
+    "confidence": 0.64,
+    "reason": "Most distinctive public symbol runTestSkipping among 10."
+   }
+  ],
+  "apply_returncode": 0,
+  "git_renames": 2,
+  "renames_with_edits": 0,
+  "files_modified_in_place": 0,
+  "lines_added": 0,
+  "lines_deleted": 0,
+  "tracked_text_lines": 89234,
+  "map_bytes_orig": 15421,
+  "map_bytes_renamed": 15439,
+  "map_rows_orig": 194
+ },
+ "messy_shop": {
+  "plan_items": 12,
+  "plan_files": 9,
+  "plan_dirs": 3,
+  "path_map": [
+   {
+    "from": "shop/helpers.py",
+    "to": "shop/calculate_invoice_tax.py"
+   },
+   {
+    "from": "shop/lib/__init__.py",
+    "to": "shop/invoice/__init__.py"
+   },
+   {
+    "from": "shop/lib/data.py",
+    "to": "shop/invoice/parse_invoice_csv.py"
+   },
+   {
+    "from": "shop/lib/file.py",
+    "to": "shop/invoice/sum_invoice_totals.py"
+   },
+   {
+    "from": "shop/misc/__init__.py",
+    "to": "shop/billing/__init__.py"
+   },
+   {
+    "from": "shop/misc/stuff2.py",
+    "to": "shop/billing/send_password_reset_email.py"
+   },
+   {
+    "from": "shop/misc/tmp.py",
+    "to": "shop/billing/apply_discount_code.py"
+   },
+   {
+    "from": "shop/utils.py",
+    "to": "shop/verify_stripe_webhook_signature.py"
+   },
+   {
+    "from": "web/helpers.js",
+    "to": "web/calculate-cart-total.js"
+   },
+   {
+    "from": "web/misc/file2.ts",
+    "to": "web/checkout/format-currency.ts"
+   },
+   {
+    "from": "web/misc/stuff.ts",
+    "to": "web/checkout/validate-coupon-code.ts"
+   },
+   {
+    "from": "shop/lib",
+    "to": "shop/invoice"
+   },
+   {
+    "from": "shop/misc",
+    "to": "shop/billing"
+   },
+   {
+    "from": "web/misc",
+    "to": "web/checkout"
+   }
+  ],
+  "proposals": [
+   {
+    "path": "shop/lib",
+    "proposed_path": "shop/invoice",
+    "kind": "directory",
+    "confidence": 0.9,
+    "reason": "Shared token invoice appears in 3 of 3 files."
+   },
+   {
+    "path": "shop/misc",
+    "proposed_path": "shop/billing",
+    "kind": "directory",
+    "confidence": 0.9,
+    "reason": "Shared token billing appears in 3 of 3 files."
+   },
+   {
+    "path": "web/misc",
+    "proposed_path": "web/checkout",
+    "kind": "directory",
+    "confidence": 0.9,
+    "reason": "Shared token checkout appears in 2 of 2 files."
+   },
+   {
+    "path": "shop/helpers.py",
+    "proposed_path": "shop/calculate_invoice_tax.py",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol calculate_invoice_tax."
+   },
+   {
+    "path": "shop/lib/data.py",
+    "proposed_path": "shop/invoice/parse_invoice_csv.py",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol parse_invoice_csv."
+   },
+   {
+    "path": "shop/lib/file.py",
+    "proposed_path": "shop/invoice/sum_invoice_totals.py",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol sum_invoice_totals."
+   },
+   {
+    "path": "shop/misc/stuff2.py",
+    "proposed_path": "shop/billing/send_password_reset_email.py",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol send_password_reset_email."
+   },
+   {
+    "path": "shop/misc/tmp.py",
+    "proposed_path": "shop/billing/apply_discount_code.py",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol apply_discount_code."
+   },
+   {
+    "path": "shop/utils.py",
+    "proposed_path": "shop/verify_stripe_webhook_signature.py",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol verify_stripe_webhook_signature."
+   },
+   {
+    "path": "web/helpers.js",
+    "proposed_path": "web/calculate-cart-total.js",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol calculateCartTotal."
+   },
+   {
+    "path": "web/misc/file2.ts",
+    "proposed_path": "web/checkout/format-currency.ts",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol formatCurrency."
+   },
+   {
+    "path": "web/misc/stuff.ts",
+    "proposed_path": "web/checkout/validate-coupon-code.ts",
+    "kind": "file",
+    "confidence": 0.91,
+    "reason": "Single public symbol validateCouponCode."
+   }
+  ],
+  "apply_returncode": 0,
+  "git_renames": 11,
+  "renames_with_edits": 1,
+  "files_modified_in_place": 5,
+  "lines_added": 14,
+  "lines_deleted": 14,
+  "tracked_text_lines": 165,
+  "map_bytes_orig": 1490,
+  "map_bytes_renamed": 1663,
+  "map_rows_orig": 19
+ }
+}

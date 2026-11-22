@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "backend": "none",
+  "root": "/workspace/dirindex-work/got/renamed",
+  "items": [
+    {
+      "path": "test/helpers.ts",
+      "kind": "file",
+      "language": "typescript",
+      "current_name": "helpers.ts",
+      "proposed_name": "second-error.ts",
+      "proposed_path": "test/second-error.ts",
+      "reason": "Most distinctive public symbol secondError among 2.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "typescript",
+        "docstring": "",
+        "symbols": [
+          {
+            "name": "error",
+            "kind": "const",
+            "exported": false
+          },
+          {
+            "name": "secondError",
+            "kind": "const",
+            "exported": false
+          }
+        ],
+        "imports": [
+          "node:assert/strict",
+          "../source/index.js",
+          "./helpers/test.js",
+          "./helpers/rejects.js",
+          "./helpers/with-server.js",
+          "./helpers/invalid-url.js"
+        ],
+        "comments": [],
+        "excerpt": "import assert from 'node:assert/strict';\nimport got, {HTTPError} from '../source/index.js';\nimport test from './helpers/test.js';\nimport {rejects} from './helpers/rejects.js';\nimport withServer from './helpers/with-server.js';\nimport invalidUrl from './helpers/invalid-url.js';\n\ntest('works', withServer, async (_t, server) => {\n\tserver.get('/', (_request, response) => {\n\t\tresponse.end('ok');\n\t});\n\n\tserver.get('/404', (_request, response) => {\n\t\tresponse.statusCode = 404;\n\t\tresponse.end('not found');\n\t});\n\n\tconst {body} = await got.get(server.url);\n\tassert.strictEqual(body, 'ok');\n\n\tconst error = await rejects(got.get(`${server.url}/404`), HTTPError);\n\tassert.strictEqual(error?.response.body, 'not found');\n\n\tconst secondError = await rejects(got.get('.com', {retry: {limit: 0}}));\n\tinvalidUrl"
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "test/helpers/test.ts",
+      "kind": "file",
+      "language": "typescript",
+      "current_name": "test.ts",
+      "proposed_name": "run-test-skipping.ts",
+      "proposed_path": "test/helpers/run-test-skipping.ts",
+      "reason": "Most distinctive public symbol runTestSkipping among 10.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "typescript",
+        "docstring": "Thin compatibility layer over the built-in runner. `node:test` has no macro support, but most of this suite needs a server, a prepared `got` instance and sometimes fake timers injected into the test body. This module keeps those call sites on the `test('title', macro, async (t, server, got) => {})` shape while the assertions themselves use `node:assert` directly. The context handed to a test body ",
+        "symbols": [
+          {
+            "name": "after",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "runTest",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "runTest",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "runTest",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "runTest",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "runTest",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "runTest",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "runTestSkipping",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "runTestSkipping",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "runTestSkipping",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "runTestSkipping",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "runTestSkipping",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "runTestSkipping",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "failingTest",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "failingTest",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "failingTest",
+            "kind": "function",
+            "exported": false
+          }
+        ],
+        "imports": [
+          "node:test"
+        ],
+        "comments": [
+          "Thin compatibility layer over the built-in runner. `node:test` has no macro support, but most of this suite needs a server, a prepared `got` instance and sometimes fake timers injected into the test body. This module keeps those call sites on the `test('title', macro, async (t, server, got) => {})` shape while the assertions themselves use `node:assert` directly. The context handed to a test body is the real `node:test` context, so `t.after`, `t.diagnostic` and mock tracking behave natively.",
+          "A test body. It receives the runner context first, then whatever the macro injects. The extra parameters are the macro's own, so they stay inferred at the call site rather than degrading to `any`.",
+          "The macro protocol: it receives the runner context followed by the test body, and is free to set up and tear down around it. A macro is also callable directly, as `withServer(t, body)`, which is how a test nests one server inside another.",
+          "A macro that supplies the test body itself instead of receiving one, so the registration passes the macro only its own arguments. `register` calls the first function after the title with the context followed by those arguments, which is the same call for both macro kinds.",
+          "Runner options. They go before the macro: `test(title, {timeout}, macro, body)`.",
+          "A macro is a function, so it cannot be told apart from a body by type alone. The runner only ever calls it, so the distinction only matters for the parameter types, and those line up either way.",
+          "Registers a test. The overloads are what give each test body its parameter types. A macro declares the arguments it injects, so a macro call infers its body from that; without a macro the body only takes the context, so its own signature is the only source of types.",
+          "A macro that carries out the assertion itself takes its own arguments rather than a body, so the arguments are bound contextually here."
+        ],
+        "excerpt": "/**\nThin compatibility layer over the built-in runner.\n\n`node:test` has no macro support, but most of this suite needs a server, a prepared `got` instance and\nsometimes fake timers injected into the test body. This module keeps those call sites on the\n`test('title', macro, async (t, server, got) => {})` shape while the assertions themselves use\n`node:assert` directly.\n\nThe context handed to a test body is the real `node:test` context, so `t.after`, `t.diagnostic` and\nmock tracking behave natively.\n*/\n\nimport {\n\ttest as nodeTest,\n\tbefore,\n\tafterEach,\n\ttype TestContext,\n} from 'node:test';\n\n/**\nA test body. It receives the runner context first, then whatever the macro injects.\n\nThe extra parameters are the macro's own, so they stay inferred at the call site rather than\ndegrading to `any`.\n*/"
+      },
+      "extra_tokens": [
+        "macro",
+        "runner",
+        "body",
+        "title"
+      ]
+    }
+  ],
+  "path_map": [
+    {
+      "from": "test/helpers.ts",
+      "to": "test/second-error.ts"
+    },
+    {
+      "from": "test/helpers/test.ts",
+      "to": "test/helpers/run-test-skipping.ts"
+    }
+  ],
+  "warnings": [],
+  "skipped": [
+    {
+      "path": "benchmark/index.ts",
+      "reason": "protected file name"
+    },
+    {
+      "path": "source/as-promise/index.ts",
+      "reason": "protected file name"
+    },
+    {
+      "path": "source/core/index.ts",
+      "reason": "protected file name"
+    },
+    {
+      "path": "source/index.ts",
+      "reason": "protected file name"
+    },
+    {
+      "path": "test/fixtures/ok",
+      "reason": "no specific name cleared the confidence threshold"
+    }
+  ]
+}

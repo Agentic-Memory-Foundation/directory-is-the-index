@@ -1,0 +1,154 @@
+{
+ "click": {
+  "deps_rc": 0,
+  "orig": {
+   "rc": 1,
+   "failed": 24,
+   "passed": 2604,
+   "skipped": 24,
+   "xfailed": 1,
+   "summary": "24 failed, 2604 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.38s"
+  },
+  "renamed": {
+   "rc": 1,
+   "failed": 1357,
+   "passed": 1205,
+   "skipped": 24,
+   "xfailed": 1,
+   "errors": 1,
+   "summary": "1357 failed, 1205 passed, 24 skipped, 31000 deselected, 1 xfailed, 1 error in 42.40s"
+  }
+ },
+ "marshmallow": {
+  "deps_rc": 0,
+  "orig": {
+   "rc": 0,
+   "passed": 1192,
+   "summary": "1192 passed in 0.71s"
+  },
+  "renamed": {
+   "rc": 0,
+   "passed": 1192,
+   "summary": "1192 passed in 0.74s"
+  }
+ },
+ "arrow": {
+  "deps_rc": 0,
+  "orig": {
+   "rc": 0,
+   "passed": 1904,
+   "summary": "1904 passed, 1 warning in 4.52s"
+  },
+  "renamed": {
+   "rc": 0,
+   "passed": 1904,
+   "summary": "1904 passed, 1 warning in 3.79s"
+  }
+ },
+ "rich": {
+  "deps_rc": 0,
+  "orig": {
+   "rc": 0,
+   "passed": 956,
+   "skipped": 25,
+   "summary": "956 passed, 25 skipped in 4.23s"
+  },
+  "renamed": {
+   "rc": 0,
+   "passed": 956,
+   "skipped": 25,
+   "summary": "956 passed, 25 skipped in 4.33s"
+  }
+ },
+ "werkzeug": {
+  "deps_rc": 0,
+  "orig": {
+   "rc": 0,
+   "passed": 1016,
+   "summary": "1016 passed in 7.37s"
+  },
+  "renamed": {
+   "rc": 0,
+   "passed": 1016,
+   "summary": "1016 passed in 7.34s"
+  }
+ },
+ "requests": {
+  "deps_rc": 0,
+  "orig": {
+   "rc": 1,
+   "failed": 6,
+   "passed": 613,
+   "skipped": 15,
+   "xfailed": 1,
+   "summary": "6 failed, 613 passed, 15 skipped, 1 xfailed, 18 warnings in 298.46s (0:04:58)"
+  },
+  "renamed": {
+   "rc": 1,
+   "failed": 6,
+   "passed": 613,
+   "skipped": 15,
+   "xfailed": 1,
+   "summary": "6 failed, 613 passed, 15 skipped, 1 xfailed, 18 warnings in 298.37s (0:04:58)"
+  }
+ },
+ "httpx": {
+  "deps_rc": 0,
+  "orig": {
+   "rc": 0,
+   "passed": 1417,
+   "skipped": 1,
+   "summary": "1417 passed, 1 skipped in 4.45s"
+  },
+  "renamed": {
+   "rc": 1,
+   "failed": 1,
+   "passed": 1416,
+   "skipped": 1,
+   "summary": "1 failed, 1416 passed, 1 skipped in 4.46s"
+  }
+ },
+ "express": {
+  "orig": {
+   "rc": 0,
+   "passed": 1290,
+   "summary": "node:586924) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities. (Use `node --trace-deprecation ...` to show where the warning was created)"
+  },
+  "renamed": {
+   "rc": 1,
+   "passed": 1289,
+   "failed": 1,
+   "summary": "node:586978) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities. (Use `node --trace-deprecation ...` to show where the warning was created)"
+  }
+ },
+ "axios": {
+  "orig": {
+   "rc": 1,
+   "passed": 1799,
+   "failed": 1,
+   "summary": "    1301|       // `cause` must be non-enumerable so own-property serialization \u2026  \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+  },
+  "renamed": {
+   "rc": 1,
+   "passed": 1799,
+   "failed": 1,
+   "summary": "    1301|       // `cause` must be non-enumerable so own-property serialization \u2026  \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+  }
+ },
+ "got": {
+  "orig": {
+   "rc": 1,
+   "passed": 3707,
+   "failed": 4,
+   "skipped": 4,
+   "summary": "    operator: 'match',     diff: 'simple'   }"
+  },
+  "renamed": {
+   "rc": 1,
+   "passed": 0,
+   "failed": 124,
+   "skipped": 0,
+   "summary": "test at test/zstd.ts:1:1 \u2716 test/zstd.ts (160.768596ms)   'test failed'"
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "requests": {
+  "n_files": 84,
+  "n_tasks": 30,
+  "tasks_with_renamed_target": 8,
+  "map_feature_rows": 26,
+  "map_bytes": 2927,
+  "repo_bytes": 610929
+ },
+ "click": {
+  "n_files": 158,
+  "n_tasks": 30,
+  "tasks_with_renamed_target": 14,
+  "map_feature_rows": 42,
+  "map_bytes": 4340,
+  "repo_bytes": 1343972
+ },
+ "httpx": {
+  "n_files": 100,
+  "n_tasks": 30,
+  "tasks_with_renamed_target": 6,
+  "map_feature_rows": 24,
+  "map_bytes": 1870,
+  "repo_bytes": 988058
+ },
+ "marshmallow": {
+  "n_files": 92,
+  "n_tasks": 30,
+  "tasks_with_renamed_target": 2,
+  "map_feature_rows": 20,
+  "map_bytes": 2061,
+  "repo_bytes": 805898
+ },
+ "arrow": {
+  "n_files": 44,
+  "n_tasks": 30,
+  "tasks_with_renamed_target": 2,
+  "map_feature_rows": 12,
+  "map_bytes": 1563,
+  "repo_bytes": 765191
+ },
+ "rich": {
+  "n_files": 516,
+  "n_tasks": 30,
+  "tasks_with_renamed_target": 0,
+  "map_feature_rows": 147,
+  "map_bytes": 9460,
+  "repo_bytes": 3899688
+ },
+ "axios": {
+  "n_files": 487,
+  "n_tasks": 30,
+  "tasks_with_renamed_target": 13,
+  "map_feature_rows": 139,
+  "map_bytes": 14757,
+  "repo_bytes": 3803472
+ },
+ "express": {
+  "n_files": 177,
+  "n_tasks": 14,
+  "tasks_with_renamed_target": 14,
+  "map_feature_rows": 142,
+  "map_bytes": 9409,
+  "repo_bytes": 717875
+ },
+ "werkzeug": {
+  "n_files": 254,
+  "n_tasks": 30,
+  "tasks_with_renamed_target": 4,
+  "map_feature_rows": 101,
+  "map_bytes": 9796,
+  "repo_bytes": 1586032
+ },
+ "got": {
+  "n_files": 214,
+  "n_tasks": 20,
+  "tasks_with_renamed_target": 0,
+  "map_feature_rows": 183,
+  "map_bytes": 15422,
+  "repo_bytes": 2798092
+ }
+}

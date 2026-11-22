@@ -1,0 +1,368 @@
+{
+ "requests": {
+  "paths_moved": 3,
+  "files_touched": 12,
+  "proposals_files": 3,
+  "proposals_dirs": 0,
+  "content_rewritten": 10,
+  "lines_changed": 14,
+  "tracked_text_lines": 18166,
+  "blame_lines_to_rename_commit": 14,
+  "history_plain_mean": 1.0,
+  "history_follow_mean": 102.33333333333333,
+  "history_orig_mean": 101.33333333333333,
+  "stale_refs": 0,
+  "stale_examples": [],
+  "manifest_dir_refs": [],
+  "public_module_renames": [
+   "src/requests/utils.py -> src/requests/stream_decode_response_unicode.py"
+  ],
+  "multi_symbol_names": [
+   "src/requests/utils.py -> src/requests/stream_decode_response_unicode.py"
+  ]
+ },
+ "click": {
+  "paths_moved": 5,
+  "files_touched": 26,
+  "proposals_files": 5,
+  "proposals_dirs": 0,
+  "content_rewritten": 22,
+  "lines_changed": 94,
+  "tracked_text_lines": 40260,
+  "blame_lines_to_rename_commit": 94,
+  "history_plain_mean": 1.0,
+  "history_follow_mean": 124.2,
+  "history_orig_mean": 123.2,
+  "stale_refs": 0,
+  "stale_examples": [],
+  "manifest_dir_refs": [],
+  "public_module_renames": [
+   "src/click/core.py -> src/click/augment_usage_errors.py",
+   "src/click/utils.py -> src/click/format_filename.py"
+  ],
+  "multi_symbol_names": [
+   "src/click/core.py -> src/click/augment_usage_errors.py",
+   "src/click/utils.py -> src/click/format_filename.py"
+  ]
+ },
+ "httpx": {
+  "paths_moved": 20,
+  "files_touched": 33,
+  "proposals_files": 9,
+  "proposals_dirs": 1,
+  "content_rewritten": 17,
+  "lines_changed": 21,
+  "tracked_text_lines": 33186,
+  "blame_lines_to_rename_commit": 21,
+  "history_plain_mean": 1.0,
+  "history_follow_mean": 48.35,
+  "history_orig_mean": 47.35,
+  "stale_refs": 30,
+  "stale_examples": [
+   {
+    "old": "docs/advanced/clients.md",
+    "file": "docs/async.md"
+   },
+   {
+    "old": "docs/advanced/clients.md",
+    "file": "docs/compatibility.md"
+   },
+   {
+    "old": "docs/advanced/clients.md",
+    "file": "mkdocs.yml"
+   },
+   {
+    "old": "docs/index.md",
+    "file": "mkdocs.yml"
+   },
+   {
+    "old": "httpx/_transports/base.py",
+    "file": "CHANGELOG.md"
+   }
+  ],
+  "manifest_dir_refs": [],
+  "public_module_renames": [
+   "httpx/_transports/base.py -> httpx/_transports/async_base_transport.py",
+   "httpx/_transports/default.py -> httpx/_transports/map_httpcore_exceptions.py"
+  ],
+  "multi_symbol_names": [
+   "httpx/_client.py -> httpx/bound_sync_stream.py",
+   "httpx/_main.py -> httpx/print_response_headers.py",
+   "httpx/_transports/default.py -> httpx/_transports/map_httpcore_exceptions.py",
+   "httpx/_utils.py -> httpx/peek_filelike_length.py"
+  ]
+ },
+ "marshmallow": {
+  "paths_moved": 3,
+  "files_touched": 13,
+  "proposals_files": 3,
+  "proposals_dirs": 0,
+  "content_rewritten": 10,
+  "lines_changed": 10,
+  "tracked_text_lines": 23626,
+  "blame_lines_to_rename_commit": 10,
+  "history_plain_mean": 1.0,
+  "history_follow_mean": 84.0,
+  "history_orig_mean": 83.0,
+  "stale_refs": 2,
+  "stale_examples": [
+   {
+    "old": "docs/_static/custom.css",
+    "file": "docs/conf.py"
+   },
+   {
+    "old": "src/marshmallow/utils.py",
+    "file": "CHANGELOG.rst"
+   }
+  ],
+  "manifest_dir_refs": [],
+  "public_module_renames": [
+   "src/marshmallow/utils.py -> src/marshmallow/timedelta_to_microseconds.py"
+  ],
+  "multi_symbol_names": [
+   "src/marshmallow/utils.py -> src/marshmallow/timedelta_to_microseconds.py",
+   "tests/base.py -> tests/hair_color_enum.py"
+  ]
+ },
+ "arrow": {
+  "paths_moved": 2,
+  "files_touched": 10,
+  "proposals_files": 2,
+  "proposals_dirs": 0,
+  "content_rewritten": 8,
+  "lines_changed": 8,
+  "tracked_text_lines": 21964,
+  "blame_lines_to_rename_commit": 8,
+  "history_plain_mean": 1.0,
+  "history_follow_mean": 24.0,
+  "history_orig_mean": 23.0,
+  "stale_refs": 0,
+  "stale_examples": [],
+  "manifest_dir_refs": [],
+  "public_module_renames": [
+   "arrow/util.py -> arrow/iso_to_gregorian.py"
+  ],
+  "multi_symbol_names": [
+   "arrow/util.py -> arrow/iso_to_gregorian.py"
+  ]
+ },
+ "rich": {
+  "paths_moved": 1,
+  "files_touched": 3,
+  "proposals_files": 1,
+  "proposals_dirs": 0,
+  "content_rewritten": 2,
+  "lines_changed": 2,
+  "tracked_text_lines": 70488,
+  "blame_lines_to_rename_commit": 2,
+  "history_plain_mean": 1.0,
+  "history_follow_mean": 34.0,
+  "history_orig_mean": 33.0,
+  "stale_refs": 0,
+  "stale_examples": [],
+  "manifest_dir_refs": [],
+  "public_module_renames": [
+   "rich/bar.py -> rich/begin_block_elements.py"
+  ],
+  "multi_symbol_names": []
+ },
+ "axios": {
+  "paths_moved": 11,
+  "files_touched": 61,
+  "proposals_files": 11,
+  "proposals_dirs": 0,
+  "content_rewritten": 50,
+  "lines_changed": 50,
+  "tracked_text_lines": 104241,
+  "blame_lines_to_rename_commit": 50,
+  "history_plain_mean": 1.0,
+  "history_follow_mean": 15.363636363636363,
+  "history_orig_mean": 14.363636363636363,
+  "stale_refs": 14,
+  "stale_examples": [
+   {
+    "old": "docs/scripts/utils.js",
+    "file": "lib/is-spec-compliant-form.js"
+   },
+   {
+    "old": "docs/scripts/utils.js",
+    "file": "package.json"
+   },
+   {
+    "old": "examples/abort-controller/index.html",
+    "file": "CHANGELOG.md"
+   },
+   {
+    "old": "examples/abort-controller/index.html",
+    "file": "examples/server.js"
+   },
+   {
+    "old": "examples/abort-controller/index.html",
+    "file": "sandbox/server.js"
+   }
+  ],
+  "manifest_dir_refs": [],
+  "public_module_renames": [
+   "lib/utils.js -> lib/is-spec-compliant-form.js",
+   "lib/platform/common/utils.js -> lib/platform/common/has-standard-browser-web-worker-env.js",
+   "sandbox/client.js -> sandbox/handle-failure.js"
+  ],
+  "multi_symbol_names": [
+   "lib/utils.js -> lib/is-spec-compliant-form.js"
+  ]
+ },
+ "express": {
+  "paths_moved": 13,
+  "files_touched": 34,
+  "proposals_files": 8,
+  "proposals_dirs": 1,
+  "content_rewritten": 25,
+  "lines_changed": 33,
+  "tracked_text_lines": 26952,
+  "blame_lines_to_rename_commit": 33,
+  "history_plain_mean": 1.0,
+  "history_follow_mean": 94.15384615384616,
+  "history_orig_mean": 93.15384615384616,
+  "stale_refs": 4,
+  "stale_examples": [
+   {
+    "old": "examples/markdown/views/index.md",
+    "file": "examples/view-constructor/index.js"
+   },
+   {
+    "old": "examples/search/public/client.js",
+    "file": "examples/search/index.js"
+   },
+   {
+    "old": "examples/search/public/client.js",
+    "file": "examples/search/public/index.html"
+   },
+   {
+    "old": "test/app.js",
+    "file": "examples/static-files/index.js"
+   }
+  ],
+  "manifest_dir_refs": [
+   {
+    "dir": "lib",
+    "manifest": "package.json"
+   }
+  ],
+  "public_module_renames": [
+   "lib/application.js -> christopher/application.js",
+   "lib/utils.js -> christopher/create-e-tag-generator.js",
+   "lib/express.js -> christopher/express.js",
+   "lib/request.js -> christopher/request.js",
+   "lib/response.js -> christopher/response.js",
+   "lib/view.js -> christopher/view.js"
+  ],
+  "multi_symbol_names": [
+   "lib/utils.js -> christopher/create-e-tag-generator.js",
+   "test/app.js -> test/fallback.js",
+   "test/support/utils.js -> test/support/get-major-version.js"
+  ]
+ },
+ "werkzeug": {
+  "paths_moved": 20,
+  "files_touched": 91,
+  "proposals_files": 17,
+  "proposals_dirs": 1,
+  "content_rewritten": 83,
+  "lines_changed": 229,
+  "tracked_text_lines": 47151,
+  "blame_lines_to_rename_commit": 229,
+  "history_plain_mean": 1.0,
+  "history_follow_mean": 99.55,
+  "history_orig_mean": 98.55,
+  "stale_refs": 4,
+  "stale_examples": [
+   {
+    "old": "examples/couchy/templates/new.html",
+    "file": "examples/couchy/views.py"
+   },
+   {
+    "old": "examples/couchy/templates/new.html",
+    "file": "examples/shorty/views.py"
+   },
+   {
+    "old": "examples/shorty/templates/new.html",
+    "file": "examples/couchy/views.py"
+   },
+   {
+    "old": "examples/shorty/templates/new.html",
+    "file": "examples/shorty/views.py"
+   }
+  ],
+  "manifest_dir_refs": [],
+  "public_module_renames": [
+   "src/werkzeug/utils.py -> src/werkzeug/cached_property.py",
+   "src/werkzeug/middleware/shared_data.py -> src/werkzeug/middleware/shared_data_middleware.py",
+   "src/werkzeug/wrappers/request.py -> src/werkzeug/mixins/request.py",
+   "src/werkzeug/wrappers/response.py -> src/werkzeug/mixins/response.py",
+   "src/werkzeug/sansio/utils.py -> src/werkzeug/sansio/host_is_trusted.py",
+   "src/werkzeug/test.py -> src/werkzeug/stream_encode_multipart.py"
+  ],
+  "multi_symbol_names": [
+   "examples/coolmagic/utils.py -> examples/coolmagic/threaded_request.py",
+   "examples/couchy/utils.py -> examples/couchy/get_random_uid.py",
+   "examples/plnt/utils.py -> examples/plnt/strip_tags.py",
+   "examples/shorty/utils.py -> examples/shorty/get_random_uid.py",
+   "examples/simplewiki/utils.py -> examples/simplewiki/generate_template.py",
+   "src/werkzeug/test.py -> src/werkzeug/stream_encode_multipart.py",
+   "src/werkzeug/utils.py -> src/werkzeug/cached_property.py"
+  ]
+ },
+ "got": {
+  "paths_moved": 2,
+  "files_touched": 2,
+  "proposals_files": 2,
+  "proposals_dirs": 0,
+  "content_rewritten": 0,
+  "lines_changed": 0,
+  "tracked_text_lines": 89186,
+  "blame_lines_to_rename_commit": 0,
+  "history_plain_mean": 1.0,
+  "history_follow_mean": 22.5,
+  "history_orig_mean": 21.5,
+  "stale_refs": 1,
+  "stale_examples": [
+   {
+    "old": "test/helpers/test.ts",
+    "file": ".github/ISSUE_TEMPLATE/1-bug-report.md"
+   }
+  ],
+  "manifest_dir_refs": [],
+  "public_module_renames": [],
+  "multi_symbol_names": [
+   "test/helpers/test.ts -> test/helpers/run-test-skipping.ts"
+  ]
+ },
+ "messy_shop": {
+  "paths_moved": 11,
+  "files_touched": 16,
+  "proposals_files": 9,
+  "proposals_dirs": 3,
+  "content_rewritten": 6,
+  "lines_changed": 14,
+  "tracked_text_lines": 159,
+  "blame_lines_to_rename_commit": 14,
+  "history_plain_mean": 1.0,
+  "history_follow_mean": 2.0,
+  "history_orig_mean": 1.0,
+  "stale_refs": 0,
+  "stale_examples": [],
+  "manifest_dir_refs": [],
+  "public_module_renames": [
+   "shop/misc/tmp.py -> shop/billing/apply_discount_code.py",
+   "shop/misc/stuff2.py -> shop/billing/send_password_reset_email.py",
+   "shop/helpers.py -> shop/calculate_invoice_tax.py",
+   "shop/lib/data.py -> shop/invoice/parse_invoice_csv.py",
+   "shop/lib/file.py -> shop/invoice/sum_invoice_totals.py",
+   "shop/utils.py -> shop/verify_stripe_webhook_signature.py",
+   "web/helpers.js -> web/calculate-cart-total.js",
+   "web/misc/file2.ts -> web/checkout/format-currency.ts",
+   "web/misc/stuff.ts -> web/checkout/validate-coupon-code.ts"
+  ],
+  "multi_symbol_names": []
+ }
+}

@@ -1,0 +1,721 @@
+{
+  "version": 1,
+  "backend": "none",
+  "root": "/workspace/dirindex-work/httpx/renamed",
+  "items": [
+    {
+      "path": "tests/client",
+      "kind": "directory",
+      "language": "python",
+      "current_name": "client",
+      "proposed_name": "request",
+      "proposed_path": "tests/request",
+      "reason": "Shared token request appears in 8 of 11 files.",
+      "confidence": 0.79,
+      "signals": null,
+      "extra_tokens": []
+    },
+    {
+      "path": "docs/advanced/clients.md",
+      "kind": "file",
+      "language": "markdown",
+      "current_name": "clients.md",
+      "proposed_name": "why.md",
+      "proposed_path": "docs/advanced/why.md",
+      "reason": "Keywords from the file text: why.",
+      "confidence": 0.52,
+      "signals": {
+        "language": "markdown",
+        "docstring": "Why use a Client?",
+        "symbols": [],
+        "imports": [],
+        "comments": [],
+        "excerpt": "!!! hint\n    If you are coming from Requests, `httpx.Client()` is what you can use instead of `requests.Session()`.\n\n## Why use a Client?\n\n!!! note \"TL;DR\"\n    If you do anything more than experimentation, one-off scripts, or prototypes, then you should use a `Client` instance.\n\n**More efficient usage of network resources**\n\nWhen you make requests using the top-level API as documented in the [Quickstart](../quickstart.md) guide, HTTPX has to establish a new connection _for every single request_ (connections are not reused). As the number of requests to a host increases, this quickly becomes inefficient.\n\nOn the other hand, a `Client` instance uses [HTTP connection pooling](https://en.wikipedia.org/wiki/HTTP_persistent_connection). This means that when you make several requests to the same "
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "docs/index.md",
+      "kind": "file",
+      "language": "markdown",
+      "current_name": "index.md",
+      "proposed_name": "command_dependency_line.md",
+      "proposed_path": "docs/command_dependency_line.md",
+      "reason": "Keywords from the file text: command, dependency, line.",
+      "confidence": 0.58,
+      "signals": {
+        "language": "markdown",
+        "docstring": "The command line client is an optional dependency.",
+        "symbols": [],
+        "imports": [],
+        "comments": [],
+        "excerpt": "<p align=\"center\" style=\"margin: 0 0 10px\">\n  <img width=\"350\" height=\"208\" src=\"https://raw.githubusercontent.com/encode/httpx/master/docs/img/butterfly.png\" alt='HTTPX'>\n</p>\n\n<h1 align=\"center\" style=\"font-size: 3rem; margin: -15px 0\">\nHTTPX\n</h1>\n\n---\n\n<div align=\"center\">\n<p>\n<a href=\"https://github.com/encode/httpx/actions\">\n    <img src=\"https://github.com/encode/httpx/workflows/Test%20Suite/badge.svg\" alt=\"Test Suite\">\n</a>\n<a href=\"https://pypi.org/project/httpx/\">\n    <img src=\"https://badge.fury.io/py/httpx.svg\" alt=\"Package version\">\n</a>\n</p>\n\n<em>A next-generation HTTP client for Python.</em>\n</div>\n\nHTTPX is a fully featured HTTP client for Python 3, which provides sync and async APIs, and support for both HTTP/1.1 and HTTP/2.\n\n---\n\nInstall HTTPX using pip:\n\n```shell\n$ pip i"
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "httpx/_client.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "_client.py",
+      "proposed_name": "bound_sync_stream.py",
+      "proposed_path": "httpx/bound_sync_stream.py",
+      "reason": "Most distinctive public symbol BoundSyncStream among 5.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "pragma: no cover",
+        "symbols": [
+          {
+            "name": "T",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "U",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_is_https_redirect",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_port_or_default",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "_same_origin",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "UseClientDefault",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "USE_CLIENT_DEFAULT",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "USER_AGENT",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "ACCEPT_ENCODING",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "ClientState",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "BoundSyncStream",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "BoundAsyncStream",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "BaseClient",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "Client",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "AsyncClient",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "__future__",
+          "datetime",
+          "enum",
+          "logging",
+          "time",
+          "typing",
+          "warnings",
+          "contextlib",
+          "types",
+          ".__version__",
+          "._auth",
+          "._config",
+          "._decoders",
+          "._exceptions",
+          "._models",
+          "._status_codes"
+        ],
+        "comments": [
+          "pragma: no cover",
+          "The type annotation for @classmethod and context managers here follows PEP 484",
+          "https://www.python.org/dev/peps/pep-0484/#annotating-instance-and-class-methods",
+          "UNOPENED:",
+          "The client has been instantiated, but has not been used to send a request,",
+          "or been opened by entering the context of a `with` block.",
+          "OPENED:",
+          "The client has either sent a request, or is within a `with` block."
+        ],
+        "excerpt": "from __future__ import annotations\n\nimport datetime\nimport enum\nimport logging\nimport time\nimport typing\nimport warnings\nfrom contextlib import asynccontextmanager, contextmanager\nfrom types import TracebackType\n\nfrom .__version__ import __version__\nfrom ._auth import Auth, BasicAuth, FunctionAuth\nfrom ._config import (\n    DEFAULT_LIMITS,\n    DEFAULT_MAX_REDIRECTS,\n    DEFAULT_TIMEOUT_CONFIG,\n    Limits,\n    Proxy,\n    Timeout,\n)\nfrom ._decoders import SUPPORTED_DECODERS\nfrom ._exceptions import (\n    InvalidURL,\n    RemoteProtocolError,\n    TooManyRedirects,\n    request_context,\n)\nfrom ._models import Cookies, Headers, Request, Response\nfrom ._status_codes import codes\nfrom ._transports.base import AsyncBaseTransport, BaseTransport\nfrom ._transports.default import AsyncHTTPTransport, HTT"
+      },
+      "extra_tokens": [
+        "url",
+        "sending",
+        "timeout",
+        "http"
+      ]
+    },
+    {
+      "path": "httpx/_main.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "_main.py",
+      "proposed_name": "print_response_headers.py",
+      "proposed_path": "httpx/print_response_headers.py",
+      "reason": "Most distinctive public symbol print_response_headers among 13.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "pragma: no cover",
+        "symbols": [
+          {
+            "name": "print_help",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "get_lexer_for_response",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "format_request_headers",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "format_response_headers",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "print_request_headers",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "print_response_headers",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "print_response",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "_PCTRTT",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_PCTRTTT",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "format_certificate",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "trace",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "download_response",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "validate_json",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "validate_auth",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "handle_help",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "main",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "__future__",
+          "functools",
+          "json",
+          "sys",
+          "typing",
+          "click",
+          "pygments.lexers",
+          "pygments.util",
+          "rich.console",
+          "rich.markup",
+          "rich.progress",
+          "rich.syntax",
+          "rich.table",
+          "._client",
+          "._exceptions",
+          "._models"
+        ],
+        "comments": [
+          "pragma: no cover",
+          "pragma: no cover",
+          "pragma: no cover",
+          "pragma: no cover",
+          "pragma: no cover",
+          "pragma: no cover",
+          "pragma: no cover",
+          "pragma: no cover"
+        ],
+        "excerpt": "from __future__ import annotations\n\nimport functools\nimport json\nimport sys\nimport typing\n\nimport click\nimport pygments.lexers\nimport pygments.util\nimport rich.console\nimport rich.markup\nimport rich.progress\nimport rich.syntax\nimport rich.table\n\nfrom ._client import Client\nfrom ._exceptions import RequestError\nfrom ._models import Response\nfrom ._status_codes import codes\n\nif typing.TYPE_CHECKING:\n    import httpcore  # pragma: no cover\n\n\ndef print_help() -> None:\n    console = rich.console.Console()\n\n    console.print(\"[bold]HTTPX :butterfly:\", justify=\"center\")\n    console.print()\n    console.print(\"A next generation HTTP client.\", justify=\"center\")\n    console.print()\n    console.print(\n        \"Usage: [bold]httpx[/bold] [cyan]<URL> [OPTIONS][/cyan] \", justify=\"left\"\n    )\n    console.p"
+      },
+      "extra_tokens": [
+        "cover",
+        "pragma",
+        "format"
+      ]
+    },
+    {
+      "path": "httpx/_transports/base.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "base.py",
+      "proposed_name": "async_base_transport.py",
+      "proposed_path": "httpx/_transports/async_base_transport.py",
+      "reason": "Most distinctive public symbol AsyncBaseTransport among 2.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "pragma: no cover",
+        "symbols": [
+          {
+            "name": "T",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "A",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "BaseTransport",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "AsyncBaseTransport",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "__future__",
+          "typing",
+          "types",
+          ".._models"
+        ],
+        "comments": [
+          "pragma: no cover",
+          "pragma: no cover"
+        ],
+        "excerpt": "from __future__ import annotations\n\nimport typing\nfrom types import TracebackType\n\nfrom .._models import Request, Response\n\nT = typing.TypeVar(\"T\", bound=\"BaseTransport\")\nA = typing.TypeVar(\"A\", bound=\"AsyncBaseTransport\")\n\n__all__ = [\"AsyncBaseTransport\", \"BaseTransport\"]\n\n\nclass BaseTransport:\n    def __enter__(self: T) -> T:\n        return self\n\n    def __exit__(\n        self,\n        exc_type: type[BaseException] | None = None,\n        exc_value: BaseException | None = None,\n        traceback: TracebackType | None = None,\n    ) -> None:\n        self.close()\n\n    def handle_request(self, request: Request) -> Response:\n        \"\"\"\n        Send a single HTTP request and return a response.\n\n        Developers shouldn't typically ever need to call into this API directly,\n        since the C"
+      },
+      "extra_tokens": [
+        "cover",
+        "pragma"
+      ]
+    },
+    {
+      "path": "httpx/_transports/default.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "default.py",
+      "proposed_name": "map_httpcore_exceptions.py",
+      "proposed_path": "httpx/_transports/map_httpcore_exceptions.py",
+      "reason": "Most distinctive public symbol map_httpcore_exceptions among 5.",
+      "confidence": 0.78,
+      "signals": {
+        "language": "python",
+        "docstring": "Custom transports, with nicely configured defaults.\n\nThe following additional keyword arguments are currently supported by httpcore...\n\n* uds: str\n* local_address: str\n* retries: int\n\nExample usages...\n\n# Disable HTTP/2 on a single specific domain.\nmounts = {\n    \"all://\": httpx.HTTPTransport(http2=True),\n    \"all://*example.org\": httpx.HTTPTransport()\n}\n\n# Using advanced httpcore configuration, w",
+        "symbols": [
+          {
+            "name": "T",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "A",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "SOCKET_OPTION",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "HTTPCORE_EXC_MAP",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_load_httpcore_exceptions",
+            "kind": "function",
+            "exported": false
+          },
+          {
+            "name": "map_httpcore_exceptions",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "ResponseStream",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "HTTPTransport",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "AsyncResponseStream",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "AsyncHTTPTransport",
+            "kind": "class",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "__future__",
+          "contextlib",
+          "typing",
+          "types",
+          ".._config",
+          ".._exceptions",
+          ".._models",
+          ".._types",
+          ".._urls",
+          ".base",
+          "ssl",
+          "httpx",
+          "httpcore",
+          "httpcore",
+          "httpcore",
+          "httpcore"
+        ],
+        "comments": [
+          "pragma: no cover",
+          "pragma: no cover",
+          "We want to map to the most specific exception we can find.",
+          "Eg if `exc` is an `httpcore.ReadTimeout`, we want to map to",
+          "`httpx.ReadTimeout`, not just `httpx.TimeoutException`.",
+          "pragma: no cover",
+          "noqa",
+          "pragma: no cover"
+        ],
+        "excerpt": "\"\"\"\nCustom transports, with nicely configured defaults.\n\nThe following additional keyword arguments are currently supported by httpcore...\n\n* uds: str\n* local_address: str\n* retries: int\n\nExample usages...\n\n# Disable HTTP/2 on a single specific domain.\nmounts = {\n    \"all://\": httpx.HTTPTransport(http2=True),\n    \"all://*example.org\": httpx.HTTPTransport()\n}\n\n# Using advanced httpcore configuration, with connection retries.\ntransport = httpx.HTTPTransport(retries=1)\nclient = httpx.Client(transport=transport)\n\n# Using advanced httpcore configuration, with unix domain sockets.\ntransport = httpx.HTTPTransport(uds=\"socket.uds\")\nclient = httpx.Client(transport=transport)\n\"\"\"\n\nfrom __future__ import annotations\n\nimport contextlib\nimport typing\nfrom types import TracebackType\n\nif typing.TYPE_CHEC"
+      },
+      "extra_tokens": [
+        "transport",
+        "http",
+        "httpx",
+        "cover"
+      ]
+    },
+    {
+      "path": "httpx/_utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "_utils.py",
+      "proposed_name": "peek_filelike_length.py",
+      "proposed_path": "httpx/peek_filelike_length.py",
+      "reason": "Most distinctive public symbol peek_filelike_length among 10.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "pragma: no cover",
+        "symbols": [
+          {
+            "name": "primitive_value_to_str",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "get_environment_proxies",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "to_bytes",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "to_str",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "to_bytes_or_str",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "unquote",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "peek_filelike_length",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "URLPattern",
+            "kind": "class",
+            "exported": true
+          },
+          {
+            "name": "is_ipv4_hostname",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "is_ipv6_hostname",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "__future__",
+          "ipaddress",
+          "os",
+          "re",
+          "typing",
+          "urllib.request",
+          "._types",
+          "._urls",
+          "._urls"
+        ],
+        "comments": [
+          "pragma: no cover",
+          "urllib.request.getproxies() falls back on System",
+          "Registry and Config for proxies on Windows and macOS.",
+          "We don't want to propagate non-HTTP proxies into",
+          "our configuration such as 'TRAVIS_APT_PROXY'.",
+          "See https://curl.haxx.se/libcurl/c/CURLOPT_NOPROXY.html for details",
+          "on how names in `NO_PROXY` are handled.",
+          "If NO_PROXY=* is used or if \"*\" occurs as any one of the comma"
+        ],
+        "excerpt": "from __future__ import annotations\n\nimport ipaddress\nimport os\nimport re\nimport typing\nfrom urllib.request import getproxies\n\nfrom ._types import PrimitiveData\n\nif typing.TYPE_CHECKING:  # pragma: no cover\n    from ._urls import URL\n\n\ndef primitive_value_to_str(value: PrimitiveData) -> str:\n    \"\"\"\n    Coerce a primitive data type into a string value.\n\n    Note that we prefer JSON-style 'true'/'false' for boolean values here.\n    \"\"\"\n    if value is True:\n        return \"true\"\n    elif value is False:\n        return \"false\"\n    elif value is None:\n        return \"\"\n    return str(value)\n\n\ndef get_environment_proxies() -> dict[str, str | None]:\n    \"\"\"Gets proxy information from the environment\"\"\"\n\n    # urllib.request.getproxies() falls back on System\n    # Registry and Config for proxies "
+      },
+      "extra_tokens": [
+        "pattern",
+        "com",
+        "matches",
+        "proxy"
+      ]
+    },
+    {
+      "path": "scripts/test",
+      "kind": "file",
+      "language": "text",
+      "current_name": "test",
+      "proposed_name": "bin",
+      "proposed_path": "scripts/bin",
+      "reason": "Keywords from the file text: bin.",
+      "confidence": 0.52,
+      "signals": {
+        "language": "text",
+        "docstring": "!/bin/sh",
+        "symbols": [],
+        "imports": [],
+        "comments": [
+          "!/bin/sh"
+        ],
+        "excerpt": "#!/bin/sh\n\nexport PREFIX=\"\"\nif [ -d 'venv' ] ; then\n    export PREFIX=\"venv/bin/\"\nfi\n\nset -ex\n\nif [ -z $GITHUB_ACTIONS ]; then\n    scripts/check\nfi\n\n${PREFIX}coverage run -m pytest \"$@\"\n\nif [ -z $GITHUB_ACTIONS ]; then\n    scripts/coverage\nfi"
+      },
+      "extra_tokens": []
+    },
+    {
+      "path": "tests/common.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "common.py",
+      "proposed_name": "fixtures_dir.py",
+      "proposed_path": "tests/fixtures_dir.py",
+      "reason": "Most distinctive public symbol FIXTURES_DIR among 2.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "",
+        "symbols": [
+          {
+            "name": "TESTS_DIR",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "FIXTURES_DIR",
+            "kind": "const",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "pathlib"
+        ],
+        "comments": [],
+        "excerpt": "import pathlib\n\nTESTS_DIR = pathlib.Path(__file__).parent\nFIXTURES_DIR = TESTS_DIR / \"fixtures\""
+      },
+      "extra_tokens": []
+    }
+  ],
+  "path_map": [
+    {
+      "from": "docs/advanced/clients.md",
+      "to": "docs/advanced/why.md"
+    },
+    {
+      "from": "docs/index.md",
+      "to": "docs/command_dependency_line.md"
+    },
+    {
+      "from": "httpx/_client.py",
+      "to": "httpx/bound_sync_stream.py"
+    },
+    {
+      "from": "httpx/_main.py",
+      "to": "httpx/print_response_headers.py"
+    },
+    {
+      "from": "httpx/_transports/base.py",
+      "to": "httpx/_transports/async_base_transport.py"
+    },
+    {
+      "from": "httpx/_transports/default.py",
+      "to": "httpx/_transports/map_httpcore_exceptions.py"
+    },
+    {
+      "from": "httpx/_utils.py",
+      "to": "httpx/peek_filelike_length.py"
+    },
+    {
+      "from": "scripts/test",
+      "to": "scripts/bin"
+    },
+    {
+      "from": "tests/client/__init__.py",
+      "to": "tests/request/__init__.py"
+    },
+    {
+      "from": "tests/client/test_async_client.py",
+      "to": "tests/request/test_async_client.py"
+    },
+    {
+      "from": "tests/client/test_auth.py",
+      "to": "tests/request/test_auth.py"
+    },
+    {
+      "from": "tests/client/test_client.py",
+      "to": "tests/request/test_client.py"
+    },
+    {
+      "from": "tests/client/test_cookies.py",
+      "to": "tests/request/test_cookies.py"
+    },
+    {
+      "from": "tests/client/test_event_hooks.py",
+      "to": "tests/request/test_event_hooks.py"
+    },
+    {
+      "from": "tests/client/test_headers.py",
+      "to": "tests/request/test_headers.py"
+    },
+    {
+      "from": "tests/client/test_properties.py",
+      "to": "tests/request/test_properties.py"
+    },
+    {
+      "from": "tests/client/test_proxies.py",
+      "to": "tests/request/test_proxies.py"
+    },
+    {
+      "from": "tests/client/test_queryparams.py",
+      "to": "tests/request/test_queryparams.py"
+    },
+    {
+      "from": "tests/client/test_redirects.py",
+      "to": "tests/request/test_redirects.py"
+    },
+    {
+      "from": "tests/common.py",
+      "to": "tests/fixtures_dir.py"
+    },
+    {
+      "from": "tests/client",
+      "to": "tests/request"
+    }
+  ],
+  "warnings": [],
+  "skipped": [
+    {
+      "path": "docs/css/custom.css",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "httpx/py.typed",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/client/test_client.py",
+      "reason": "test discovery name"
+    },
+    {
+      "path": "tests/test_main.py",
+      "reason": "test discovery name"
+    },
+    {
+      "path": "tests/test_utils.py",
+      "reason": "test discovery name"
+    }
+  ]
+}

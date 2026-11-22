@@ -1,0 +1,16 @@
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+paper.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/

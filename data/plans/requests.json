@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "backend": "none",
+  "root": "/workspace/dirindex-work/requests/renamed",
+  "items": [
+    {
+      "path": "src/requests/_internal_utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "_internal_utils.py",
+      "proposed_name": "unicode_is_ascii.py",
+      "proposed_path": "src/requests/unicode_is_ascii.py",
+      "reason": "Most distinctive public symbol unicode_is_ascii among 2.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "requests._internal_utils\n~~~~~~~~~~~~~~\n\nProvides utility functions that are consumed internally by Requests\nwhich depend on extremely few external helpers (such as compat)",
+        "symbols": [
+          {
+            "name": "_VALID_HEADER_NAME_RE_BYTE",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_VALID_HEADER_NAME_RE_STR",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_VALID_HEADER_VALUE_RE_BYTE",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_VALID_HEADER_VALUE_RE_STR",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_HEADER_VALIDATORS_STR",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_HEADER_VALIDATORS_BYTE",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "HEADER_VALIDATORS",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "to_native_string",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "unicode_is_ascii",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "re",
+          ".compat"
+        ],
+        "comments": [],
+        "excerpt": "\"\"\"\nrequests._internal_utils\n~~~~~~~~~~~~~~\n\nProvides utility functions that are consumed internally by Requests\nwhich depend on extremely few external helpers (such as compat)\n\"\"\"\n\nimport re\n\nfrom .compat import builtin_str\n\n_VALID_HEADER_NAME_RE_BYTE = re.compile(rb\"^[^:\\s][^:\\r\\n]*\\Z\")\n_VALID_HEADER_NAME_RE_STR = re.compile(r\"^[^:\\s][^:\\r\\n]*\\Z\")\n_VALID_HEADER_VALUE_RE_BYTE = re.compile(rb\"^\\S[^\\r\\n]*\\Z|^\\Z\")\n_VALID_HEADER_VALUE_RE_STR = re.compile(r\"^\\S[^\\r\\n]*\\Z|^\\Z\")\n\n_HEADER_VALIDATORS_STR = (_VALID_HEADER_NAME_RE_STR, _VALID_HEADER_VALUE_RE_STR)\n_HEADER_VALIDATORS_BYTE = (_VALID_HEADER_NAME_RE_BYTE, _VALID_HEADER_VALUE_RE_BYTE)\nHEADER_VALIDATORS = {\n    bytes: _HEADER_VALIDATORS_BYTE,\n    str: _HEADER_VALIDATORS_STR,\n}\n\n\ndef to_native_string(string: str | bytes, encoding: str = \"as"
+      },
+      "extra_tokens": [
+        "header",
+        "byte",
+        "validators",
+        "valid"
+      ]
+    },
+    {
+      "path": "src/requests/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "stream_decode_response_unicode.py",
+      "proposed_path": "src/requests/stream_decode_response_unicode.py",
+      "reason": "Most distinctive public symbol stream_decode_response_unicode among 42.",
+      "confidence": 0.64,
+      "signals": {
+        "language": "python",
+        "docstring": "requests.utils\n~~~~~~~~~~~~~~\n\nThis module provides utility functions that are used within Requests\nthat are also useful for external consumption.",
+        "symbols": [
+          {
+            "name": "NETRC_FILES",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "DEFAULT_CA_BUNDLE_PATH",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "DEFAULT_PORTS",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_KT",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "_VT",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "DEFAULT_ACCEPT_ENCODING",
+            "kind": "const",
+            "exported": true
+          },
+          {
+            "name": "dict_to_sequence",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "super_len",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "get_netrc_auth",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "guess_filename",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "extract_zipped_paths",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "atomic_open",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "from_key_val_list",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "to_key_val_list",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "to_key_val_list",
+            "kind": "function",
+            "exported": true
+          },
+          {
+            "name": "to_key_val_list",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "__future__",
+          "codecs",
+          "contextlib",
+          "io",
+          "os",
+          "re",
+          "socket",
+          "struct",
+          "sys",
+          "tempfile",
+          "warnings",
+          "zipfile",
+          "collections",
+          "collections.abc",
+          "typing",
+          "urllib3.util"
+        ],
+        "comments": [
+          "to_native_string is unused here, but imported here for backwards compatibility",
+          "noqa: F401",
+          "type: ignore[attr-defined]  # https://github.com/python/cpython/issues/145331",
+          "Certificate is extracted by certifi when needed.",
+          "Ensure that ', ' is used to preserve previous delimiter behavior.",
+          "provide a proxy_bypass version on Windows without DNS lookups",
+          "ProxyEnable could be REG_SZ or REG_DWORD, normalizing it",
+          "ProxyOverride is almost always a string"
+        ],
+        "excerpt": "\"\"\"\nrequests.utils\n~~~~~~~~~~~~~~\n\nThis module provides utility functions that are used within Requests\nthat are also useful for external consumption.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport codecs\nimport contextlib\nimport io\nimport os\nimport re\nimport socket\nimport struct\nimport sys\nimport tempfile\nimport warnings\nimport zipfile\nfrom collections import OrderedDict\nfrom collections.abc import Generator, Iterable\nfrom typing import (\n    TYPE_CHECKING,\n    Any,\n    Final,\n    TypeVar,\n    cast,\n    overload,\n)\n\nfrom urllib3.util import make_headers, parse_url\n\nfrom . import certs\nfrom .__version__ import __version__\n\n# to_native_string is unused here, but imported here for backwards compatibility\nfrom ._internal_utils import (  # noqa: F401\n    _HEADER_VALIDATORS_BYTE,\n    _HEADER_V"
+      },
+      "extra_tokens": [
+        "rtype",
+        "key",
+        "header",
+        "val"
+      ]
+    },
+    {
+      "path": "tests/utils.py",
+      "kind": "file",
+      "language": "python",
+      "current_name": "utils.py",
+      "proposed_name": "override_environ.py",
+      "proposed_path": "tests/override_environ.py",
+      "reason": "Single public symbol override_environ.",
+      "confidence": 0.91,
+      "signals": {
+        "language": "python",
+        "docstring": "",
+        "symbols": [
+          {
+            "name": "override_environ",
+            "kind": "function",
+            "exported": true
+          }
+        ],
+        "imports": [
+          "contextlib",
+          "os"
+        ],
+        "comments": [],
+        "excerpt": "import contextlib\nimport os\n\n\n@contextlib.contextmanager\ndef override_environ(**kwargs):\n    save_env = dict(os.environ)\n    for key, value in kwargs.items():\n        if value is None:\n            del os.environ[key]\n        else:\n            os.environ[key] = value\n    try:\n        yield\n    finally:\n        os.environ.clear()\n        os.environ.update(save_env)"
+      },
+      "extra_tokens": []
+    }
+  ],
+  "path_map": [
+    {
+      "from": "src/requests/_internal_utils.py",
+      "to": "src/requests/unicode_is_ascii.py"
+    },
+    {
+      "from": "src/requests/utils.py",
+      "to": "src/requests/stream_decode_response_unicode.py"
+    },
+    {
+      "from": "tests/utils.py",
+      "to": "tests/override_environ.py"
+    }
+  ],
+  "warnings": [],
+  "skipped": [
+    {
+      "path": "docs/_static/custom.css",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "docs/index.rst",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "src/requests/py.typed",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/certs/expired/ca/ca.cnf",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/certs/expired/ca/ca.crt",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/certs/expired/ca/ca.srl",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/certs/mtls/client/client.csr",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/certs/mtls/client/client.key",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/certs/mtls/client/client.pem",
+      "reason": "no specific name cleared the confidence threshold"
+    },
+    {
+      "path": "tests/test_utils.py",
+      "reason": "test discovery name"
+    }
+  ]
+}
