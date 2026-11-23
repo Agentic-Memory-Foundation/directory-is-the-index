@@ -1,5 +1,5 @@
 \PassOptionsToPackage{expansion=false,protrusion=false,tracking=false,kerning=false,spacing=false}{microtype}
-\documentclass[manuscript,screen,nonacm]{acmart}
+\documentclass[sigconf,screen,nonacm]{acmart}
 
 \usepackage{booktabs}
 \usepackage{array}
@@ -114,9 +114,9 @@ A relational optimizer chooses among access paths: a full scan of the table, a s
 \item \textbf{Catalog lookup.} Read a summary of the repository (an \code{AGENTS.md} file, a README, a module list) and jump to the named file. This is the agent's version of consulting the system catalog before planning.
 \end{itemize}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small,
+\resizebox{0.9\linewidth}{!}{\begin{tikzpicture}[font=\small,
   box/.style={draw, rounded corners=2pt, align=center, minimum height=0.9cm, text width=3.2cm, inner sep=3pt},
   lab/.style={font=\footnotesize\bfseries, align=center},
   arr/.style={-{Stealth[length=2mm]}, thick}]
@@ -152,7 +152,7 @@ A relational optimizer chooses among access paths: a full scan of the table, a s
 \Description{Two parallel diagrams. Left: a database query goes to the system catalog, which chooses an index seek or a table scan, both reaching rows. Right: an agent task goes to a feature map, which chooses a glob on names or a grep followed by opening files, both reaching file contents. Dashed lines connect catalog to map and rows to files.}
 \caption{The analogy that frames the paper. A path name is an index key, a feature map is a catalog, and renaming files is a physical reorganization of the index. A seek works only when the predicate uses the indexed vocabulary.}
 \label{fig:analogy}
-\end{figure}
+\end{figure*}
 
 \subsection{What the analogy predicts}
 
@@ -184,13 +184,13 @@ The proposal step has four backends. The \code{none} backend uses no model: a fi
 
 We pinned ten actively maintained repositories (\autoref{tab:repos}): seven Python projects and three JavaScript/TypeScript projects, chosen for a range of sizes (44 to 516 text files after excluding binary and vendored files) and for a test suite we could run offline. We first considered two more JavaScript projects (koa and commander.js) and dropped them because their source trees have only nine files each, too small for retrieval to be interesting. All repositories were cloned with full history and checked out at the commit shown.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Repositories, pinned commits, task counts, and how many paths the \texttt{none} backend moved. ``Paths moved'' counts file paths changed by the rename commit (a renamed directory moves every file inside it). ``Tasks w/ moved target'' counts bug-fix tasks whose target file path changed.}
 \label{tab:repos}
 \small
-\resizebox{\linewidth}{!}{\input{generated/table_repos.tex}}
-\end{table}
+\resizebox{\textwidth}{!}{\input{generated/table_repos.tex}}
+\end{table*}
 
 \subsection{Three task families}
 
@@ -212,9 +212,9 @@ Each task is evaluated under four conditions (\autoref{fig:conditions}), plus tw
 \item \textbf{Content BM25}: BM25 over full file contents, as a reference for what a scan can do.
 \end{itemize}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\resizebox{0.9\linewidth}{!}{\begin{tikzpicture}[font=\small,
+\resizebox{0.9\textwidth}{!}{\begin{tikzpicture}[font=\small,
   t/.style={draw, rounded corners=2pt, fill=tblbg, align=left, font=\footnotesize\ttfamily, inner sep=4pt, text width=5.0cm},
   m/.style={draw, rounded corners=2pt, fill=mapbg, align=left, font=\footnotesize, inner sep=4pt, text width=5.0cm},
   h/.style={font=\small\bfseries, align=left, anchor=south west},
@@ -238,7 +238,7 @@ Each task is evaluated under four conditions (\autoref{fig:conditions}), plus tw
 \Description{A two by two grid. Top left: original click tree with core.py, utils.py and _compat.py. Top right: the same tree plus an AGENTS.md row describing utils.py. Bottom left: renamed tree in which core.py became augment_usage_errors.py and utils.py became format_filename.py. Bottom right: renamed tree plus AGENTS.md rows for the new paths. Notes explain that the virtual rename moves nothing while the physical rename changes paths, imports and history views.}
 \caption{The four conditions, illustrated with the actual proposals for \texttt{pallets/click}. A virtual rename attaches descriptive text to the existing paths; a physical rename changes the paths.}
 \label{fig:conditions}
-\end{figure}
+\end{figure*}
 
 \subsection{Metrics}
 
@@ -260,7 +260,7 @@ Each task is evaluated under four conditions (\autoref{fig:conditions}), plus tw
 \caption{Localization results. Hit rates are percentages. ``Found'', ``calls'' and ``KB'' are for the simulated agent with a 12-call budget. Content BM25 is a reference scan over file contents, not a naming condition.}
 \label{tab:main}
 \small
-\resizebox{\linewidth}{!}{\input{generated/table_main.tex}}
+\resizebox{\textwidth}{!}{\input{generated/table_main.tex}}
 \end{table*}
 
 \begin{table}[t]
@@ -271,13 +271,13 @@ Each task is evaluated under four conditions (\autoref{fig:conditions}), plus tw
 \resizebox{\linewidth}{!}{\input{generated/table_delta.tex}}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\linewidth]{figures/fig_hit5.pdf}
+\includegraphics[width=0.92\textwidth]{figures/fig_hit5.pdf}
 \Description{Grouped bar chart of BM25 hit@5 by task family and condition. On the fixture, original is 10 percent and every other condition is 100 percent. On docstring lookups and bug-fix commits, the naming and map conditions are between about 18 and 40 percent, while content BM25 is far higher.}
 \caption{Path-only BM25 hit@5 by condition. The fixture gain does not carry over to real repositories; content search dominates on both real task families. Error bars show the 95\% paired-bootstrap interval of the difference from the original names, drawn around each bar.}
 \label{fig:hit5}
-\end{figure}
+\end{figure*}
 
 \subsection{The fixture result replicates}
 
@@ -293,13 +293,13 @@ Two facts explain most of this. First, renaming touches few files. The \code{non
 
 Second, the query vocabulary does not match the index key. Only $\FixOverlapOrig\%$ of bug-fix queries share any token with the path of a target file, and after renaming the figure is still $\FixOverlapRen\%$. For docstring queries it rises from $\DocOverlapOrig\%$ to $\DocOverlapRen\%$. A bug report is written in the vocabulary of behavior, and a file name is written in the vocabulary of structure. In axios, the commit ``synchronous interceptors swallow errors and proceed with request'' fixed \texttt{lib/core/Axios.js}; in got, ``redirected upload completion and response timeouts'' fixed \texttt{source/core/index.ts}. No renaming scheme based on the file's own symbols can close that gap, in the same way that no index on \code{customer\_id} serves a predicate on \code{order\_date}.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\linewidth]{figures/fig_repo_delta.pdf}
+\includegraphics[width=0.92\textwidth]{figures/fig_repo_delta.pdf}
 \Description{Two per-repository bar charts of the change in BM25 hit@5 for renamed, original plus map, and renamed plus map. Left, docstring lookups: most repositories gain with the map, got gains strongly and express loses. Right, bug-fix commits: changes are small and mixed in sign.}
 \caption{Per-repository change in BM25 hit@5 against the original tree, for docstring lookups (left) and bug-fix commits (right). On bug-fix tasks the effects are small and mixed in sign; on docstring lookups the map (original + map) helps seven of ten repositories, got by 70.0 points, and hurts express ($-35.7$), rich ($-13.3$) and werkzeug ($-3.3$).}
 \label{fig:repodelta}
-\end{figure}
+\end{figure*}
 
 \subsection{A map helps more than a rename}
 
@@ -313,26 +313,26 @@ A plain BM25 scan of file contents reached $\FixContentBmFive\%$ hit@5 on bug-fi
 
 The simulated agent found the target within budget in $\FixOrigFound\%$ of bug-fix tasks on the original tree and $\FixRenFound\%$ on the renamed tree, using $\FixOrigCalls$ and $\FixRenCalls$ calls on average (\autoref{fig:agent}). With the map it found $\FixOMapFound\%$ and used $\FixOMapCalls$ calls ($\FixOMapCallDelta$ per task), and the bytes returned rose from $\FixOrigKB$ to $\FixOMapKB$ KB because every task pays for reading the map. The map step itself resolved $\FixOMapViaMap\%$ of bug-fix tasks and $\DocOMapViaMap\%$ of docstring tasks; for the rest, the read and the two speculative opens were overhead. On the fixture the map resolves every task, which is why the published benchmark shows a large saving. Whether a real agent would pay this overhead depends on its policy: an agent that reads the map once per session and reuses it across tasks amortizes the cost, and an agent that reads only the map's directory guide pays less. Our policy reads the map on every task, which is the worst case for the map.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\linewidth]{figures/fig_agent.pdf}
+\includegraphics[width=0.92\textwidth]{figures/fig_agent.pdf}
 \Description{Bar charts of simulated agent mean tool calls and kilobytes returned per task, by family and condition. Map conditions add about one call per task on the real repositories and save calls on the fixture.}
 \caption{Simulated agent cost per task. The map saves calls on the fixture and adds about one call on real repositories.}
 \label{fig:agent}
-\end{figure}
+\end{figure*}
 
 \section{What Renaming Costs}
 \label{sec:cost}
 
 \autoref{tab:cost} lists the cost of applying the \code{none} backend's plan to each repository.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Rename cost. ``Files'' and ``Dirs'' are rename-plan entries applied; ``Files edited'' and ``Lines'' are import rewrites; ``Blame'' is the share of blamed lines in the renamed tree attributed to the rename commit; ``Public modules'' counts importable modules whose path changed. Test columns are passed/failed (and collection errors) in the same environment before and after the rename. For got after renaming, node's test runner reports each test file that fails to load as one failed test.}
 \label{tab:cost}
 \small
-\resizebox{\linewidth}{!}{\input{generated/table_cost.tex}}
-\end{table}
+\resizebox{\textwidth}{!}{\input{generated/table_cost.tex}}
+\end{table*}
 
 \paragraph{Version control.} Renaming is cheap for git. At most $\MaxBlamePct\%$ of blamed lines in any real repository moved to the rename commit, because \texttt{git mv} plus small import edits leaves line content intact. History is the bigger surprise for people: plain \texttt{git log} on a renamed path shows only the rename commit, while \texttt{git log --follow} recovered the full history in every repository (exactly the original path's commits plus the rename commit). Tools and people that do not pass \code{--follow} see a file with no past.
 
